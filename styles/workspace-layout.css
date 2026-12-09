@@ -422,7 +422,12 @@
   }
 
   #main-content > .workspace-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     flex-wrap: nowrap;
+    background: var(--canvas);
+    padding-block: 12px;
   }
 
   .workspace-topbar .workspace-heading {

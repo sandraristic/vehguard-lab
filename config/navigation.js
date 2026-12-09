@@ -41,17 +41,19 @@ export const navItems = [
     icon: FlaskConical,
   },
   {
-    id: 'history',
-    label: 'Experiment history',
-    subtitle: 'Review saved runs, analytics, and exported evidence.',
-    icon: History,
-  },
-  {
     id: 'validation',
     label: 'Research validation',
     subtitle: 'Independently verify experimental metrics.',
     icon: ClipboardCheck,
   },
+
+  {
+    id: 'history',
+    label: 'Experiment history',
+    subtitle: 'Review saved runs, analytics, and exported evidence.',
+    icon: History,
+  },
+
   {
     id: 'about',
     label: 'About the research',
@@ -117,6 +119,14 @@ export const pageMeta = {
     ],
   },
 
+  validation: {
+    eyebrow: 'RESEARCH / INDEPENDENT VERIFICATION',
+    title: 'Research validation',
+    description:
+      'Recalculate per-signal metrics from raw experimental evidence with an independent Python implementation.',
+    tips: [],
+  },
+
   history: {
     eyebrow: 'LOCAL ARCHIVE / RESEARCH RECORDS',
     title: 'Experiment history',
@@ -127,14 +137,6 @@ export const pageMeta = {
       'Keep incomplete runs separate from final series.',
       'Use exports here when preparing figures or tables for the paper.',
     ],
-  },
-
-  validation: {
-    eyebrow: 'RESEARCH / INDEPENDENT VERIFICATION',
-    title: 'Research validation',
-    description:
-      'Recalculate per-signal metrics from raw experimental evidence with an independent Python implementation.',
-    tips: [],
   },
 
   about: {

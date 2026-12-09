@@ -5,12 +5,14 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import CircularProgress from '@mui/material/CircularProgress';
+import IconButton from '@mui/material/IconButton';
+import InputAdornment from '@mui/material/InputAdornment';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 
-import { ClipboardCheck, Upload, Download } from 'lucide-react';
+import { ClipboardCheck, Upload, Download, Eye, EyeOff } from 'lucide-react';
 
 import { listExperiments, getExperimentEvidence, downloadFile } from '@/services/experimentHistory';
 
@@ -75,6 +77,7 @@ export const ResearchValidation = () => {
   const [validationEnabled, setValidationEnabled] = useState(null);
   const [validationMode, setValidationMode] = useState('local');
   const [accessCode, setAccessCode] = useState('');
+  const [showAccessCode, setShowAccessCode] = useState(false);
   const [maxBytes, setMaxBytes] = useState(MAX_FILE_SIZE);
 
   const request = useRef(null);
@@ -290,14 +293,11 @@ export const ResearchValidation = () => {
         )}
 
         {validationMode === 'cloud' && validationEnabled === true && (
-          <>
-            <Alert severity="info">
-              Online validation requires an access code. Evidence is temporarily uploaded to private storage. The application requests deletion after validation; automatic expiry is a fallback.
-            </Alert>
-            <TextField label="Validation access code" type="password" size="small" fullWidth
-              value={accessCode} disabled={busy} autoComplete="off"
-              onChange={(event) => setAccessCode(event.target.value)} />
-          </>
+          <Alert severity="info">
+            Online validation requires an access code. Evidence is temporarily uploaded to private
+            storage. The application requests deletion after validation; automatic expiry is a
+            fallback.
+          </Alert>
         )}
 
         {archiveError && (
@@ -306,25 +306,71 @@ export const ResearchValidation = () => {
           </Alert>
         )}
 
-        <TextField
-          select
-          fullWidth
-          label="Saved experiment"
-          value={selected}
-          disabled={busy || !runs.length}
-          onChange={handleExperimentChange}
-        >
-          <MenuItem value="">Select an experiment</MenuItem>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: {
+              xs: 'minmax(0, 1fr)',
+              sm: 'repeat(2, minmax(0, 1fr))',
+            },
+            gap: 2,
+            alignItems: 'center',
+          }}
 
-          {runs.map((run) => (
-            <MenuItem key={run.id} value={run.id}>
-              {run.id} · {run.trialCount} trials · {run.complete ? 'Complete' : 'Partial'}
-            </MenuItem>
-          ))}
-        </TextField>
+        >
+          {validationMode === 'cloud' && validationEnabled === true && (
+            <TextField
+              label="Validation access code"
+              type={showAccessCode ? 'text' : 'password'}
+              size="small"
+              fullWidth
+              value={accessCode}
+              disabled={busy}
+              autoComplete="off"
+              onChange={(event) => setAccessCode(event.target.value)}
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        size="small"
+                        edge="end"
+                        disabled={busy}
+                        aria-label={showAccessCode ? 'Hide access code' : 'Show access code'}
+                        onClick={() => setShowAccessCode((previous) => !previous)}
+                        onMouseDown={(event) => event.preventDefault()}
+                      >
+                        {showAccessCode ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                },
+              }}
+            />
+          )}
+
+          <TextField
+            select
+            fullWidth
+            size="small"
+            label="Saved experiment"
+            value={selected}
+            disabled={busy || !runs.length}
+            onChange={handleExperimentChange}
+          >
+            <MenuItem value="">Select an experiment</MenuItem>
+
+            {runs.map((run) => (
+              <MenuItem key={run.id} value={run.id}>
+                {run.id} · {run.trialCount} trials · {run.complete ? 'Complete' : 'Partial'}
+              </MenuItem>
+            ))}
+          </TextField>
+        </Box>
 
         <Typography variant="body2">
-          Or import a raw evidence JSON export from Research laboratory (up to {maxBytes / 1024 / 1024} MiB).
+          Or import a raw evidence JSON export from Research laboratory (up to{' '}
+          {maxBytes / 1024 / 1024} MiB).
         </Typography>
 
         <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap" useFlexGap>
