@@ -2,7 +2,7 @@
 
 **A Browser-Based Research Platform for Automotive Telemetry**
 
-Developed by Sandra Ristić · Version 3.0.0
+Developed by Sandra Ristić 
 
 ## Overview
 
@@ -203,7 +203,7 @@ Research materials: [VehGuard Experiments](https://github.com/sandraristic/vehgu
 
 When referencing the software, identify the application version or repository commit used.
 
-> Ristić, S. (2026). *VehGuard Lab: A Browser-Based Research Platform for Automotive Telemetry* (Version 3.0.0) [Computer software]. GitHub. https://github.com/sandraristic/vehguard-lab
+> Ristić, S. (2026). *VehGuard Lab: A Browser-Based Research Platform for Automotive Telemetry* [Computer software]. GitHub. https://github.com/sandraristic/vehguard-lab
 
 Formal publication details will be added when available.
 
