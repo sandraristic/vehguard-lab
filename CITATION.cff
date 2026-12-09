@@ -7,6 +7,7 @@ authors:
     given-names: Sandra
 version: "3.0.0"
 repository-code: "https://github.com/sandraristic/vehguard-lab"
+url: "https://vehguard-lab.vercel.app"
 license: MIT
 keywords:
   - automotive telemetry

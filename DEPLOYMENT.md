@@ -1,8 +1,10 @@
 # Deployment
 
+Live application: <https://vehguard-lab.vercel.app>.
+
 ## Local development and production
 
-Requirements: Node.js 24.x, Yarn Classic, and Python 3.9+ on PATH. The Python numerical validator uses the standard library.
+Requirements: Node.js 24.x, Yarn Classic and Python 3.9+ on PATH. The Python validator uses only the standard library.
 
 ```sh
 yarn install --frozen-lockfile
@@ -10,72 +12,76 @@ yarn test
 yarn dev
 ```
 
-Open http://127.0.0.1:3000. For local production:
+Open http://127.0.0.1:3000. The backend listens on port 8787. For local production:
 
 ```sh
 yarn build
 yarn start
 ```
 
-Open http://localhost:8787. The local API is intended for trusted local access only. Do not expose the development or production server directly to untrusted networks. Keep secrets out of Git, frontend environment variables and logs. For large evidence files use the standalone CLI:
+Open http://localhost:8787. Keep the unauthenticated local validation API on a trusted local interface. It accepts up to 256 MiB, one active validation at a time, with a 180-second timeout. For larger inputs or offline verification use:
 
 ```sh
 python3 validation/validate_signals.py evidence.json --output validation-report.json
 ```
 
-## Initial Vercel deployment (Hobby)
+## Vercel deployment
 
-Import the GitHub repository into a personal Hobby project, select the repository root, and use the settings below. Keep `CLOUD_VALIDATION_ENABLED` unset or `0` for the initial deployment. No paid plan is required merely to attempt this deployment. Hosting limits and free quotas may change. See the [function limits](https://vercel.com/docs/functions/limitations), [configuration reference](https://vercel.com/docs/project-configuration/vercel-json) and [pricing](https://vercel.com/pricing). The current configuration is a deployment candidate, not a verified hosted release.
+The application was deployed and tested on a personal Hobby project on 9 December 2026. Hosting availability, quotas and pricing may change. See [function limits](https://vercel.com/docs/functions/limitations), [configuration reference](https://vercel.com/docs/project-configuration/vercel-json) and [pricing](https://vercel.com/pricing).
 
-## Vercel settings
-- Framework preset: Other (static export plus standalone root `api/` functions).
-- Node.js: 24.x; Fluid compute enabled.
-- Build command: `yarn build`; output directory: `out`; install: `yarn install --frozen-lockfile`.
-- Production environment variable `PUBLIC_ORIGIN`: exact HTTPS origin, e.g. `https://vehguard-lab.vercel.app` if that is your assigned domain. No trailing slash. Preview deployments with other origins are intentionally rejected unless configured separately.
-- Vercel supplies `VERCEL=1` and production NODE_ENV. Keep system environment variables exposed to functions.
-- Start with Hobby; this patch sets the WebSocket function's maximum duration to 300 seconds. The provider can close a connection when its duration expires. Use the existing reconnect control; intentional disconnect scenarios must remain observable.
+| Setting | Value |
+| --- | --- |
+| Framework preset | Other |
+| Root directory | Repository root |
+| Node.js | 24.x |
+| Fluid Compute | Enabled |
+| Build command | `yarn build` |
+| Output directory | `out` |
+| Install command | `yarn install --frozen-lockfile` |
+| Function duration configuration | 300 seconds |
+| Plan used for testing | Hobby |
 
-The browser's existing `/ws` URL is rewritten to `/api/ws`. Confirm upgrade routing in the actual deployment. If the platform does not forward an upgrade through this rewrite, update only the production Vercel socket path in the telemetry store to `/api/ws` (retain `/ws` for local operation), using a build-time public flag such as `NEXT_PUBLIC_VERCEL_DEPLOYMENT=1` on Vercel. Do not change simulator timing or message schemas.
+The static Next.js export is served alongside standalone API functions. The `/ws` route is rewritten to `/api/ws`. WebSocket connections may end at provider duration limits; reconnection and intentional disconnect scenarios should be checked after changes. The configuration does not request 4 GB of memory. The tested Hobby environment has a 2 GB function memory limit.
 
-## Smoke test
-1. Run `yarn test`, `yarn build`, `yarn start` locally; confirm simulator and Python validation work locally.
-2. Deploy; inspect the browser Network > WS panel for successful upgrade and messages, then test the guided demo, manual driving and all fault scenarios. Test reconnection after the function duration expires.
-3. Run a small browser experiment, export JSON and CSV, and check history.
-4. Before enabling cloud validation, confirm GET `/api/research-validation/status` reports `enabled: false`, and POST `/api/research-validation` returns 403. Online validation is intentionally disabled until explicitly enabled. Local validation and CLI remain available.
-5. Inspect Vercel usage and configure firewall/rate limits and spend controls before inviting public traffic. In-process limits apply per function instance, not globally.
+The cloud adapter requires `@vercel/blob` (the tested installation was pinned to 2.9.0); retain the dependency and lockfile. No additional Python library is needed. Import the GitHub repository into Vercel and deploy with the settings above. For an initial deployment keep cloud validation disabled until the storage and access controls are configured.
 
-## Direct upload limitations
-Direct function request limits are 4.5 MB by default or 20 MiB in the eligible large-body beta. A private Blob upload and separate Python function are required for larger files. Before enabling this feature, verify access controls, bounded processing, cleanup including failed uploads, and available usage controls. Distributed quotas and individual object ownership are not implemented; do not enable unrestricted public uploads. Test memory and duration using real evidence; the earlier evidence files include one larger than 256 MiB. Cloud upload endpoints are included below and disabled by default. No credentials are included.
+## Production environment variables
 
-## Prior implementation checks
-Node 22 syntax checks for the server and API entrypoints, JSON parsing of vercel.json, and a local integration test of the exported HTTP server with Vercel environment variables: telemetry delivery, rejection of an incorrect origin, disabled status and HTTP 403 on validation. This is not an actual Vercel deployment; routing, build, browser behavior, Python local operation after merging, and Node 24 still need to be checked.
+| Name | Value / purpose |
+| --- | --- |
+| `PUBLIC_ORIGIN` | Exact HTTPS origin, `https://vehguard-lab.vercel.app` for the current deployment, no trailing slash |
+| `BLOB_READ_WRITE_TOKEN` | Secret read/write token for dedicated private Blob storage |
+| `CLOUD_BLOB_HOST` | Actual private Blob hostname, without scheme or path |
+| `CLOUD_VALIDATION_CODE` | Secret shared reviewer credential; use a strong unique passphrase |
+| `CLOUD_VALIDATION_ENABLED` | `1` to enable configured cloud validation, `0` to disable |
 
-## Optional protected cloud validation
+Create a dedicated **Private** Blob store (the current store was created in Frankfurt). Connect it to the production project and enable the read/write token environment variable. Do not reuse a store containing unrelated data. Keep secrets out of Git, browser bundles, public environment variables and logs. Redeploy after changing environment variables. Preview origins require separate explicit configuration. Never publish the reviewer code in documentation.
 
-Ensure the stage 2 implementation is present and the original numerical validator remains unchanged. If not already installed, add the Blob SDK:
+## Protected validation and resource controls
 
-```sh
-yarn add @vercel/blob@2.9.0 --exact
-yarn test
-yarn build
-```
+The browser requests a scoped signed PUT URL from `/api/research-validation/cloud-upload`, uploads directly to private Blob storage, then invokes `/api/cloud-validation` with the generated pathname. The independent Python validator is unchanged. The server checks authorization, origin, filename and download size; the evidence SHA-256 is computed from the downloaded bytes. The browser requests deletion in a finally block. Upload URLs expire after 15 minutes, and a one-day Blob TTL is configured as fallback. Expiry after interruption has not been independently tested. Signed URLs are not single-use tickets.
 
-The SDK version is the documented release that introduced signed upload TTL support. Commit both package.json and yarn.lock. No extra Python package is needed by the cloud adapter. The local server does not import the Blob SDK.
+The cloud upload cap is 512 MiB. JSON parsing and calculation can consume substantial memory; successful upload is not a guarantee of successful processing. Use the local CLI when hosted resources are insufficient. Do not upload personal or confidential information.
 
-Start with cloud validation disabled on Hobby. With Fluid Compute, memory is managed through the dashboard; the configuration does not request 4096 MB. Hobby provides up to 2 GB; consider Pro only if measurements justify a larger allocation. To enable after controlled testing:
+The tested firewall rule uses an IP-based fixed window of 10 requests per 60 seconds, returning 429, matching paths beginning with `/api/research-validation` OR `/api/cloud-validation`. Keep the rule published. Monitor usage and configure additional controls for WebSocket abuse and spending where available. WebSocket connection and message limits apply per instance, not globally. Origin checks are not authentication. A shared reviewer code does not provide individual object ownership; global resource quotas and individual accounts are not implemented. A short code is weak protection; use a high-entropy passphrase and rotate it when needed. Disable cloud validation if abuse is suspected.
 
-1. Create a dedicated **Private** Blob store in the project, not a public one. Do not reuse storage containing unrelated objects.
-2. Configure these environment variables in Production, not in source control:
-   - `PUBLIC_ORIGIN`: exact HTTPS origin, no trailing slash.
-   - `BLOB_READ_WRITE_TOKEN`: server-side read/write token from the dedicated private store. If only OIDC is configured, create a static read/write token for this adapter.
-   - `CLOUD_BLOB_HOST`: the exact hostname of the private store, without `https://` or a path (for example `your-store-id.private.blob.vercel-storage.com`).
-   - `CLOUD_VALIDATION_CODE`: generate a high-entropy shared access code, e.g. `openssl rand -hex 32`. Share only with trusted reviewers. It is entered on the validation page and must not be bundled in the client or put in a `NEXT_PUBLIC_` variable.
-   - `CLOUD_VALIDATION_ENABLED`: `1` only after firewall/spend configuration and deployment checks.
-3. Configure Vercel Firewall rate limits on `/api/research-validation/cloud-upload` and `/api/cloud-validation` (including rejected requests), and on the WebSocket upgrade route. Use conservative limits for a small review group, then monitor utilization. Enable spend alerts and hard pause/limits where offered. This patch does not implement distributed quotas or per-user accounts; a shared code is not suitable for unrestricted anonymous cloud validation.
-4. Redeploy, confirm status returns `mode: cloud`, and check that missing or incorrect access codes receive 403. Test one small JSON file before using a full dataset. Confirm upload to the private store, successful validation, matching SHA-256 and comparison counts, deletion in the dashboard, and the configured one-day TTL. Check invalid JSON, upload interruption, expired URLs, and oversized files. An interrupted upload or cleanup failure may leave data until expiry. Signed upload URLs can remain usable until expiry; they are not one-use tickets.
-5. Monitor actual function memory, execution time, disk usage and costs. The 512 MiB limit is an upload cap, not a guarantee that the standard-library JSON parser and independent validator can process that much within the available RAM or 300 seconds. Large inputs may require the existing local CLI. Browser upload uses a signed PUT; retry using a newly issued URL if the upload fails. The local API retains its 256 MiB limit.
+## Hosted smoke-test results
 
-Cloud flow: the authenticated Node function issues a size- and path-scoped upload URL; the browser uploads directly to Blob; the Python function fetches only a strict validation pathname from the configured private host, hashes the bytes and invokes the unchanged `validate` function. The browser requests cleanup in a finally block; the Blob TTL is the fallback. The browser never receives the storage credential. The shared access code authorizes the review group, not individual object ownership. Do not share it publicly.
+Developer-reported checks on 9 December 2026:
 
-Previously reported stage 2 checks (not rerun for this documentation release): Node 22 syntax checks, cloud configuration and authorization/path helper assertions, Python syntax check, JSX syntax parsing, and a mocked private download of an existing 4.8 MB evidence file. The adapter report exactly matched the original Python CLI report (1,512 comparisons, zero mismatches, identical SHA-256); the download size guard also rejected an oversized mock. The actual Blob SDK call, Vercel Python packaging, network upload, TTL and deletion, WebSocket deployment, production build and largest evidence processing have not been tested in Vercel. Keep cloud validation disabled until these checks pass.
+| Check | Result |
+| --- | --- |
+| Frontend and live WebSocket simulator | Working |
+| Small evidence (2 trials, 126 signal rows) | PASS, 1,512 comparisons, zero discrepancies |
+| Approximately 33, 83, 139 and 325 MiB evidence files | PASS, as reported during interactive testing |
+| Incorrect reviewer code | Access denied |
+| Cleanup after successful validation | Private store observed empty |
+| Hobby usage | Displayed resource usage remained below 7% of each displayed quota at the time of inspection |
 
+The usage snapshot covered the workspace, not isolated per-test measurements, and may lag. No guarantee of zero future hosting costs is implied. The full 512 MiB cap, interrupted-upload expiry, concurrent load, sustained WebSocket operation and formal penetration testing remain unverified. These software checks do not replicate the scientific study.
+
+## Regression checklist
+
+After changes, run `yarn test` and `yarn build`, then check the hosted simulator, small controlled experiment and export. GET `/api/research-validation/status` should report `enabled: true`, `mode: cloud`, and `maxBytes: 536870912` when configured. Verify incorrect credentials are rejected, a small valid evidence file produces the expected report and SHA-256, and temporary storage is empty afterward. Test reconnection and monitor logs and usage. Keep the original evidence and reports separately from the application repository. If cloud validation is disabled, local validation and the standalone CLI remain available.
+
+See [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md) for scientific methodology and [README.md](README.md) for scope and limitations.

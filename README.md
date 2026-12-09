@@ -2,7 +2,9 @@
 
 **A Browser-Based Research Platform for Automotive Telemetry**
 
-Developed by Sandra Ristić 
+Developed by Sandra Ristić · Version 3.0.0
+
+**[Open the live application](https://vehguard-lab.vercel.app)** · [Research materials](https://github.com/sandraristic/vehguard-experiments)
 
 ## Overview
 
@@ -16,7 +18,7 @@ It accompanies the research study **Freshness–Availability Trade-offs in Autom
 
 ## Try it yourself
 
-1. Open **Command center** and locate the interactive demonstration, **One signal, three dashboard decisions**.
+1. Open the [live application](https://vehguard-lab.vercel.app) and go to **Command center** and locate the interactive demonstration, **One signal, three dashboard decisions**.
 2. Wait for the simulator to connect and select **Pause speed updates · 12 s**.
 3. Compare simulated speed, last received speed, source age, and connection status.
 4. Observe when each of the three policies stops displaying the measurement and when fresh measurements return.
@@ -154,11 +156,31 @@ Validation does not modify the original experiment records. Reports include a SH
 python3 validation/validate_signals.py vehguard-browser-evidence.json --output validation-report.json
 ```
 
-The application API accepts raw JSON evidence up to 256 MiB, allows one active validation process at a time, and has a 180-second execution timeout. Large evidence files can require substantial memory; use the standalone validator for datasets exceeding these limits.
+The local application API accepts raw JSON evidence up to 256 MiB, allows one active validation process at a time, and has a 180-second execution timeout. Large evidence files can require substantial memory; use the standalone validator for datasets exceeding these limits.
+
+### Online validation
+
+Open [Research validation](https://vehguard-lab.vercel.app/research-validation), choose a saved experiment or import raw evidence JSON, enter the reviewer access code, and select **Run Python validation**. Export the resulting report if needed. No account is required for the simulator or browser experiments; online numerical validation requires a shared access code available to authorized reviewers.
+
+The browser uploads evidence directly to a dedicated private Vercel Blob store using a short-lived, path-scoped signed URL. The Python function downloads the evidence, computes its SHA-256 digest and invokes the independent validator. The browser requests deletion after processing; a configured one-day expiry provides a fallback. Do not submit confidential or personal data. Use the local CLI if cloud processing fails or if evidence must remain on your own machine.
+
+### Hosted implementation checks
+
+The public deployment was tested on Vercel Hobby on 9 December 2026. The following are developer-reported functional checks, not independent replication of the scientific study.
+
+| Check | Observed result |
+| --- | --- |
+| Public frontend and live WebSocket simulator | Working |
+| Small evidence file (2 trials, 126 signal rows) | PASS; 1,512 comparisons, 0 discrepancies |
+| Evidence files of approximately 33, 83, 139 and 325 MiB | PASS for all four tested files |
+| Incorrect reviewer access code | Rejected |
+| Temporary evidence cleanup after a successful validation | Store observed empty |
+
+The configured cloud upload cap is 512 MiB. Successful processing of the largest tested file (approximately 325 MiB) does not establish a universal processing limit or guarantee success for every file of that size. Memory, execution duration, input structure and provider quotas affect availability. Automatic expiry after interrupted uploads, concurrent load, and sustained operation at the upload cap have not been verified.
 
 ## Architecture and technology
 
-The application uses Next.js Pages Router, React, JavaScript, Material UI, Emotion, MobX, Zod, Lucide React, Node.js, WebSocket, IndexedDB, and Python.
+The application uses Next.js Pages Router, React, JavaScript, Material UI, Emotion, MobX, Zod, Lucide React, Node.js, WebSocket, IndexedDB, and Python. The hosted version additionally uses Vercel Functions and private Vercel Blob storage.
 
 A persistent workspace maintains shared simulator state during client-side navigation. The interactive WebSocket simulator is separate from the controlled experimental engine. Incoming telemetry structures are validated using Zod. Experimental observations and metrics can be saved locally with IndexedDB and exported for analysis or numerical verification.
 
@@ -191,9 +213,11 @@ During active experiments, navigation and selected layout controls are restricte
 
 ## Deployment and scientific limitations
 
-VehGuard Lab supports local research and a proposed Vercel deployment for public demonstrations. The public simulator and controlled browser experiments are designed to remain accessible without registration. Cloud numerical validation is disabled by default and requires explicit configuration of private storage and a shared reviewer access code. The local numerical validation API must remain on a trusted local network. The cloud adapter and WebSocket deployment require live deployment testing before public use; resource limits, rate limits and storage cleanup must be verified.
+VehGuard Lab supports local research and a public demonstration deployment at <https://vehguard-lab.vercel.app>. The hosted simulator and controlled browser experiments are accessible without registration. Online numerical validation is enabled for authorized reviewers using private storage and a shared access code. The unauthenticated local numerical validation API must remain on a trusted local interface and is disabled in public mode; the hosted validation flow uses separate protected endpoints.
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for setup and security checks, and [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md) for experimental methodology. The cloud upload cap is 512 MiB, not a guarantee of successful processing within hosting memory or time limits. The standalone validator remains the reference fallback.
+The implementation uses origin checks, bounded WebSocket payloads and buffers, connection and message limits, scoped upload URLs, server-side access-code verification, and HTTP security headers. The hosted validation routes have IP-based firewall rate limiting. WebSocket limits are per server instance rather than global. Origin checks are not authentication, and shared credentials do not provide individual object ownership or global resource quotas. These protections and functional tests do not constitute a formal security audit. Keep the reviewer code private, use a strong unique credential, and monitor hosting usage. Public operation remains subject to provider quotas and service availability.
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment configuration and [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md) for experimental methodology. The standalone validator remains available independently of hosting availability.
 
 The platform uses synthetic telemetry and observes browser DOM states rather than physical screen rendering. It does not establish operational vehicle safety, real-world automotive network performance, cybersecurity protection, driver behavior or human-factors outcomes, universally optimal freshness thresholds, or compliance with automotive safety standards. It must not be used for production vehicle control or safety-critical automotive functions.
 
@@ -203,9 +227,9 @@ Research materials: [VehGuard Experiments](https://github.com/sandraristic/vehgu
 
 When referencing the software, identify the application version or repository commit used.
 
-> Ristić, S. (2026). *VehGuard Lab: A Browser-Based Research Platform for Automotive Telemetry* [Computer software]. GitHub. https://github.com/sandraristic/vehguard-lab
+> Ristić, S. (2026). *VehGuard Lab: A Browser-Based Research Platform for Automotive Telemetry* (Version 3.0.0) [Computer software]. GitHub. https://github.com/sandraristic/vehguard-lab
 
-Formal publication details will be added when available.
+A machine-readable software citation is provided in [CITATION.cff](CITATION.cff). The live demonstration URL is not a substitute for a versioned source reference. Formal publication details will be added when available.
 
 ## Author
 
@@ -215,4 +239,4 @@ Formal publication details will be added when available.
 
 Copyright © 2026 Sandra Ristić.
 
-Application source code and accompanying software documentation are licensed under the MIT License (see [LICENSE](LICENSE)). Research manuscripts, datasets, figures and materials in the separate experimental repository are not covered by this software license unless explicitly indicated. Third-party dependencies retain their respective licenses. Confirm distribution rights before publishing.
+Application source code and accompanying software documentation are licensed under the MIT License (see [LICENSE](LICENSE)). Research manuscripts, datasets, figures and materials in the separate experimental repository are not covered by this software license unless explicitly indicated. Third-party dependencies retain their respective licenses.

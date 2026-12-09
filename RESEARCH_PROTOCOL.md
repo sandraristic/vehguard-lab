@@ -55,9 +55,13 @@ Run from the application root:
 python3 validation/validate_signals.py vehguard-browser-evidence.json --output validation-report.json
 ```
 
-The Python implementation recomputes metrics from exported observations, checks structural consistency, policy decisions, completeness, reference budgets and interval coverage. Absolute tolerance is 1e-6 milliseconds or percentage points as appropriate. PASS means agreement within the validator's scope; FAIL indicates discrepancies; INCONCLUSIVE indicates incomplete or unsupported evidence. Preserve the original JSON and its SHA-256 identifier. Cloud validation is optional and does not change the numerical implementation; prefer the local CLI for large evidence.
+The Python implementation recomputes metrics from exported observations, checks structural consistency, policy decisions, completeness, reference budgets and interval coverage. Absolute tolerance is 1e-6 milliseconds or percentage points as appropriate. PASS means agreement within the validator's scope; FAIL indicates discrepancies; INCONCLUSIVE indicates incomplete or unsupported evidence. Preserve the original JSON and its SHA-256 identifier. Cloud validation is optional and does not change the numerical implementation. The [hosted application](https://vehguard-lab.vercel.app) offers protected online validation for authorized reviewers. The local CLI remains the reference option for offline verification, confidential inputs and evidence exceeding cloud resources.
 
 The companion repository reports 236 trials, 14,868 metric records and 178,416 numerical comparisons with zero mismatches. These are reported historical results, not newly executed tests or independent third-party replication. For historical data verification, use the companion repository's own full-study checks and analysis instructions.
+
+## Hosted software verification
+
+On 9 December 2026, the developer reported successful hosted validation of a small evidence file (1,512 comparisons, zero discrepancies) and four files of approximately 33, 83, 139 and 325 MiB. These are implementation smoke tests, not additional experimental trials or independent replication. The configured 512 MiB upload cap is not a verified processing capacity. Use the actual browser environment and software revision when recording new experimental runs.
 
 ## Limitations and provenance
 
