@@ -4,7 +4,7 @@ const RADAR_RADII = [44, 75, 103];
 const WHEEL_POSITIONS = [-58, 34];
 const STEERING_ROTATION_FACTOR = 0.25;
 
-export const VehicleArtwork = memo(({ connected, steering, speed }) => {
+export const VehicleArtwork = memo(({ connected, steering, speed, powered = true, windSpeed = 0, windDirection = "head" }) => {
   const id = useId();
 
   const paintId = `${id}-paint`;
@@ -13,6 +13,11 @@ export const VehicleArtwork = memo(({ connected, steering, speed }) => {
   const rotation = connected ? steering * STEERING_ROTATION_FACTOR : 0;
 
   const isMoving = connected && speed > 0;
+
+  const longitudinal = speed + (windDirection === "head" ? windSpeed : windDirection === "tail" ? -windSpeed : 0);
+  const lateral = windDirection === "cross" ? windSpeed : 0;
+  const airflow = Math.hypot(longitudinal, lateral);
+  const angle = Math.atan2(-lateral, longitudinal) * 180 / Math.PI;
 
   return (
     <svg
@@ -67,6 +72,13 @@ export const VehicleArtwork = memo(({ connected, steering, speed }) => {
         <path d="M72 0V220M208 0V220" />
       </g>
 
+      {connected && airflow > 0.5 && (
+        <g transform={`translate(140 110) rotate(${angle})`} fill="none" stroke="#60d7f2" strokeWidth="1.5" strokeOpacity="0.45" strokeDasharray="12 20" aria-hidden="true">
+          <g className="sim-airflow" style={{ "--air-duration": `${Math.max(0.25, 2.5 / (1 + airflow / 20))}s` }}>
+            {[-85, -55, 55, 85].map(x => <path key={x} d={`M${x} -105 V105`} />)}
+          </g>
+        </g>
+      )}
       <g transform={`translate(140 110) rotate(${rotation})`} opacity={connected ? 1 : 0.5}>
         <rect
           x="-36"
@@ -103,14 +115,14 @@ export const VehicleArtwork = memo(({ connected, steering, speed }) => {
 
         <path
           d="M-25 -72L-12 -76M12 -76L25 -72"
-          stroke="#c7f7ff"
+          stroke={connected && powered ? "#c7f7ff" : "#688090"}
           strokeWidth="5"
           strokeLinecap="round"
         />
 
         <path
           d="M-25 72L-12 76M12 76L25 72"
-          stroke="#ed6979"
+          stroke={connected && powered ? "#ed6979" : "#74515a"}
           strokeWidth="4"
           strokeLinecap="round"
         />

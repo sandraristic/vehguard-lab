@@ -1,61 +1,80 @@
-import { useEffect, useState } from 'react';
-import { observer } from 'mobx-react-lite';
+import { useEffect, useState } from "react";
+import { observer } from "mobx-react-lite";
 
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import ButtonBase from '@mui/material/ButtonBase';
-import Button from '@mui/material/Button';
-import MenuItem from '@mui/material/MenuItem';
-import Select from '@mui/material/Select';
-import Slider from '@mui/material/Slider';
-import Tooltip from '@mui/material/Tooltip';
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import ButtonBase from "@mui/material/ButtonBase";
+import Button from "@mui/material/Button";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
+import Slider from "@mui/material/Slider";
+import Tooltip from "@mui/material/Tooltip";
 
-import { Activity, Crosshair, Radio, Zap } from 'lucide-react';
+import { Activity, Crosshair, Radio, Zap } from "lucide-react";
 
-import { ReplayLab } from '@/components/simulator/ReplayLab';
-import { NetworkExplorer } from '@/components/simulator/NetworkExplorer';
-import { DrivingScene } from '@/components/simulator/DrivingScene';
-import { SessionTimeline } from '@/components/simulator/SessionTimeline';
-import { keys, signals } from '@/lib/telemetry/model';
+import { ReplayLab } from "@/components/simulator/ReplayLab";
+import { NetworkExplorer } from "@/components/simulator/NetworkExplorer";
+import { DrivingScene } from "@/components/simulator/DrivingScene";
+import { SessionTimeline } from "@/components/simulator/SessionTimeline";
+import { keys, signals } from "@/lib/telemetry/model";
 
 const SCENARIOS = [
   {
-    fault: 'silence',
-    title: 'Signal suppression',
-    description: 'Stop delivery of one signal while the connection stays open.',
+    fault: "silence",
+    title: "Signal suppression",
+    description: "Stop delivery of one signal while the connection stays open.",
   },
   {
-    fault: 'replay',
-    title: 'Stale message replay',
-    description: 'Resend an earlier measurement with its original timestamp.',
+    fault: "replay",
+    title: "Stale message replay",
+    description: "Resend an earlier measurement with its original timestamp.",
   },
   {
-    fault: 'jitter',
-    title: 'Communication delay',
-    description: 'Delay delivery of the selected measurement.',
+    fault: "jitter",
+    title: "Communication delay",
+    description: "Delay delivery of the selected measurement.",
   },
   {
-    fault: 'disconnect',
-    title: 'Connection loss',
-    description: 'Close the simulated connection. Reconnect manually afterward.',
+    fault: "disconnect",
+    title: "Connection loss",
+    description:
+      "Close the simulated connection. Reconnect manually afterward.",
   },
 ];
 const PRESETS = [
-  { title: 'Frozen speed', fault: 'silence', target: 'speed', duration: 12 },
-  { title: 'Old battery message', fault: 'replay', target: 'battery', duration: 15 },
-  { title: 'Delayed steering', fault: 'jitter', target: 'steering', duration: 10 },
-  { title: 'Connection loss', fault: 'disconnect', target: 'speed', duration: 8 },
+  { title: "Frozen speed", fault: "silence", target: "speed", duration: 12 },
+  {
+    title: "Old battery message",
+    fault: "replay",
+    target: "battery",
+    duration: 15,
+  },
+  {
+    title: "Delayed steering",
+    fault: "jitter",
+    target: "steering",
+    duration: 10,
+  },
+  {
+    title: "Connection loss",
+    fault: "disconnect",
+    target: "speed",
+    duration: 8,
+  },
 ];
 
 const CHART_WINDOW_MS = 15000;
 const SAMPLE_INTERVAL_MS = 150;
 
 const SignalChart = ({ points, unit }) => {
-  const values = points.flatMap((p) => (p.received === null ? [p.source] : [p.source, p.received]));
+  const values = points.flatMap((p) =>
+    p.received === null ? [p.source] : [p.source, p.received],
+  );
   const low = Math.min(...values, 0);
   const high = Math.max(...values, low + 1);
   const end = points.at(-1)?.time ?? 0;
-  const x = (time) => 48 + ((time - end + CHART_WINDOW_MS) / CHART_WINDOW_MS) * 720;
+  const x = (time) =>
+    48 + ((time - end + CHART_WINDOW_MS) / CHART_WINDOW_MS) * 720;
   const y = (value) => 170 - ((value - low) / (high - low)) * 145;
   const path = (key) => {
     let open = false;
@@ -64,13 +83,13 @@ const SignalChart = ({ points, unit }) => {
         const value = p[key];
         if (value === null) {
           open = false;
-          return '';
+          return "";
         }
-        const command = open ? 'L' : 'M';
+        const command = open ? "L" : "M";
         open = true;
         return `${command}${x(p.time).toFixed(1)} ${y(value).toFixed(1)}`;
       })
-      .join(' ');
+      .join(" ");
   };
   return (
     <svg
@@ -89,7 +108,13 @@ const SignalChart = ({ points, unit }) => {
             stroke="var(--edge)"
             strokeDasharray="4 5"
           />
-          <text x="42" y={29 + i * 36.25} textAnchor="end" fill="var(--muted)" fontSize="10">
+          <text
+            x="42"
+            y={29 + i * 36.25}
+            textAnchor="end"
+            fill="var(--muted)"
+            fontSize="10"
+          >
             {(high - (i * (high - low)) / 4).toFixed(1)}
           </text>
         </g>
@@ -97,16 +122,28 @@ const SignalChart = ({ points, unit }) => {
       <text x="48" y="12" fill="var(--muted)" fontSize="10">
         {unit}
       </text>
-      <path d={path('source')} stroke="var(--accent)" strokeWidth="2.5" fill="none" />
       <path
-        d={path('received')}
+        d={path("source")}
+        stroke="var(--accent)"
+        strokeWidth="2.5"
+        fill="none"
+      />
+      <path
+        d={path("received")}
         stroke="var(--amber)"
         strokeWidth="2"
         strokeDasharray="6 4"
         fill="none"
       />
       {[0, 5, 10, 15].map((t) => (
-        <text key={t} x={48 + t * 48} y="195" textAnchor="middle" fill="var(--muted)" fontSize="11">
+        <text
+          key={t}
+          x={48 + t * 48}
+          y="195"
+          textAnchor="middle"
+          fill="var(--muted)"
+          fontSize="11"
+        >
           {t - 15}s
         </text>
       ))}
@@ -115,13 +152,26 @@ const SignalChart = ({ points, unit }) => {
 };
 
 export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
-  const [target, setTarget] = useState('speed');
-  const [fault, setFault] = useState('silence');
+  const [target, setTarget] = useState("speed");
+  const [fault, setFault] = useState("silence");
   const [duration, setDuration] = useState(8);
   const [manual, setManual] = useState(false);
   const [speed, setSpeed] = useState(72);
   const [steering, setSteering] = useState(0);
   const [points, setPoints] = useState([]);
+  const [ambient, setAmbient] = useState(22);
+  const [windSpeed, setWindSpeed] = useState(0);
+  const [windDirection, setWindDirection] = useState("head");
+  const [vehicleOn, setVehicleOn] = useState(true);
+
+  useEffect(() => {
+    if (store.connected) store.setVehiclePower(vehicleOn);
+  }, [store, store.connected, vehicleOn]);
+
+  useEffect(() => {
+    if (store.connected)
+      store.setEnvironment(ambient, windSpeed, windDirection);
+  }, [store, store.connected, ambient, windSpeed, windDirection]);
 
   useEffect(() => {
     setPoints([]);
@@ -141,7 +191,7 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
     if (store.connected) store.drive(manual, speed, steering);
   }, [store, store.connected, manual, speed, steering]);
 
-  const isFaultActive = store.connected && store.activeFault !== 'nominal';
+  const isFaultActive = store.connected && store.activeFault !== "nominal";
   const selected = SCENARIOS.find((s) => s.fault === fault);
   const handleRunFault = () => store.inject(fault, target, duration * 1000);
   const handleLoadPreset = (preset) => {
@@ -163,6 +213,9 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
           <Box className="security-scene">
             <DrivingScene
               truth={store.truth}
+              vehicle={store.vehicle}
+              vehicleOn={vehicleOn}
+              onToggleVehicle={() => setVehicleOn((previous) => !previous)}
               snapshot={store.snapshot}
               now={store.now}
               connected={store.connected}
@@ -271,7 +324,7 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
                 ))}
               </Box>
             </details>
-            <details className="security-details">
+            <details className="security-details" open>
               <summary>Driving controls</summary>
               <Box className="actions drive-actions">
                 <Button
@@ -287,7 +340,7 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
               <label>Target speed · {speed} km/h</label>
               <Slider
                 aria-label="Target speed"
-                disabled={!manual}
+                disabled={!manual || !vehicleOn}
                 value={speed}
                 min={0}
                 max={150}
@@ -296,13 +349,48 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
               <label>Steering · {steering}°</label>
               <Slider
                 aria-label="Steering angle"
-                disabled={!manual}
+                disabled={!manual || !vehicleOn}
                 value={steering}
                 min={-30}
                 max={30}
                 onChange={(_, value) => setSteering(value)}
               />
               <p>Manual controls change the server's synthetic measurements, not a real vehicle.</p>
+            </details>
+            <details className="security-details">
+              <summary>Environmental conditions</summary>
+              <label>Ambient temperature · {ambient}°C</label>
+              <Slider
+                aria-label="Ambient temperature"
+                min={-20}
+                max={45}
+                value={ambient}
+                onChange={(_, value) => setAmbient(value)}
+              />
+              <label>Wind speed · {windSpeed} km/h</label>
+              <Slider
+                aria-label="Wind speed"
+                min={0}
+                max={80}
+                value={windSpeed}
+                onChange={(_, value) => setWindSpeed(value)}
+              />
+              <label className="stack-label">
+                Wind direction
+                <Select
+                  size="small"
+                  value={windDirection}
+                  onChange={(event) => setWindDirection(event.target.value)}
+                >
+                  <MenuItem value="head">Headwind</MenuItem>
+                  <MenuItem value="tail">Tailwind</MenuItem>
+                  <MenuItem value="cross">Crosswind</MenuItem>
+                </Select>
+              </label>
+              <p>
+                Illustrative aerodynamic and thermal model. Changes affect live generated telemetry,
+                not controlled experiments.
+              </p>
             </details>
           </Box>
         </Box>
@@ -369,6 +457,10 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
           <Radio size={13} /> The reference feed bypasses fault injection for observation only.
           Monitoring policies use the received measurements, not the reference feed.
         </p>
+        <Typography variant="body2">
+          Next expected update is estimated from the last received source timestamp and nominal
+          period; delivery and value changes are not guaranteed.
+        </Typography>
         <Box className="scroll">
           <table>
             <thead>
@@ -377,6 +469,8 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
                 <th>Reference</th>
                 <th>Received</th>
                 <th>Age</th>
+                <th>Period</th>
+                <th>Next expected update</th>
                 <th>Sequence</th>
               </tr>
             </thead>
@@ -399,6 +493,14 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
                     {store.snapshot[k]
                       ? `${Math.max(0, store.now - store.snapshot[k].sourceMs).toFixed(0)} ms`
                       : 'N/A'}
+                  </td>
+                  <td>{signals[k].period} ms</td>
+                  <td>
+                    {!store.connected || !store.snapshot[k]
+                      ? 'N/A'
+                      : store.now - store.snapshot[k].sourceMs >= signals[k].period
+                        ? 'Overdue'
+                        : `~${Math.ceil(signals[k].period - Math.max(0, store.now - store.snapshot[k].sourceMs))} ms`}
                   </td>
                   <td>{store.snapshot[k]?.sequence ?? 'N/A'}</td>
                 </tr>
