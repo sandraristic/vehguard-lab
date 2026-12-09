@@ -2,21 +2,12 @@ import { timingSafeEqual, createHash } from 'node:crypto';
 
 export const MAX_CLOUD_EVIDENCE_BYTES = 512 * 1024 * 1024;
 
-export const cloudEnabled = () => {
-  const checks = {
-    enabled: process.env.CLOUD_VALIDATION_ENABLED === '1',
-    codeValid: (process.env.CLOUD_VALIDATION_CODE || '').length >= 6,
-    tokenExists: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-    hostValid: /^[a-z0-9_-]+\.private\.blob\.vercel-storage\.com$/i.test(
-      process.env.CLOUD_BLOB_HOST || '',
-    ),
-    originExists: Boolean(process.env.PUBLIC_ORIGIN),
-  };
-
-  console.log('Cloud validation configuration:', checks);
-
-  return Object.values(checks).every(Boolean);
-};
+export const cloudEnabled = () =>
+  process.env.CLOUD_VALIDATION_ENABLED === '1' &&
+  (process.env.CLOUD_VALIDATION_CODE || '').length >= 6 &&
+  Boolean(process.env.BLOB_READ_WRITE_TOKEN) &&
+  /^[a-z0-9_-]+\.private\.blob\.vercel-storage\.com$/i.test(process.env.CLOUD_BLOB_HOST || '') &&
+  Boolean(process.env.PUBLIC_ORIGIN);
 
 const digest = (value) => createHash('sha256').update(value).digest();
 
