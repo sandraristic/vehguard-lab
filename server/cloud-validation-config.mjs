@@ -3,7 +3,7 @@ import { timingSafeEqual, createHash } from 'node:crypto';
 export const MAX_CLOUD_EVIDENCE_BYTES = 512 * 1024 * 1024;
 export const cloudEnabled = () =>
   process.env.CLOUD_VALIDATION_ENABLED === '1' &&
-  (process.env.CLOUD_VALIDATION_CODE || '').length >= 32 &&
+  (process.env.CLOUD_VALIDATION_CODE || '').length >= 6 &&
   Boolean(process.env.BLOB_READ_WRITE_TOKEN) &&
   /^[a-z0-9_-]+\.private\.blob\.vercel-storage\.com$/i.test(process.env.CLOUD_BLOB_HOST || '') &&
   Boolean(process.env.PUBLIC_ORIGIN);

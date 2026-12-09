@@ -64,7 +64,7 @@ class handler(BaseHTTPRequestHandler):
         token = os.environ.get('BLOB_READ_WRITE_TOKEN', '')
         origin = os.environ.get('PUBLIC_ORIGIN', '')
         supplied = self.headers.get('Authorization', '')
-        if (os.environ.get('CLOUD_VALIDATION_ENABLED') != '1' or len(code) < 32
+        if (os.environ.get('CLOUD_VALIDATION_ENABLED') != '1' or len(code) < 6
                 or not token or not HOST_PATTERN.fullmatch(host) or not origin
                 or self.headers.get('Origin') != origin
                 or not hmac.compare_digest(supplied.encode(), f'Bearer {code}'.encode())):
