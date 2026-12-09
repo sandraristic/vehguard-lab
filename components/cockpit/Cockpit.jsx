@@ -320,9 +320,13 @@ export const Cockpit = observer(function Cockpit({
                   <td>{signal.period} ms</td>
 
                   <td>
-                    <span className={isAccepted ? 'good' : 'warn'}>
-                      {isAccepted ? 'ACCEPTED' : 'UNAVAILABLE'}
-                    </span>
+                    <Box
+                      component="span"
+                      className={isAccepted ? 'good' : 'warn'}
+                      fontWeight="bold"
+                    >
+                      {isAccepted ? 'Accepted' : 'Unavailable'}
+                    </Box>
                   </td>
                 </tr>
               );

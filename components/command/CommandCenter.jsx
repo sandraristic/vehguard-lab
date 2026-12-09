@@ -219,11 +219,11 @@ export const CommandCenter = observer(function CommandCenter({ store, navigate }
 
                 <span>{signal.period * SIGNAL_PERIOD_MULTIPLIER} ms</span>
 
-                <span className={isAccepted ? 'good' : 'warn'}>
+                <Box component="span" className={isAccepted ? 'good' : 'warn'} fontWeight="bold">
                   <span className="signal-status-dot" />
 
                   {isAccepted ? 'Accepted' : 'Unavailable'}
-                </span>
+                </Box>
               </Box>
             );
           })}

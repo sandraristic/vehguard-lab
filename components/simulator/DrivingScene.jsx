@@ -361,9 +361,11 @@ export const DrivingScene = ({
                   <td>{formatSignalValue(key, currentSample?.value)}</td>
 
                   <td className={isSignalAccepted ? 'sim-ok' : 'sim-blocked'}>
-                    {isSignalAccepted
-                      ? formatSignalValue(key, currentSample?.value)
-                      : 'Unavailable'}
+                    <Box component="span" fontWeight="bold">
+                      {isSignalAccepted
+                        ? formatSignalValue(key, currentSample?.value)
+                        : 'Unavailable'}
+                    </Box>
                   </td>
                 </tr>
               );

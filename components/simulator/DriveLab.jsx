@@ -122,6 +122,7 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
   const [speed, setSpeed] = useState(72);
   const [steering, setSteering] = useState(0);
   const [points, setPoints] = useState([]);
+
   useEffect(() => {
     setPoints([]);
     const timer = setInterval(() => {
@@ -135,9 +136,11 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
     }, SAMPLE_INTERVAL_MS);
     return () => clearInterval(timer);
   }, [store, target]);
+
   useEffect(() => {
     if (store.connected) store.drive(manual, speed, steering);
   }, [store, store.connected, manual, speed, steering]);
+
   const isFaultActive = store.connected && store.activeFault !== 'nominal';
   const selected = SCENARIOS.find((s) => s.fault === fault);
   const handleRunFault = () => store.inject(fault, target, duration * 1000);
@@ -146,6 +149,7 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
     setTarget(preset.target);
     setDuration(preset.duration);
   };
+
   return (
     <Box className="drive-lab">
       <Box className="security-intro">
