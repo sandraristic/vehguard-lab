@@ -1,0 +1,648 @@
+/* Simulator layout */
+
+.simulator-v28 {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.simulator-v28 h2,
+.simulator-v28 h3,
+.simulator-v28 strong,
+.simulator-v28 b {
+    color: var(--ink);
+}
+
+.simulator-v28 p,
+.simulator-v28 small {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* Simulator header */
+
+.sim-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.simulator-v28 .sim-header h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    letter-spacing: -0.025em;
+}
+
+.simulator-v28 .sim-header p {
+    max-width: 460px;
+    margin: 0;
+    font-size: 12px;
+}
+
+/* Simulator status */
+
+.sim-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    background: var(--surface-low);
+}
+
+.sim-status strong,
+.sim-status small {
+    display: block;
+}
+
+.sim-status small {
+    margin-top: 2px;
+    font-size: 11px;
+}
+
+.sim-status.normal {
+    background: var(--green-bg);
+    color: var(--green);
+}
+
+.sim-status.warning {
+    background: var(--amber-bg);
+    color: var(--amber);
+}
+
+.sim-status strong {
+    color: inherit;
+}
+
+/* Policy selection */
+
+.sim-policy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.sim-policy > span {
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.sim-policy .MuiToggleButton-root {
+    padding: 5px 9px;
+    border-color: var(--edge);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+    text-transform: none;
+}
+
+.sim-policy .MuiToggleButton-root.Mui-selected {
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Simulator main grid */
+
+.sim-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 10px;
+}
+
+.sim-vehicle,
+.sim-focus {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--edge);
+    border-radius: 13px;
+    background: var(--surface-low);
+}
+
+/* Vehicle visualization */
+
+.sim-vehicle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: var(--hero-bg);
+    color: var(--accent);
+}
+
+.sim-vehicle-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    width: 100%;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.sim-vehicle-label small {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.sim-car-art {
+    display: block;
+    width: 100%;
+    height: clamp(110px, 14vw, 200px);
+}
+
+.sim-speed {
+    color: var(--ink);
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+}
+
+.sim-vehicle > small {
+    font-size: 10px;
+    text-align: center;
+}
+
+/* Signal focus */
+
+.sim-focus {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.simulator-v28 .sim-focus h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.sim-value-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.sim-value-pair > div {
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid var(--edge);
+    border-radius: 9px;
+    background: var(--surface);
+}
+
+.sim-value-pair small,
+.sim-decision small {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 10px;
+}
+
+.sim-value-pair strong {
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Policy decision */
+
+.sim-decision {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 5px;
+    padding: 11px;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+}
+
+.sim-decision.normal {
+    background: var(--green-bg);
+    color: var(--green);
+}
+
+.sim-decision.warning {
+    background: var(--amber-bg);
+    color: var(--amber);
+}
+
+.sim-decision strong {
+    color: inherit;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.sim-decision p {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 11px;
+}
+
+/* Signal age */
+
+.sim-age {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sim-age b {
+    display: block;
+    margin-top: 3px;
+}
+
+/* Telemetry flow */
+
+.sim-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.sim-flow-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+.sim-flow-node {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+    padding: 8px 6px;
+    border: 1px solid var(--edge);
+    border-radius: 9px;
+    background: var(--surface-low);
+    color: var(--accent);
+}
+
+.sim-flow-node svg {
+    flex-shrink: 0;
+}
+
+.sim-flow-node strong,
+.sim-flow-node small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.sim-flow-node strong {
+    font-size: 11px;
+}
+
+.sim-flow-node small {
+    margin-top: 3px;
+    font-size: 10px;
+}
+
+.sim-flow-node.warning {
+    background: var(--amber-bg);
+    color: var(--amber);
+}
+
+.sim-flow-arrow {
+    flex-shrink: 0;
+    color: var(--muted);
+}
+
+/* Telemetry table */
+
+.sim-table-wrap {
+    overflow: auto;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+}
+
+.sim-table {
+    width: 100%;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sim-table th,
+.sim-table td {
+    padding: 7px 8px;
+    border-color: var(--edge);
+    text-align: left;
+}
+
+.sim-table th {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.sim-table td {
+    color: var(--ink);
+}
+
+.sim-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.sim-table .sim-target td {
+    background: var(--accent-bg);
+}
+
+.sim-table td.sim-ok {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.sim-table td.sim-blocked {
+    color: var(--amber);
+    font-weight: 600;
+}
+
+/* Simulator footnote */
+
+.simulator-v28 .sim-footnote {
+    margin: 0;
+    font-size: 11px;
+}
+
+/* Fullscreen mode */
+
+.simulator-v28:fullscreen {
+    align-content: start;
+    max-width: none;
+    padding: clamp(16px, 3vw, 40px);
+    overflow: auto;
+    background: var(--canvas);
+    color: var(--ink);
+}
+
+.simulator-v28:fullscreen .sim-car-art {
+    height: min(28vh, 260px);
+}
+
+/* Simulator animation */
+
+.sim-motion {
+    animation: sim-lanes 1.5s linear infinite;
+}
+
+@keyframes sim-lanes {
+    to {
+        stroke-dashoffset: -60;
+    }
+}
+
+/* Simulator accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .sim-motion {
+        animation: none;
+    }
+}
+
+/* Simulator responsive layout */
+
+@media (max-width: 1250px) {
+    .sim-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sim-flow-item:nth-child(2) .sim-flow-arrow {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .sim-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sim-policy .MuiToggleButtonGroup-root {
+        flex-wrap: wrap;
+    }
+
+    .sim-flow-item .sim-flow-arrow {
+        display: none;
+    }
+
+    .sim-car-art {
+        height: 160px;
+    }
+}
+
+/* Security lab layout */
+
+.drive-lab {
+    gap: 14px;
+}
+
+.security-intro p {
+    margin: 0 0 2px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.drive-lab .security-primary {
+    padding: 16px;
+    border: 1px solid var(--accent-edge);
+    box-shadow: var(--vg-shadow), 0 0 0 2px var(--accent-bg);
+}
+
+.security-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(245px, 290px);
+    align-items: start;
+    gap: 16px;
+}
+
+.security-scene,
+.security-controls {
+    min-width: 0;
+}
+
+/* Security controls */
+
+.security-controls {
+    display: grid;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid var(--edge);
+    border-radius: 13px;
+    background: var(--surface-low);
+}
+
+.security-controls h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 15px;
+}
+
+.security-controls p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.security-controls .security-fault-options,
+.security-controls .security-presets {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin: 0;
+}
+
+/* Fault scenarios */
+
+.security-controls .scenario-option {
+    gap: 3px;
+    min-height: 0;
+    padding: 8px 10px;
+    border-radius: 9px;
+    text-align: left;
+}
+
+.security-controls .scenario-option strong {
+    font-size: 12px;
+}
+
+.security-controls .scenario-option span {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* Security form controls */
+
+.security-controls label {
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.security-controls .stack-label {
+    margin: 0;
+}
+
+.security-controls .MuiSlider-root {
+    margin: 0;
+    padding: 10px 0;
+}
+
+/* Expandable security details */
+
+.security-details {
+    padding-top: 9px;
+    border-top: 1px solid var(--edge);
+}
+
+.security-details summary,
+.security-advanced summary {
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.security-details[open] summary,
+.security-advanced[open] summary {
+    margin-bottom: 10px;
+}
+
+.security-details .drive-actions {
+    gap: 5px;
+    margin: 0 0 8px;
+}
+
+.security-details .MuiButton-root {
+    font-size: 11px;
+}
+
+/* Security explanations */
+
+.security-explanation {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.security-explanation > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 11px;
+    border: 1px solid var(--edge);
+    border-radius: 11px;
+    background: var(--surface);
+}
+
+.security-explanation > div > span {
+    padding: 5px 7px;
+    border-radius: 6px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.security-explanation strong {
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.security-explanation p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Advanced security tools */
+
+.security-advanced-content {
+    display: grid;
+    gap: 12px;
+}
+
+.security-advanced-content > .panel {
+    box-shadow: none;
+}
+
+/* Security scene visualization */
+
+.security-scene .sim-car-art {
+    height: clamp(150px, 16vw, 230px);
+}
+
+/* Security lab responsive layout */
+
+@media (max-width: 1050px) {
+    .security-workbench {
+        grid-template-columns: 1fr;
+    }
+
+    .security-controls .security-fault-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .security-explanation,
+    .security-controls .security-fault-options {
+        grid-template-columns: 1fr;
+    }
+
+    .drive-lab .security-primary {
+        padding: 10px;
+    }
+}

@@ -1,0 +1,794 @@
+/* Guide layout */
+
+.start-guide {
+    display: grid;
+}
+
+.start-guide > .panel {
+    margin: 0;
+}
+
+/* Guide hero */
+
+.start-guide .hero h1 {
+    max-width: none;
+    margin: 8px 0;
+}
+
+.start-guide .hero > p {
+    max-width: 850px;
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+.start-guide .hero .actions {
+    gap: 8px;
+}
+
+/* Guide workflow */
+
+.start-guide .flow-step {
+    padding: 12px;
+}
+
+.start-guide .flow-step > svg {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 4px;
+}
+
+.start-guide .flow-step h3 {
+    margin: 5px 0;
+    font-weight: 700;
+}
+
+.start-guide .flow-step p {
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+.start-guide .three-up {
+    grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 180px), 1fr)
+  );
+}
+
+/* Guided tutorial */
+
+.start-guide .tutorial-panel .MuiLinearProgress-root {
+    margin: 8px 0 12px;
+}
+
+.start-guide .tutorial-steps {
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.start-guide .tutorial-steps button {
+    padding: 6px 9px;
+}
+
+.start-guide .tutorial-readings,
+.start-guide .tutorial-note {
+    margin: 10px 0;
+}
+
+.start-guide .tutorial-readings > div {
+    gap: 4px;
+    padding: 10px;
+}
+
+.start-guide .tutorial-footer {
+    margin-top: 10px;
+}
+
+/* Policy picker */
+
+.policy-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    background: var(--surface-low);
+}
+
+.policy-picker strong {
+    font-size: 13px;
+}
+
+.policy-picker small {
+    flex-basis: 100%;
+    color: var(--muted);
+}
+
+.policy-picker .MuiToggleButton-root {
+    padding: 6px 12px;
+    font-size: 12px;
+    text-transform: none;
+}
+
+.policy-picker .MuiToggleButton-root.Mui-selected {
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Live comparison */
+
+.live-compare .policy-card {
+    text-align: left;
+}
+
+/* Command center signals */
+
+.cc-signal {
+    grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 0.8fr)
+    minmax(0, 0.8fr)
+    minmax(0, 1fr);
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.cc-signal-header {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.signal-status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Responsive layout */
+
+@media (max-width: 650px) {
+    .start-guide .flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .policy-picker .MuiToggleButtonGroup-root {
+        flex-wrap: wrap;
+    }
+
+    .cc-signal {
+        gap: 4px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .start-guide .flow {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Live comparison refinements */
+
+.live-compare .policy-card small {
+    color: var(--muted);
+}
+
+/* Guide controls */
+
+.start-guide .hero .actions .MuiButton-root {
+    min-height: 32px;
+}
+
+/* Workspace layout */
+
+#main-content > .workspace-topbar h1 {
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.2;
+}
+
+#main-content > .workspace-topbar {
+  gap: 10px;
+}
+
+/* Panel layout and typography */
+
+.panel {
+  padding: clamp(13px, 1.45vw, 19px);
+  margin-bottom: 14px;
+}
+
+.panel h2,
+.panel .section-head h2 {
+  margin-block: 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.panel h3,
+.panel .flow-step h3 {
+  margin-block: 4px 7px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.panel p {
+  margin-block: 6px 10px;
+  line-height: 1.55;
+}
+
+/* Hero sections */
+
+.start-guide > .panel {
+  padding: clamp(13px, 1.4vw, 19px);
+}
+
+.start-guide .hero h1,
+.panel.cc-hero h2,
+.panel.about-hero h2 {
+  margin-block: 6px 10px;
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.25;
+}
+
+.panel.cc-hero,
+.panel.about-hero {
+  padding: clamp(16px, 1.8vw, 24px);
+}
+
+.hero-visual svg {
+  max-width: 220px;
+}
+
+/* Grid spacing */
+
+.cc-metrics,
+.cc-workflows,
+.cc-split,
+.flow,
+.pipeline,
+.cockpit {
+  gap: 12px;
+}
+
+.cc-metrics,
+.cc-workflows {
+  margin-bottom: 14px;
+}
+
+/* Command center metrics */
+
+.cc-metric {
+  padding: 15px;
+}
+
+.metric-top {
+  min-height: 32px;
+  gap: 8px;
+}
+
+.metric-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.cc-metric strong {
+  margin-block: 9px 5px;
+  font-size: 27px;
+}
+
+.cc-signal,
+.cc-event {
+  padding-block: 9px;
+}
+
+/* Card spacing */
+
+.flow-step,
+.help-card,
+.metric-guide-card,
+.cc-workflow,
+.research-display,
+.research-details,
+.experiment-console {
+  padding: 12px;
+}
+
+/* Research archive */
+
+.archive-card {
+  padding: 12px;
+  gap: 6px;
+}
+
+.archive-card h3 {
+  font-size: 14px;
+}
+
+/* Guide and help sections */
+
+.section-intro-panel .section-intro-grid,
+.inline-help-grid {
+  gap: 8px;
+}
+
+.start-guide,
+.start-guide .flow {
+  gap: 10px;
+}
+
+.start-guide .hero .actions {
+  margin: 10px 0 12px;
+}
+
+/* Workspace buttons */
+
+#main-content .MuiButton-root {
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+#main-content .evidence-actions .MuiButton-root {
+  min-width: 0;
+  white-space: normal;
+}
+
+/* Theme switch */
+
+.theme-switch {
+  padding: 3px;
+  border-radius: 11px;
+}
+
+.theme-switch button {
+  padding: 6px 9px;
+  border-radius: 8px;
+}
+
+/* Sidebar navigation */
+
+.workspace-sidebar .nav-button {
+  min-height: 41px;
+  padding-block: 6px;
+}
+
+.workspace-sidebar .nav-button.active,
+.workspace-sidebar .nav-button.active:hover:not(:disabled) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.workspace-sidebar .nav-button.active::before {
+  transform: scaleY(0);
+}
+
+.workspace-sidebar .nav-button.active .nav-copy strong {
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.workspace-sidebar .nav-button.active .nav-icon-wrap {
+  color: var(--accent);
+}
+
+.workspace-sidebar.is-collapsed .nav-button.active .nav-icon-wrap {
+  border-radius: 7px;
+  background: var(--accent-bg);
+}
+
+/* Live comparison policy picker */
+
+.live-compare .policy-picker {
+  gap: 6px 12px;
+  margin: 8px 0;
+  padding: 8px 10px;
+}
+
+.live-compare .policy-picker .MuiToggleButton-root {
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+.live-compare .policy-picker small {
+  flex-basis: auto;
+  font-size: 11px;
+}
+
+/* Live comparison pipeline */
+
+.live-compare .pipeline .flow-step {
+  min-height: 0;
+  padding: 10px;
+}
+
+.live-compare .live-value {
+  margin: 5px 0;
+  font-size: 24px;
+}
+
+.live-compare .explanation {
+  margin: 10px 0;
+  padding: 9px 12px;
+}
+
+/* Live comparison policy cards */
+
+.live-compare .policy-card {
+  gap: 5px;
+  min-height: 0;
+  height: 100%;
+  padding: 11px;
+  cursor: pointer;
+  transition: background 160ms, border-color 160ms;
+}
+
+.live-compare .policy-card strong {
+  font-size: 13px;
+}
+
+.live-compare .policy-card .policy-value {
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.live-compare .policy-card .policy-description {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.live-compare .policy-card:not(.selected):hover {
+  border-color: var(--accent);
+  background: var(--surface-high);
+  transform: none;
+}
+
+.live-compare .policy-card.selected {
+  border-color: var(--accent);
+}
+
+.live-compare .policy-card.selected > small:last-child {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Desktop layout */
+
+@media (min-width: 901px) {
+  #main-content {
+    --workspace-gutter: clamp(16px, 2vw, 30px);
+  }
+
+  #main-content > .workspace-topbar {
+    margin-bottom: 16px;
+    padding-block: 12px;
+  }
+
+  .workspace-sidebar {
+    --sidebar-expanded: 242px;
+    --sidebar-compact: 72px;
+
+    padding-top: 15px;
+  }
+
+  html {
+    scroll-padding-top: 85px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+  .live-compare .policy-picker small {
+    flex-basis: 100%;
+  }
+
+  .live-compare .flow.three {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .live-compare .policy-card {
+    transition: none;
+  }
+}
+
+/* Compact experiment configuration */
+.research-configuration {
+  container-type: inline-size;
+}
+
+.research-configuration .research-visibility-alert.MuiAlert-root {
+  margin: 12px 0 16px;
+  padding: 6px 12px;
+  align-items: flex-start;
+  font-size: 12px;
+}
+
+.research-configuration .research-visibility-alert .MuiAlert-message {
+  padding: 4px 0;
+  width: 100%;
+}
+
+.research-configuration .research-visibility-alert .MuiAlertTitle-root {
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.research-visibility-details {
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+.research-visibility-details summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.research-visibility-details[open] summary {
+  margin-bottom: 5px;
+}
+
+.research-config-group {
+  margin-top: 14px;
+}
+
+.research-config-group + .research-config-group {
+  padding-top: 12px;
+  border-top: 1px solid var(--edge);
+}
+
+.research-configuration .research-config-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.research-config-heading svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.research-config-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.research-config-field {
+  min-width: 0;
+}
+
+.research-config-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 26px;
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+
+.research-config-label .MuiTypography-root {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.research-config-label .research-config-help.MuiIconButton-root {
+  flex-shrink: 0;
+  padding: 5px;
+  color: var(--muted);
+}
+
+.research-config-label .research-config-help:hover {
+  color: var(--accent);
+}
+
+.research-config-field .MuiOutlinedInput-root {
+  min-height: 36px;
+  font-size: 12px;
+  border-radius: 9px !important;
+}
+
+.research-config-field .MuiSelect-select.MuiSelect-outlined {
+  min-height: 18px;
+  padding: 8px 30px 8px 10px;
+  line-height: 18px;
+}
+
+.research-config-field .MuiSelect-icon {
+  font-size: 18px;
+}
+
+@container (max-width: 860px) {
+  .research-config-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 420px) {
+  .research-config-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Guide cards */
+
+.start-guide .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px;
+    border-radius: 13px;
+}
+
+.start-guide .guide-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.guide-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--accent-bg);
+    color: var(--accent);
+}
+
+.guide-card-icon svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+.start-guide .guide-card-heading h3 {
+    min-width: 0;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.start-guide .guide-card .guide-card-description {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.start-guide .guide-card-action {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-left: 0;
+}
+
+/* Guide grids */
+
+.start-guide .guide-telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.start-guide .guide-workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+    .start-guide .guide-telemetry-grid,
+    .start-guide .guide-workflow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .start-guide {
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .start-guide > .panel {
+        min-width: 0;
+        padding: 13px;
+        border-radius: 14px;
+    }
+
+    .start-guide .hero h1 {
+        font-size: 20px;
+        line-height: 1.3;
+    }
+
+    .start-guide .hero > p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .start-guide .guide-telemetry-grid,
+    .start-guide .guide-workflow-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .start-guide .guide-card {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .guide-card-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+    }
+
+    .guide-card-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .start-guide .guide-card-heading h3 {
+        font-size: 13px;
+    }
+
+    .start-guide .guide-card .guide-card-description {
+        font-size: 12px;
+        line-height: 1.55;
+    }
+
+    .start-guide .guide-card-action {
+        min-height: 32px;
+        font-size: 12px;
+    }
+
+    .start-guide .hero .actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 7px;
+        margin: 14px 0;
+    }
+    .start-guide .hero .actions > .MuiButton-root {
+        width: 100%;
+        min-height: 34px;
+    }
+
+    .start-guide .three-up,
+    .start-guide .flow.two,
+    .start-guide .flow.three,
+    .start-guide .tutorial-readings {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -1,0 +1,716 @@
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #10141c;
+  --surface: #191f2a;
+  --surface-low: #141a23;
+  --surface-high: #222b38;
+  --edge: #303c4b;
+  --ink: #edf2f8;
+  --muted: #aab8ca;
+  --accent: #76e2e2;
+  --accent-bg: #16383e;
+  --accent-edge: #367078;
+  --primary: #76e2e2;
+  --primary-ink: #10252b;
+  --green: #81e5b1;
+  --green-bg: #17352c;
+  --amber: #ffd18a;
+  --amber-bg: #382d1c;
+  --vg-surface: var(--surface);
+  --vg-surface-high: var(--surface-high);
+  --vg-border: var(--edge);
+  --vg-muted: var(--muted);
+  --vg-shadow: 0 3px 8px #0002, 0 12px 30px #0002;
+  --hero-bg: linear-gradient(115deg,#162b35,#19232f 64%,#192d3a);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --green-bg: #e7f5ed;
+  --amber-bg: #fff4df;
+}
+
+html body {
+  background: var(--canvas) !important;
+  font-size: 14px;
+}
+
+#root {
+  color: var(--ink);
+}
+
+main {
+  max-width: 1800px;
+  padding: clamp(20px,2.6vw,42px);
+}
+
+main > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-color: var(--edge);
+  margin-bottom: 24px;
+}
+
+main > header h1 {
+  font-size: clamp(26px,2.5vw,34px);
+  letter-spacing: -.04em;
+}
+
+.eyebrow,
+.navlabel {
+  color: var(--muted);
+  letter-spacing: .11em;
+}
+
+.panel {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  box-shadow: var(--vg-shadow);
+}
+
+.panel h2,
+.panel h3,
+h3,
+.cc-metric strong,
+.cc-workflow h3,
+.metric-guide-card h3 {
+  color: var(--ink);
+}
+
+.panel p,
+p,
+.cc-metric p,
+.cc-workflow p,
+.metric-guide-card p {
+  color: var(--muted);
+}
+
+.workspace-sidebar {
+  color: var(--ink);
+  width: 250px;
+}
+
+.workspace-sidebar .brand-mark {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent-edge);
+  box-shadow: none;
+}
+
+.workspace-sidebar .brand-subtitle,
+.workspace-version,
+.workspace-sidebar .nav-button small {
+  color: var(--muted);
+}
+
+.workspace-sidebar .nav-button {
+  color: var(--muted);
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+
+.workspace-sidebar .nav-button strong {
+  color: inherit;
+}
+
+.workspace-sidebar .nav-icon-wrap,
+.workspace-sidebar .nav-button.active .nav-icon-wrap {
+  color: var(--accent);
+  background: none;
+}
+
+.workspace-sidebar .nav-button.active,
+.workspace-sidebar .nav-button:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent-edge);
+  box-shadow: none;
+}
+
+.workspace-sidebar .nav-button::before,
+.workspace-sidebar .nav-button[aria-current='page']::before {
+  background: var(--accent);
+}
+
+.workspace-sidebar .sidebar-status-card {
+  background: var(--surface-low);
+  border: 1px solid var(--edge);
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.theme-switch {
+  display: flex;
+  gap: 3px;
+  background: var(--surface-low);
+  border: 1px solid var(--edge);
+}
+
+.theme-switch button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: 600 12px Inter,sans-serif;
+  cursor: pointer;
+}
+
+.theme-switch button[aria-pressed=true] {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--edge);
+  box-shadow: 0 2px 4px #0001;
+}
+
+.theme-switch button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.cc-hero,
+.about-hero {
+  background: var(--hero-bg);
+  padding: clamp(24px,3vw,44px);
+}
+
+.cc-hero h2 {
+  font-size: clamp(30px,3.2vw,46px);
+  letter-spacing: -.05em;
+  margin: 10px 0 16px;
+  line-height: 1.12;
+}
+
+.cc-hero p {
+  max-width: 620px;
+  font-size: 14px;
+}
+
+.hero-visual span {
+  color: var(--muted);
+}
+
+.cc-metric {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  box-shadow: var(--vg-shadow);
+}
+
+.metric-top {
+  display: flex;
+  align-items: center;
+}
+
+.metric-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.cc-metric .metric-icon svg {
+  margin: 0;
+  color: inherit;
+}
+
+.cc-metric small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.cc-metric strong {
+  font: 600 32px/1.25 Inter,sans-serif;
+  letter-spacing: -.045em;
+  margin: 16px 0 9px;
+}
+
+.cc-metric p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.metric-online strong {
+  color: var(--green);
+}
+
+.metric-offline strong {
+  color: var(--amber);
+}
+
+.cc-workflow,
+.metric-guide-card,
+.help-card,
+.flow-step,
+.archive-card,
+.tutorial-readings>div,
+.scenario-option,
+.network-stage,
+.policy-card,
+.impact-card,
+.inspector-values>div,
+.lab-workflow>div {
+  background: var(--surface-low);
+  color: var(--ink);
+  border-color: var(--edge);
+  border-radius: 15px;
+  box-shadow: none;
+}
+
+.cc-workflow>svg,
+.about-grid svg,
+.flow-step>svg {
+  color: var(--accent);
+}
+
+.help-card.emphasis,
+.scenario-option.selected,
+.policy-card.selected,
+.selected-row,
+.tutorial-note,
+.tutorial-steps button.current {
+  background: var(--accent-bg);
+  border-color: var(--accent-edge);
+  color: var(--accent);
+}
+
+.cc-event small,
+.help-card small,
+.metric-guide-card small,
+.archive-card small,
+.tutorial-readings small,
+.scenario-option span,
+.policy-card small,
+.lab-workflow small,
+.note,
+footer,
+.split small,
+.big small,
+.speednumber small,
+.gear span {
+  color: var(--muted);
+}
+
+.cc-signal,
+.cc-event,
+.research-reading,
+td,
+th,
+.split {
+  border-color: var(--edge);
+}
+
+th {
+  color: var(--muted);
+  background: var(--surface-low);
+}
+
+.section-intro-panel,
+.research-hero,
+.research-display,
+.research-details,
+.experiment-console {
+  background: var(--surface-low);
+  color: var(--ink);
+  border-color: var(--edge);
+  box-shadow: none;
+}
+
+.section-intro-panel,
+.research-hero {
+  background: var(--surface);
+}
+
+.research-display h3,
+.lab-workflow strong,
+.research-reading span,
+.cc-event strong {
+  color: var(--ink);
+}
+
+.lab-workflow>div>span {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.good,
+.research-accepted {
+  color: var(--green);
+}
+
+.warn,
+.research-unavailable {
+  color: var(--amber);
+}
+
+.gear,
+.vehicle h2,
+.inspector-values strong,
+.chart-legend,
+.signal-link {
+  color: var(--accent);
+}
+
+.inspector-values>div:nth-child(2) strong,
+.chart-legend span+span {
+  color: var(--amber);
+}
+
+.statusline,
+.explanation,
+.tutorial-steps button {
+  background: var(--surface-low);
+  color: var(--ink);
+  border-color: var(--edge);
+}
+
+.statusline span {
+  color: var(--muted);
+}
+
+.batterybar {
+  background: var(--surface-high);
+}
+
+.MuiOutlinedInput-root {
+  background: var(--surface-low);
+  color: var(--ink);
+  border-radius: 12px !important;
+}
+
+.MuiOutlinedInput-notchedOutline {
+  border-color: var(--edge) !important;
+}
+
+.MuiInputLabel-root,
+.MuiFormHelperText-root {
+  color: var(--muted) !important;
+}
+
+.MuiButton-outlined:not(.Mui-disabled),
+.evidence-actions .MuiButton-outlined:not(.Mui-disabled),
+.section-intro-head .section-intro-badge {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--accent-edge);
+  box-shadow: none;
+}
+
+.MuiButton-outlined:not(.Mui-disabled):hover,
+.evidence-actions .MuiButton-outlined:not(.Mui-disabled):hover,
+.section-intro-head .section-intro-badge:hover {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.MuiButton-containedPrimary:not(.Mui-disabled),
+.MuiButton-containedPrimary:not(.Mui-disabled):hover {
+  background: var(--primary);
+  color: var(--primary-ink);
+  box-shadow: 0 4px 10px #08778222;
+}
+
+.evidence-actions .MuiButton-root.Mui-disabled {
+  background: var(--surface-high);
+  color: var(--muted);
+  border-color: var(--edge);
+  box-shadow: none;
+}
+
+.research-visibility-alert.MuiAlert-root {
+  background: var(--amber-bg) !important;
+  color: var(--amber) !important;
+  border-color: var(--amber);
+  border-radius: 14px;
+}
+
+.research-visibility-alert .MuiAlert-icon {
+  color: var(--amber);
+}
+
+button:focus-visible,
+summary:focus-visible,
+.workspace-sidebar .nav-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The road itself retains its dark simulation environment; surrounding instruments follow the theme. */
+
+@media (max-width: 900px) {
+  .workspace-sidebar {
+    width: auto;
+  }
+
+  .cc-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  main {
+    padding: 16px;
+  }
+
+  .theme-switch button span {
+    display: none;
+  }
+}
+
+/* v2.3: deep navy monitoring workspace and explicit semantic contrast.
+   Only decorative road/vehicle artwork retains its own dark palette. */
+
+:root[data-theme='dark'],
+:root:not([data-theme]) {
+  --canvas: #080f1c;
+  --surface: #111c2e;
+  --surface-low: #0d1727;
+  --surface-high: #1a2940;
+  --edge: #293d57;
+  --ink: #f1f5fb;
+  --muted: #a6b8d0;
+  --accent: #60d7f2;
+  --accent-bg: #102e42;
+  --accent-edge: #285c78;
+  --primary: #60d7f2;
+  --primary-ink: #081b2b;
+  --green: #58dfa5;
+  --amber: #f8c66a;
+  --danger: #ff9caa;
+  --danger-bg: #351e2d;
+  --hero-bg: linear-gradient(110deg,#14253e,#101d32 70%,#102d40);
+  --vg-shadow: 0 6px 20px #0003;
+}
+
+:root[data-theme='light'] {
+  --canvas: #f0f4f9;
+  --surface: #ffffff;
+  --surface-low: #f7f9fc;
+  --surface-high: #e7eef7;
+  --edge: #cad5e3;
+  --ink: #15243a;
+  --muted: #455a73;
+  --accent: #075f91;
+  --accent-bg: #e2f1fa;
+  --accent-edge: #93bdd8;
+  --primary: #075f91;
+  --primary-ink: #fff;
+  --green: #126841;
+  --amber: #794b08;
+  --danger: #a32139;
+  --danger-bg: #fff0f2;
+  --hero-bg: linear-gradient(110deg,#ffffff,#f5faff 70%,#e4f0fb);
+  --vg-shadow: 0 2px 5px #1834530c,0 8px 24px #1834530a;
+}
+
+html body {
+  color: var(--ink) !important;
+}
+
+.workspace-sidebar .brand-title,
+.workspace-sidebar .sidebar-status-head,
+.workspace-sidebar .nav-copy strong,
+.help-card strong,
+.hero h1,
+.lab-intro h2,
+.flow-step h3,
+.experiment-state,
+.experiment-progress-heading {
+  color: var(--ink);
+}
+
+.workspace-sidebar .brand-subtitle,
+.workspace-sidebar .nav-chevron,
+.workspace-sidebar .nav-copy small,
+.controls label,
+.inspector-values small,
+.network-stage span,
+.experiment-duration,
+.experiment-progress-footer,
+.empty-state,
+.pipeline-arrow,
+.session-tag {
+  color: var(--muted);
+}
+
+.research-details summary,
+.network-stage small,
+.network-stage b,
+.experiment-progress-heading strong,
+.vehicle-art {
+  color: var(--accent);
+}
+
+.hero,
+.command-hero,
+.lab-intro {
+  background: var(--hero-bg);
+  border-color: var(--edge);
+}
+
+.live-value {
+  color: var(--ink);
+}
+
+.blocked .live-value,
+.network-fault b {
+  color: var(--amber);
+}
+
+.network-stage.network-fault {
+  background: var(--amber-bg);
+  border-color: var(--amber);
+}
+
+.network-stage.network-fault b {
+  color: var(--amber);
+}
+
+.network-stage:not(:last-child)::after {
+  color: var(--accent);
+}
+
+.experiment-console progress,
+.experiment-console progress::-webkit-progress-bar {
+  background: var(--surface-high);
+}
+
+.experiment-console progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.experiment-console progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+.experiment-buttons .experiment-run-button:not(.Mui-disabled),
+.experiment-buttons .experiment-run-button:not(.Mui-disabled):hover {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.experiment-buttons .experiment-stop-button:not(.Mui-disabled),
+.experiment-buttons .experiment-stop-button:not(.Mui-disabled):hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.experiment-buttons .MuiButton-root.Mui-disabled {
+  background: var(--surface-high);
+  color: var(--muted);
+  border-color: var(--edge);
+}
+
+.MuiSelect-icon,
+.MuiInputAdornment-root,
+.MuiSvgIcon-root.MuiSelect-icon {
+  color: var(--muted);
+}
+
+.MuiMenu-paper,
+.MuiDialog-paper,
+.MuiPopover-paper {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+}
+
+.MuiMenuItem-root.Mui-selected {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.MuiMenuItem-root:hover {
+  background: var(--surface-high);
+}
+
+.MuiOutlinedInput-input,
+.MuiSelect-select {
+  color: var(--ink);
+}
+
+.MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
+  border-color: var(--edge) !important;
+}
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--muted) !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--accent) !important;
+}
+
+.MuiButton-root.Mui-disabled {
+  color: var(--muted);
+  opacity: .65;
+}
+
+.MuiAlert-standardError,
+.MuiAlert-outlinedError {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.MuiAlert-standardError .MuiAlert-icon,
+.MuiAlert-outlinedError .MuiAlert-icon {
+  color: var(--danger);
+}
+
+.cc-metric {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.cc-metric::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--accent);
+  opacity: .45;
+}
+
+.metric-online::before {
+  background: var(--green);
+  opacity: .85;
+}
+
+.metric-offline::before {
+  background: var(--amber);
+  opacity: .85;
+}
+
+.cc-metric strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.panel {
+  border-radius: 16px;
+}
+
+.cc-hero {
+  border-radius: 20px;
+}
+
+.cc-event-dot {
+  background: var(--green);
+}
+
+.cc-event-dot.fault {
+  background: var(--amber);
+}
+
+.workspace-sidebar .nav-button:hover:not(:disabled) {
+  transform: none;
+}

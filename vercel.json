@@ -1,0 +1,45 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "yarn build",
+  "outputDirectory": "out",
+  "cleanUrls": true,
+  "functions": {
+    "api/ws.mjs": {
+      "maxDuration": 300
+    },
+    "api/cloud-validation.py": {
+      "maxDuration": 300,
+      "includeFiles": "validation/validate_signals.py"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/ws",
+      "destination": "/api/ws"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+/* General controls */
+
+.MuiButton-root {
+    border-radius: 12px !important;
+}
+
+.MuiButton-root.MuiButton-sizeSmall {
+    min-height: 32px;
+    padding: 5px 9px;
+    font-size: 12px;
+}
+
+.evidence-actions .MuiButton-root,
+.experiment-buttons .MuiButton-root {
+    min-width: 0;
+    min-height: 38px;
+    box-shadow: none;
+}
+
+/* Panel typography */
+
+.panel h2 {
+    letter-spacing: -0.025em;
+}
+
+.panel h3,
+.section-intro-head h2 {
+    font-weight: 600;
+}
+
+/* Archive heading */
+
+.archive-heading {
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.archive-heading h2 {
+    margin: 0;
+}
+
+.archive-heading p {
+    margin: 4px 0 0;
+    font-size: 12px;
+}
+
+.archive-hint {
+    margin: 12px 0 16px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.archive-panel > .MuiAlert-root {
+    margin-bottom: 16px;
+}
+
+/* Archive grid */
+
+.archive-grid {
+    grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 245px), 1fr)
+  );
+    gap: 12px;
+}
+
+/* Archive card */
+
+.archive-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--edge);
+    border-radius: 15px;
+    background: var(--surface-low);
+    box-shadow: none;
+    transition: border-color 160ms, box-shadow 160ms;
+}
+
+.archive-card.is-selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-edge);
+}
+
+.archive-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.archive-card-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent-bg);
+    color: var(--accent);
+}
+
+.archive-card h3 {
+    margin: 3px 0 0;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.archive-card small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* Archive status */
+
+.archive-status {
+    padding: 3px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.archive-status.complete {
+    color: var(--green);
+    background: var(--green-bg);
+}
+
+.archive-status.partial {
+    color: var(--amber);
+    background: var(--amber-bg);
+}
+
+/* Archive metadata */
+
+.archive-facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin: 3px 0 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.archive-facts strong {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+/* Archive actions */
+
+.archive-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--edge);
+}
+
+.archive-actions .MuiButton-root {
+    min-width: 0;
+    min-height: 32px;
+    padding: 5px 8px;
+    border-radius: 8px !important;
+    font-size: 12px;
+    box-shadow: none;
+}
+
+.archive-actions .MuiButton-startIcon {
+    margin-left: 0;
+    margin-right: 5px;
+}
+
+.archive-actions > .MuiButton-root:last-of-type {
+    margin-left: auto;
+}
+
+.archive-actions .MuiButton-root.MuiButton-colorError {
+    color: #b42336;
+}
+
+:root[data-theme='dark']
+.archive-actions
+.MuiButton-root.MuiButton-colorError {
+    color: #ffa0a8;
+}
+
+/* Archive loader */
+
+.archive-loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 96px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Sidebar controls */
+
+.sidebar-toggle {
+    flex-shrink: 0;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .archive-card {
+        transition: none;
+    }
+}

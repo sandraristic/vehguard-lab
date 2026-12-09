@@ -1,0 +1,47 @@
+{
+  "name": "vehguard-lab",
+  "version": "3.0.0",
+  "description": "A browser-based research platform for automotive telemetry simulation, freshness evaluation and controlled experimental studies.",
+  "author": "Sandra Ristić",
+  "private": true,
+  "type": "module",
+  "keywords": [
+    "automotive-telemetry",
+    "data-freshness",
+    "vehicle-simulation",
+    "software-engineering",
+    "empirical-research",
+    "reproducibility"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n frontend,backend -c cyan,magenta \"yarn dev:frontend\" \"yarn dev:backend\"",
+    "dev:frontend": "next dev --hostname 127.0.0.1 --port 3000",
+    "dev:backend": "node server/index.mjs",
+    "build": "next build",
+    "start": "node server/start.mjs",
+    "test": "node validation/test_research.mjs",
+    "format": "prettier --write pages components stores lib services styles server validation next.config.mjs package.json"
+  },
+  "dependencies": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@fontsource/inter": "5.2.5",
+    "@fontsource/rajdhani": "5.2.5",
+    "@mui/material": "7.3.4",
+    "lucide-react": "0.468.0",
+    "mobx": "6.13.7",
+    "mobx-react-lite": "4.1.0",
+    "next": "^16.3.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "ws": "8.23.1",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.2",
+    "prettier": "3.6.2"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
