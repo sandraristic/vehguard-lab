@@ -21,15 +21,27 @@ export const WorkspaceSidebar = ({ page, researchBusy, sidebarCollapsed, onClose
         <Box
           component={researchBusy ? 'span' : Link}
           {...(researchBusy ? { 'aria-disabled': true } : { href: '/' })}
-          className="brand-mark"
+          aria-label="VehGuard Lab - Home"
           onClick={researchBusy ? undefined : onClose}
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1.25,
+            minWidth: 0,
+            color: 'inherit',
+            textDecoration: 'none',
+            cursor: researchBusy ? 'default' : 'pointer',
+          }}
         >
-          <img src="/vehguard.svg" alt="VehGuard logo" />
-        </Box>
+          <Box className="brand-mark">
+            <img src="/vehguard.svg" alt="" />
+          </Box>
 
-        <Box className="brand-copy">
-          <Box className="brand-title">VehGuard Lab</Box>
-          <Box className="brand-subtitle">Vehicle telemetry research</Box>
+          <Box className="brand-copy">
+            <Box className="brand-title">VehGuard Lab</Box>
+
+            <Box className="brand-subtitle">Vehicle telemetry research</Box>
+          </Box>
         </Box>
 
         {onClose && (
