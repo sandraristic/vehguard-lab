@@ -12,7 +12,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 
-import { ClipboardCheck, Upload, Download, Eye, EyeOff } from 'lucide-react';
+import { ClipboardCheck, Upload, Download, Eye, EyeOff, ShieldCheck, Database, History, FileJson, Clock, Activity, Percent, Bell, Timer, RefreshCw, Info, LockKeyhole } from 'lucide-react';
 
 import { listExperiments, getExperimentEvidence, downloadFile } from '@/services/experimentHistory';
 
@@ -65,6 +65,92 @@ const getValidationApiUrl = () => {
 
   return `${base}/api/research-validation`;
 };
+
+const styles = {
+  root: { display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 },
+  panel: { backgroundColor: 'var(--surface)', border: '1px solid var(--edge)', borderRadius: '16px', padding: 'clamp(16px, 2.5vw, 26px)', minWidth: 0 },
+  hero: {
+    display: 'grid', gridTemplateColumns: 'minmax(0, 1.7fr) minmax(0, 1fr)', alignItems: 'center', gap: '24px',
+    padding: 'clamp(22px, 3vw, 36px)', border: '1px solid var(--accent-edge)', borderRadius: '16px',
+    background: 'radial-gradient(ellipse at 90% 15%, var(--accent-bg), transparent 65%), var(--surface)',
+    '@media (max-width: 900px)': { gridTemplateColumns: 'minmax(0, 1fr)' },
+  },
+  eyebrow: { display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent)', fontSize: '10px', fontWeight: 700, letterSpacing: '0.09em', mb: '12px' },
+  heroTitle: { color: 'var(--ink)', fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 700, letterSpacing: '-0.035em', lineHeight: 1.2, m: 0 },
+  accent: { color: 'var(--accent)' },
+  text: { color: 'var(--muted)', fontSize: '13px', lineHeight: 1.75, m: 0 },
+  readonly: { display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent)', fontSize: '12px', mt: '16px' },
+  illustration: {
+    display: 'flex', justifyContent: 'center', minWidth: 0,
+    '& svg': { width: '100%', maxWidth: '350px', height: 'auto' },
+    '@media (max-width: 900px)': { display: 'none' },
+    '@keyframes validationFlow': { from: { strokeDashoffset: 28 }, to: { strokeDashoffset: 0 } },
+    '& .validation-flow': { animation: 'validationFlow 1.5s linear infinite' },
+    '@media (prefers-reduced-motion: reduce)': { '& .validation-flow': { animation: 'none' } },
+  },
+  heading: { display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 },
+  icon: { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '38px', height: '38px', flexShrink: 0, borderRadius: '10px', color: 'var(--accent)', backgroundColor: 'var(--accent-bg)', border: '1px solid var(--accent-edge)' },
+  title: { color: 'var(--ink)', fontSize: '18px', fontWeight: 700, letterSpacing: '-0.02em', m: 0 },
+  sourceGrid: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '14px', '@media (max-width: 750px)': { gridTemplateColumns: 'minmax(0, 1fr)' } },
+  sourceCard: { display: 'flex', flexDirection: 'column', gap: '14px', minWidth: 0, padding: '18px', border: '1px solid var(--edge)', borderRadius: '12px', backgroundColor: 'var(--surface-low)' },
+  selectedSource: { borderColor: 'var(--accent)' },
+  cardTitle: { color: 'var(--ink)', fontWeight: 650, fontSize: '14px', m: 0 },
+  button: { textTransform: 'none', fontSize: '12px', borderRadius: '8px', boxShadow: 'none', '&:hover': { boxShadow: 'none' } },
+  footer: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', borderTop: '1px solid var(--edge)', pt: '16px' },
+  metrics: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '12px', '@media (max-width: 950px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }, '@media (max-width: 380px)': { gridTemplateColumns: 'minmax(0, 1fr)' } },
+  metric: { border: '1px solid var(--edge)', borderRadius: '12px', backgroundColor: 'var(--surface-low)', padding: '16px', minWidth: 0 },
+  metricValue: { color: 'var(--ink)', fontSize: 'clamp(22px, 3vw, 32px)', fontWeight: 700, fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' },
+  metricLabel: { color: 'var(--muted)', fontSize: '12px', mt: '5px' },
+  scopeGrid: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '10px', '@media (max-width: 850px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }, '@media (max-width: 480px)': { gridTemplateColumns: 'minmax(0, 1fr)' } },
+  scopeItem: { display: 'flex', alignItems: 'center', gap: '10px', border: '1px solid var(--edge)', borderRadius: '10px', padding: '12px', backgroundColor: 'var(--surface-low)', color: 'var(--ink)', fontSize: '12px', '& svg': { color: 'var(--accent)', flexShrink: 0 } },
+  note: { display: 'flex', alignItems: 'flex-start', gap: '10px', borderTop: '1px solid var(--edge)', pt: '16px', color: 'var(--muted)', fontSize: '12px', lineHeight: 1.75, '& svg': { color: 'var(--amber)', flexShrink: 0, mt: '2px' } },
+  table: { overflowX: 'auto', border: '1px solid var(--edge)', borderRadius: '10px', '& table': { width: '100%', borderCollapse: 'collapse', minWidth: '850px' }, '& th, & td': { padding: '12px', fontSize: '12px', textAlign: 'left', borderBottom: '1px solid var(--edge)', color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }, '& th': { backgroundColor: 'var(--surface-low)', color: 'var(--muted)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.04em' }, '& tbody tr:last-child td': { borderBottom: 0 } },
+};
+
+function SectionHeading({ icon: Icon, title }) {
+  return <Box sx={styles.heading}><Box sx={styles.icon}><Icon size={20} strokeWidth={1.8} /></Box><Typography component="h2" variant="inherit" sx={styles.title}>{title}</Typography></Box>;
+}
+
+function ValidationHero() {
+  return (
+    <Box component="section" sx={styles.hero}>
+      <Box>
+        <Box sx={styles.eyebrow}><ShieldCheck size={16} /> INDEPENDENT NUMERICAL VERIFICATION</Box>
+        <Typography component="h2" variant="inherit" sx={styles.heroTitle}>Experimental evidence, <Box component="span" sx={styles.accent}>independent verification.</Box></Typography>
+        <Typography component="p" variant="inherit" sx={{ ...styles.text, mt: '14px' }}>Compare the recorded JavaScript results with an independent Python calculation based on observed DOM intervals.</Typography>
+        <Box sx={styles.readonly}><LockKeyhole size={15} /> No experiment is modified or rerun.</Box>
+      </Box>
+      <Box sx={styles.illustration} aria-hidden="true">
+        <svg viewBox="0 0 350 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          {Array.from({ length: 9 }, (_, i) => <path key={`v-${i}`} d={`M ${15 + i * 40} 12 V 208`} stroke="var(--accent)" opacity=".07" />)}
+          {Array.from({ length: 6 }, (_, i) => <path key={`h-${i}`} d={`M 15 ${12 + i * 39} H 335`} stroke="var(--accent)" opacity=".07" />)}
+          {[{ y: 25, label: 'JAVASCRIPT', caption: 'Recorded results' }, { y: 130, label: 'PYTHON', caption: 'Recalculation' }].map(({ y, label, caption }) => <g key={label}><rect x="15" y={y} width="128" height="64" rx="11" fill="var(--surface-low)" stroke="var(--accent-edge)" /><text x="79" y={y + 26} textAnchor="middle" fill="var(--accent)" fontSize="13" fontWeight="700">{label}</text><text x="79" y={y + 44} textAnchor="middle" fill="var(--muted)" fontSize="11">{caption}</text></g>)}
+          {['M143 57 H172 Q184 57 184 69 V94 H222', 'M143 162 H172 Q184 162 184 150 V126 H222'].map(d => <g key={d}><path d={d} stroke="var(--accent-edge)" strokeWidth="2" /><path d={d} className="validation-flow" stroke="var(--accent)" strokeWidth="2" strokeDasharray="6 8" /></g>)}
+          <circle cx="273" cy="110" r="52" stroke="var(--accent)" strokeDasharray="3 6" opacity=".35" /><circle cx="273" cy="110" r="43" fill="var(--surface-low)" stroke="var(--accent)" />
+          <path d="M256 93 H290 M256 104 H281 M256 115 H290 M256 126 H281" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" />
+          <text x="273" y="183" textAnchor="middle" fill="var(--muted)" fontSize="10">METRIC COMPARISON</text>
+        </svg>
+      </Box>
+    </Box>
+  );
+}
+
+const SCOPE_ITEMS = [
+  { icon: Clock, label: 'Exposure' }, { icon: Activity, label: 'Fresh and stale duration' },
+  { icon: Percent, label: 'Blocked-fresh percentage' }, { icon: Bell, label: 'First warning and stale events' },
+  { icon: Timer, label: 'Detection lag' }, { icon: RefreshCw, label: 'Recovery' },
+];
+
+function ValidationScope() {
+  return (
+    <Stack component="section" sx={styles.panel} spacing={2}>
+      <SectionHeading icon={ClipboardCheck} title="Validation scope" />
+      <Typography component="p" variant="inherit" sx={styles.text}>Metrics are checked for each policy, signal and reference scale.</Typography>
+      <Box sx={styles.scopeGrid}>{SCOPE_ITEMS.map(({ icon: Icon, label }) => <Box key={label} sx={styles.scopeItem}><Icon size={17} />{label}</Box>)}</Box>
+      <Box sx={styles.note}><Info size={18} /><Box><Typography component="h3" variant="inherit" sx={styles.cardTitle}>Scientific interpretation</Typography>A PASS is numerical agreement, not proof of real-world vehicle safety, trace authenticity or scientific validity. Legacy summary metrics are not checked here.</Box></Box>
+    </Stack>
+  );
+}
 
 export const ResearchValidation = () => {
   const [runs, setRuns] = useState([]);
@@ -260,28 +346,11 @@ export const ResearchValidation = () => {
   const isValidationDisabled = validationEnabled !== true || busy || (!file && !selected) || (validationMode === 'cloud' && !accessCode);
 
   return (
-    <Box className="research-workbench">
-      <Box component="section" className="panel research-hero">
-        <Box className="eyebrow">
-          <ClipboardCheck size={16} />
-          INDEPENDENT VERIFICATION
-        </Box>
-
-        <Typography component="h2" variant="inherit">
-          Validate experimental evidence
-        </Typography>
-
-        <Typography component="p" variant="inherit">
-          Compare the recorded JavaScript results with an independent Python calculation based on
-          observed DOM intervals. No experiment is modified or rerun.
-        </Typography>
-      </Box>
-
-      <Stack component="section" className="panel" spacing={2}>
-        <Typography component="h2" variant="inherit">
-          Evidence source
-        </Typography>
-
+    <Box sx={styles.root}>
+      <ValidationHero />
+      <Stack component="section" sx={styles.panel} spacing={2}>
+        <SectionHeading icon={Database} title="Evidence source" />
+        <Typography component="p" variant="inherit" sx={styles.text}>Select an existing experiment or import raw experimental evidence.</Typography>
         {validationEnabled === false && (
           <Alert severity="info">
             Server-side validation is disabled or unavailable. Export your raw JSON evidence and
@@ -306,18 +375,6 @@ export const ResearchValidation = () => {
           </Alert>
         )}
 
-        <Box
-          sx={{
-            display: 'grid',
-            gridTemplateColumns: {
-              xs: 'minmax(0, 1fr)',
-              sm: 'repeat(2, minmax(0, 1fr))',
-            },
-            gap: 2,
-            alignItems: 'center',
-          }}
-
-        >
           {validationMode === 'cloud' && validationEnabled === true && (
             <TextField
               label="Validation access code"
@@ -349,6 +406,10 @@ export const ResearchValidation = () => {
             />
           )}
 
+        <Box sx={styles.sourceGrid}>
+          <Box sx={{ ...styles.sourceCard, ...(selected ? styles.selectedSource : {}) }}>
+            <Box sx={styles.heading}><Box sx={styles.icon}><History size={20} /></Box><Typography component="h3" variant="inherit" sx={styles.cardTitle}>Saved experiment</Typography></Box>
+            <Typography component="p" variant="inherit" sx={styles.text}>Use evidence from your local experiment archive.</Typography>
           <TextField
             select
             fullWidth
@@ -366,61 +427,30 @@ export const ResearchValidation = () => {
               </MenuItem>
             ))}
           </TextField>
+          </Box>
+          <Box sx={{ ...styles.sourceCard, ...(file ? styles.selectedSource : {}) }}>
+            <Box sx={styles.heading}><Box sx={styles.icon}><FileJson size={20} /></Box><Typography component="h3" variant="inherit" sx={styles.cardTitle}>Import JSON evidence</Typography></Box>
+            <Typography component="p" variant="inherit" sx={styles.text}>Raw evidence JSON export from Research laboratory (up to {maxBytes / 1024 / 1024} MiB).</Typography>
+            <Box>
+              <Button component="label" variant="outlined" startIcon={<Upload size={18} />} disabled={busy} sx={styles.button}>
+                Choose JSON
+                <input hidden type="file" accept=".json,application/json" disabled={busy} onChange={handleFileChange} />
+              </Button>
+            </Box>
+            {file && <Typography variant="body2" sx={{ overflowWrap: 'anywhere', color: 'var(--accent)' }}>{file.name}</Typography>}
+          </Box>
         </Box>
-
-        <Typography variant="body2">
-          Or import a raw evidence JSON export from Research laboratory (up to{' '}
-          {maxBytes / 1024 / 1024} MiB).
-        </Typography>
-
-        <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap" useFlexGap>
-          <Button
-            component="label"
-            variant="outlined"
-            startIcon={<Upload size={18} />}
-            disabled={busy}
-          >
-            Choose JSON
-            <input
-              hidden
-              type="file"
-              accept=".json,application/json"
-              disabled={busy}
-              onChange={handleFileChange}
-            />
-          </Button>
-
-          {file && (
-            <Typography variant="body2" sx={{ overflowWrap: 'anywhere' }}>
-              {file.name}
-            </Typography>
-          )}
-        </Stack>
-
-        <Box className="actions">
-          <Button
-            variant="contained"
-            disabled={isValidationDisabled}
-            onClick={handleValidate}
-            startIcon={
-              busy ? <CircularProgress color="inherit" size={16} /> : <ClipboardCheck size={18} />
-            }
-          >
+        <Box sx={styles.footer}>
+          <Typography variant="body2" sx={styles.text}>{file || selected ? 'Evidence source selected.' : 'Select an evidence source to begin.'}</Typography>
+          <Button variant="contained" disabled={isValidationDisabled} onClick={handleValidate} sx={styles.button} startIcon={busy ? <CircularProgress color="inherit" size={16} /> : <ClipboardCheck size={18} />}>
             {busy ? 'Validating…' : 'Run Python validation'}
           </Button>
         </Box>
-
-        {busy && (
-          <Typography role="status" variant="body2">
-            Recalculating metrics on the local server. Keep this page open.
-          </Typography>
-        )}
-
+        {busy && <Typography role="status" variant="body2">{validationMode === 'cloud' ? 'Validating evidence using the online service. Keep this page open.' : 'Recalculating metrics on the local server. Keep this page open.'}</Typography>}
         {error && <Alert severity="error">{error}</Alert>}
       </Stack>
-
       {report && (
-        <Stack component="section" className="panel" spacing={2}>
+        <Stack component="section" sx={styles.panel} spacing={2}>
           <Stack
             direction="row"
             alignItems="center"
@@ -429,9 +459,7 @@ export const ResearchValidation = () => {
             spacing={2}
             useFlexGap
           >
-            <Typography component="h2" variant="inherit">
-              Validation results
-            </Typography>
+            <SectionHeading icon={ShieldCheck} title="Validation results" />
 
             <Chip label={report.status} color={validationStatus.severity} />
           </Stack>
@@ -442,27 +470,15 @@ export const ResearchValidation = () => {
 
           {report.trialCount != null && (
             <Box
-              sx={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-                gap: 2,
-              }}
+              sx={styles.metrics}
             >
               {reportMetrics.map(({ label, value }) => (
                 <Box
                   key={label}
-                  sx={{
-                    border: 1,
-                    borderColor: 'divider',
-                    borderRadius: 2,
-                    p: 2,
-                  }}
+                  sx={styles.metric}
                 >
-                  <Typography variant="body2">{label}</Typography>
-
-                  <Typography variant="h5" fontWeight={700}>
-                    {value}
-                  </Typography>
+                  <Box sx={styles.metricValue}>{formatValue(value)}</Box>
+                  <Box sx={styles.metricLabel}>{label}</Box>
                 </Box>
               ))}
             </Box>
@@ -493,7 +509,7 @@ export const ResearchValidation = () => {
                 {report.tolerance}.
               </Typography>
 
-              <Box className="scroll">
+              <Box sx={styles.table}>
                 <table>
                   <thead>
                     <tr>
@@ -517,7 +533,7 @@ export const ResearchValidation = () => {
                           row.difference,
                           row.match ? 'PASS' : 'FAIL',
                         ].map((value, columnIndex) => (
-                          <td key={columnIndex}>{formatValue(value)}</td>
+                          <Box component="td" key={columnIndex} sx={columnIndex === 8 ? { '&&': { color: row.match ? 'var(--green)' : 'var(--amber)', fontWeight: 700 } } : undefined}>{formatValue(value)}</Box>
                         ))}
                       </tr>
                     ))}
@@ -545,18 +561,7 @@ export const ResearchValidation = () => {
         </Stack>
       )}
 
-      <Box component="section" className="panel">
-        <Typography component="h2" variant="inherit">
-          Validation scope
-        </Typography>
-
-        <Typography component="p" variant="inherit">
-          Checks exposure, fresh and stale duration, blocked-fresh percentage, first warning and
-          stale events, detection lag and recovery for each policy, signal and reference scale. A
-          PASS is numerical agreement, not proof of real-world vehicle safety, trace authenticity or
-          scientific validity. Legacy summary metrics are not checked here.
-        </Typography>
-      </Box>
+      <ValidationScope />
     </Box>
   );
 };

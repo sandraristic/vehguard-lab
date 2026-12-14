@@ -518,23 +518,7 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
         </Alert>
       )}
       {saveNotice && <Alert severity="warning">{saveNotice}</Alert>}
-      <div className="lab-workflow" aria-label="Experiment workflow">
-        <div>
-          <span>01</span>
-          <strong>Configure</strong>
-          <small>Choose the scenario and thresholds</small>
-        </div>
-        <div>
-          <span>02</span>
-          <strong>Observe</strong>
-          <small>Compare the three policies</small>
-        </div>
-        <div>
-          <span>03</span>
-          <strong>Export</strong>
-          <small>Save results and raw evidence</small>
-        </div>
-      </div>
+
       <section className="panel research-configuration">
         <h2>Experiment configuration</h2>
         <p>
@@ -553,6 +537,7 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
             the unfinished trial is discarded. Closing or reloading the page may lose unsaved data.
           </details>
         </Alert>
+
         <Box className="research-config-group">
           <Typography component="h3" className="research-config-heading">
             <SlidersHorizontal size={16} />
@@ -712,7 +697,7 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
           <summary>Inspect reference budgets and thresholds</summary>
           <p>
             Reference budgets are hypothetical application requirements, not policy thresholds or
-            vehicle standards. Nominal delivery jitter is 0–20% of each period.
+            vehicle standards. Nominal delivery jitter is 0-20% of each period.
           </p>
           <table>
             <thead>

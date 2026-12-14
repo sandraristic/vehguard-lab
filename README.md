@@ -14,7 +14,7 @@ An active communication connection does not necessarily guarantee that displayed
 
 The platform combines a live synthetic vehicle simulator, interactive policy comparisons, controlled browser experiments, evidence export, and numerical verification using a separate Python implementation.
 
-It accompanies the research study **Freshness–Availability Trade-offs in Automotive Telemetry: A Browser-Based Empirical Evaluation of Timeout Policies**. Experimental datasets, statistical analysis, validation reports, and reproducibility documentation are maintained separately in [VehGuard Experiments](https://github.com/sandraristic/vehguard-experiments).
+It accompanies the research study **Freshness-Availability Trade-offs in Automotive Telemetry: A Browser-Based Empirical Evaluation of Timeout Policies**. Experimental datasets, statistical analysis, validation reports, and reproducibility documentation are maintained separately in [VehGuard Experiments](https://github.com/sandraristic/vehguard-experiments).
 
 ## Try it yourself
 
@@ -25,7 +25,7 @@ It accompanies the research study **Freshness–Availability Trade-offs in Autom
 
 The demonstration illustrates why connection status alone cannot establish data freshness. It uses live synthetic telemetry and is not a controlled research trial.
 
-To investigate the freshness–availability trade-off quantitatively, open **Research laboratory** and run a pilot experiment with the following settings:
+To investigate the freshness-availability trade-off quantitatively, open **Research laboratory** and run a pilot experiment with the following settings:
 
 | Parameter | Setting |
 | --- | --- |

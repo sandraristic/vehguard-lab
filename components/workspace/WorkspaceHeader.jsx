@@ -71,7 +71,7 @@ export const WorkspaceHeader = ({
           <Box
             component={Link}
             href="/"
-            aria-label="VehGuard Lab – Home"
+            aria-label="VehGuard Lab - Home"
             sx={{
               display: 'flex',
               alignItems: 'center',

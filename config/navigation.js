@@ -86,8 +86,9 @@ export const pageMeta = {
   cockpit: {
     eyebrow: 'LIVE EXPLORATION / DASHBOARD VIEW',
     title: 'Vehicle cockpit',
+    hideTitle: true,
     description:
-      'This page is the easiest way to understand the core problem: the reference vehicle state can change while the dashboard keeps showing an older accepted measurement.',
+      'Explore how communication faults and monitoring policies affect the vehicle dashboard. Compare the simulated vehicle state with the measurements accepted for display.',
     tips: [
       'Run the guided speed interruption first.',
       'Select a policy using the buttons or comparison cards.',

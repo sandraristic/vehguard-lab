@@ -2,7 +2,7 @@
 
 ## Purpose and scope
 
-VehGuard Lab accompanies *Freshness–Availability Trade-offs in Automotive Telemetry: A Browser-Based Empirical Evaluation of Timeout Policies*. The study compares the exposure to stale telemetry and the withholding of reference-fresh telemetry under controlled synthetic communication disturbances. It is an empirical comparison, not a claim of a new safety algorithm. The [companion research repository](https://github.com/sandraristic/vehguard-experiments) contains the historical evidence, as-executed protocol, analysis scripts and reported verification results. This document describes the application-level reproduction procedure; use the archived protocol and configuration manifest for exact historical settings.
+VehGuard Lab accompanies *Freshness-Availability Trade-offs in Automotive Telemetry: A Browser-Based Empirical Evaluation of Timeout Policies*. The study compares the exposure to stale telemetry and the withholding of reference-fresh telemetry under controlled synthetic communication disturbances. It is an empirical comparison, not a claim of a new safety algorithm. The [companion research repository](https://github.com/sandraristic/vehguard-experiments) contains the historical evidence, as-executed protocol, analysis scripts and reported verification results. This document describes the application-level reproduction procedure; use the archived protocol and configuration manifest for exact historical settings.
 
 ## Experimental model
 
