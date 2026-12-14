@@ -2,49 +2,10 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
-import Stack from '@mui/material/Stack';
 
-import {
-  ArrowRight,
-  CarFront,
-  Radio,
-  Monitor,
-  FlaskConical,
-  Play,
-  ShieldCheck,
-  Activity,
-} from 'lucide-react';
+import { ArrowRight, CarFront, FlaskConical, Play, Activity, Compass } from 'lucide-react';
 
-const TELEMETRY_STEPS = [
-  {
-    id: 'vehicle',
-    icon: CarFront,
-    title: '1. Simulated vehicle',
-    description:
-      'A local Node.js service generates synthetic speed, battery, range, steering and assistance measurements.',
-  },
-  {
-    id: 'communication',
-    icon: Radio,
-    title: '2. Communication channel',
-    description:
-      'WebSocket delivers measurements while fault injection lets you suppress, delay, replay or disconnect signals.',
-  },
-  {
-    id: 'policy',
-    icon: ShieldCheck,
-    title: '3. Monitoring policy',
-    description:
-      'The selected policy decides whether the latest received measurement is acceptable for display.',
-  },
-  {
-    id: 'display',
-    icon: Monitor,
-    title: '4. Browser display',
-    description:
-      'The dashboard either shows the accepted value or marks the reading as unavailable.',
-  },
-];
+import { TelemetryFlow } from '@/components/guide/TelemetryFlow';
 
 const WORKFLOWS = [
   {
@@ -73,31 +34,218 @@ const WORKFLOWS = [
   },
 ];
 
-const GuideCard = ({ icon: Icon, title, description, action, onAction }) => {
-  return (
-    <Box className="flow-step guide-card">
-      <Stack direction="row" alignItems="center" className="guide-card-heading">
-        <Box className="guide-card-icon">
-          <Icon size={20} />
-        </Box>
+const styles = {
+  hero: {
+    padding: 'clamp(20px, 2.5vw, 34px) !important',
+    overflow: 'hidden',
+  },
 
-        <Typography component="h3" variant="inherit">
-          {title}
-        </Typography>
-      </Stack>
+  eyebrow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    marginBottom: '12px',
 
-      <Typography component="p" variant="inherit" className="guide-card-description">
-        {description}
+    '& svg': {
+      color: 'var(--accent)',
+      flexShrink: 0,
+    },
+  },
+
+  dot: {
+    width: '7px',
+    height: '7px',
+    borderRadius: '50%',
+    backgroundColor: 'var(--accent)',
+    boxShadow: '0 0 10px var(--accent)',
+    flexShrink: 0,
+  },
+
+  title: {
+    fontSize: 'clamp(24px, 2.5vw, 36px) !important',
+    fontWeight: '700 !important',
+    lineHeight: '1.22 !important',
+    letterSpacing: '-0.035em',
+    margin: '0 0 14px !important',
+  },
+
+  highlight: {
+    color: 'var(--accent)',
+  },
+
+  description: {
+    maxWidth: '780px',
+    fontSize: '14px !important',
+    lineHeight: '1.75 !important',
+    margin: '0 !important',
+    color: 'var(--muted)',
+  },
+
+  actions: {
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '10px',
+    marginTop: '22px',
+
+    '@media (max-width: 600px)': {
+      flexDirection: 'column',
+      alignItems: 'stretch',
+
+      '& > button, & > span': {
+        width: '100%',
+      },
+    },
+  },
+
+  section: {
+    minWidth: 0,
+    padding: 'clamp(16px, 2vw, 26px) !important',
+  },
+
+  sectionTitle: {
+    fontSize: 'clamp(19px, 2vw, 24px) !important',
+    fontWeight: 700,
+    letterSpacing: '-0.025em',
+    marginBottom: '16px !important',
+  },
+
+  workflows: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+    gap: '14px',
+
+    '@media (max-width: 900px)': {
+      gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+    },
+
+    '@media (max-width: 600px)': {
+      gridTemplateColumns: 'minmax(0, 1fr)',
+      gap: '10px',
+    },
+  },
+
+  card: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '14px',
+    minWidth: 0,
+    padding: '18px',
+    border: '1px solid var(--edge)',
+    borderRadius: '14px',
+    backgroundColor: 'var(--surface-low)',
+    transition: 'border-color 200ms ease',
+
+    '@media (hover: hover)': {
+      '&:hover': {
+        borderColor: 'var(--accent-edge)',
+      },
+    },
+
+    '@media (max-width: 600px)': {
+      padding: '14px',
+      gap: '10px',
+    },
+
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
+  },
+
+  cardHeader: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px',
+  },
+
+  cardIcon: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '38px',
+    height: '38px',
+    borderRadius: '11px',
+    backgroundColor: 'var(--accent-bg)',
+    color: 'var(--accent)',
+    flexShrink: 0,
+  },
+
+  cardTitle: {
+    fontSize: '14px !important',
+    fontWeight: 700,
+    lineHeight: '1.4 !important',
+    margin: '0 !important',
+  },
+
+  cardDescription: {
+    color: 'var(--muted)',
+    fontSize: '13px !important',
+    lineHeight: '1.7 !important',
+    margin: '0 !important',
+    flex: 1,
+  },
+
+  cardFooter: {
+    display: 'flex',
+    alignItems: 'center',
+    marginTop: 'auto',
+    paddingTop: '12px',
+    borderTop: '1px solid var(--edge)',
+  },
+
+  cardAction: {
+    paddingLeft: '0 !important',
+    color: 'var(--accent)',
+    fontWeight: 600,
+    gap: '4px',
+
+    '& .MuiButton-endIcon': {
+      transition: 'transform 180ms ease',
+    },
+
+    '@media (hover: hover)': {
+      '&:hover .MuiButton-endIcon': {
+        transform: 'translateX(3px)',
+      },
+    },
+
+    '@media (prefers-reduced-motion: reduce)': {
+      '& .MuiButton-endIcon': {
+        transition: 'none',
+      },
+
+      '&:hover .MuiButton-endIcon': {
+        transform: 'none',
+      },
+    },
+  },
+};
+
+const GuideCard = ({ icon: Icon, title, description, action, onAction }) => (
+  <Box component="article" sx={styles.card}>
+    <Box sx={styles.cardHeader}>
+      <Box sx={styles.cardIcon}>
+        <Icon size={19} strokeWidth={1.8} />
+      </Box>
+
+      <Typography component="h3" variant="inherit" sx={styles.cardTitle}>
+        {title}
       </Typography>
+    </Box>
 
-      {action && (
-        <Button className="guide-card-action" endIcon={<ArrowRight size={15} />} onClick={onAction}>
+    <Typography component="p" variant="inherit" sx={styles.cardDescription}>
+      {description}
+    </Typography>
+
+    {action && (
+      <Box sx={styles.cardFooter}>
+        <Button sx={styles.cardAction} endIcon={<ArrowRight size={15} />} onClick={onAction}>
           {action}
         </Button>
-      )}
-    </Box>
-  );
-};
+      </Box>
+    )}
+  </Box>
+);
 
 export function Guide({ onDemo, onCockpit, onLab, onDrive }) {
   const workflowActions = {
@@ -108,31 +256,27 @@ export function Guide({ onDemo, onCockpit, onLab, onDrive }) {
 
   return (
     <>
-      <Box component="section" className="panel hero command-hero">
-        <Box className="eyebrow">INTERACTIVE RESEARCH SIMULATOR · LOCAL SYNTHETIC TELEMETRY</Box>
+      <Box component="section" className="panel hero command-hero" sx={styles.hero}>
+        <Box className="eyebrow" sx={styles.eyebrow}>
+          <Box component="span" sx={styles.dot} />
+          INTERACTIVE RESEARCH SIMULATOR · LOCAL SYNTHETIC TELEMETRY
+        </Box>
 
-        <Typography component="h1" variant="inherit">
-          Explore telemetry freshness
+        <Typography component="h1" variant="inherit" sx={styles.title}>
+          Explore{' '}
+          <Box component="span" sx={styles.highlight}>
+            telemetry freshness
+          </Box>
         </Typography>
 
-        <Typography component="p" variant="inherit">
+        <Typography component="p" variant="inherit" sx={styles.description}>
           Follow a simulated vehicle measurement from source to dashboard. Explore communication
           faults and compare monitoring policies.
         </Typography>
 
-        <Box className="actions">
+        <Box sx={styles.actions}>
           <Tooltip title="Launches the quickest end-to-end demonstration for first-time users.">
-            <Button
-              variant="contained"
-              startIcon={<Play size={14} />}
-              onClick={onDemo}
-              sx={{
-                '& .MuiButton-startIcon > svg': {
-                  width: 14,
-                  height: 14,
-                },
-              }}
-            >
+            <Button variant="contained" startIcon={<Play size={15} />} onClick={onDemo}>
               Start guided demo
             </Button>
           </Tooltip>
@@ -146,25 +290,7 @@ export function Guide({ onDemo, onCockpit, onLab, onDrive }) {
           </Button>
         </Box>
 
-        <Box className="flow guide-telemetry-grid">
-          {TELEMETRY_STEPS.map(({ id, ...step }) => (
-            <GuideCard key={id} {...step} />
-          ))}
-        </Box>
-      </Box>
-
-      <Box component="section" className="panel">
-        <Box className="eyebrow">WHAT EACH PAGE IS FOR</Box>
-
-        <Typography component="h2" variant="inherit">
-          Choose the workflow that matches your goal
-        </Typography>
-
-        <Box className="flow guide-workflow-grid">
-          {WORKFLOWS.map(({ id, ...workflow }) => (
-            <GuideCard key={id} {...workflow} onAction={workflowActions[id]} />
-          ))}
-        </Box>
+        <TelemetryFlow />
       </Box>
     </>
   );

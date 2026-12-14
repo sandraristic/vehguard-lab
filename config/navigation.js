@@ -18,8 +18,8 @@ export const navItems = [
   },
   {
     id: 'guide',
-    label: 'Start here',
-    subtitle: 'Overview, guided introduction, and quick navigation.',
+    label: 'Interactive guide',
+    subtitle: 'System overview and guided exploration.',
     icon: ShieldCheck,
   },
   {
@@ -72,8 +72,8 @@ export const pageMeta = {
   },
 
   guide: {
-    eyebrow: 'WELCOME / ORIENTATION',
-    title: 'Welcome to VehGuard Lab',
+    eyebrow: 'GUIDED EXPLORATION / TELEMETRY RESEARCH',
+    title: 'Interactive guide',
     description:
       'This workspace explains the stale-telemetry problem, shows it live, and lets you run controlled browser experiments that compare three monitoring policies.',
     tips: [
