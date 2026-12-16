@@ -4,7 +4,14 @@ import Button from '@mui/material/Button';
 import Slider from '@mui/material/Slider';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ArrowLeft, ArrowRight, Minus, Plus, CircleStop } from 'lucide-react';
+
+import {
+  ArrowLeft,
+  ArrowRight,
+  Minus,
+  Plus,
+  CircleStop
+} from 'lucide-react';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const CONTROL_KEYS = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ']);

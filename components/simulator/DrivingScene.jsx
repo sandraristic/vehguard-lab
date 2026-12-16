@@ -1,3 +1,5 @@
+import simulatorStyles from '@/components/simulator/Simulator.module.css';
+
 import { useEffect, useRef, useState } from "react";
 
 import Box from "@mui/material/Box";
@@ -23,6 +25,12 @@ import {
 
 import { VehicleArtwork } from "@/components/simulator/VehicleArtwork";
 import { keys, names, policies, signals, valid } from "@/lib/telemetry/model";
+
+const withSimulatorStyles = (value) =>
+  [value, ...value.split(/\s+/).map((name) => simulatorStyles[name]).filter(Boolean)]
+    .filter(Boolean)
+    .join(' ');
+
 
 const FAULT_MESSAGES = {
   nominal: "Normal telemetry delivery",
@@ -221,8 +229,8 @@ export const DrivingScene = ({
   ];
 
   return (
-    <Box ref={scene} className="simulator-v28">
-      <Box className="sim-header">
+    <Box ref={scene} className={`simulator-v28 ${simulatorStyles['simulator-v28']}`}>
+      <Box className={`sim-header ${simulatorStyles['sim-header']}`}>
         <Box>
           <Typography component="h2" variant="inherit">
             Vehicle telemetry simulator
@@ -240,7 +248,7 @@ export const DrivingScene = ({
       {error && <Alert severity="error">{error}</Alert>}
 
       <Box
-        className={`sim-status ${isDisturbed ? "warning" : "normal"}`}
+        className={withSimulatorStyles(`sim-status ${isDisturbed ? "warning" : "normal"}`)}
         role="status"
       >
         <Radio size={18} />
@@ -251,7 +259,7 @@ export const DrivingScene = ({
         </Box>
       </Box>
 
-      <Box className="sim-policy">
+      <Box className={`sim-policy ${simulatorStyles['sim-policy']}`}>
         <span>Dashboard policy</span>
 
         <ToggleButtonGroup
@@ -281,13 +289,13 @@ export const DrivingScene = ({
         </Button>
       </Box>
 
-      <Box className="sim-main-grid">
-        <Box className="sim-vehicle" sx={{
+      <Box className={`sim-main-grid ${simulatorStyles['sim-main-grid']}`}>
+        <Box className={`sim-vehicle ${simulatorStyles['sim-vehicle']}`} sx={{
           "& .sim-airflow": { animation: "vehguard-airflow var(--air-duration) linear infinite" },
           "@keyframes vehguard-airflow": { to: { strokeDashoffset: -32 } },
           "@media (prefers-reduced-motion: reduce)": { "& .sim-airflow": { animation: "none" } },
         }}>
-          <Box className="sim-vehicle-label">
+          <Box className={`sim-vehicle-label ${simulatorStyles['sim-vehicle-label']}`}>
             <span>SIMULATED VEHICLE</span>
 
             <small>
@@ -305,7 +313,7 @@ export const DrivingScene = ({
             windDirection={vehicle?.windDirection ?? "head"}
           />
 
-          <Box className="sim-speed">
+          <Box className={`sim-speed ${simulatorStyles['sim-speed']}`}>
             {connected ? formatSignalValue("speed", truth.speed) : "N/A"}
           </Box>
 
@@ -322,12 +330,12 @@ export const DrivingScene = ({
 
         </Box>
 
-        <Box className="sim-focus">
+        <Box className={`sim-focus ${simulatorStyles['sim-focus']}`}>
           <Typography component="h3" variant="inherit">
             {signal.label}
           </Typography>
 
-          <Box className="sim-value-pair">
+          <Box className={`sim-value-pair ${simulatorStyles['sim-value-pair']}`}>
             <Box>
               <small>Generated</small>
 
@@ -343,7 +351,7 @@ export const DrivingScene = ({
             </Box>
           </Box>
 
-          <Box className={`sim-decision ${isAccepted ? "normal" : "warning"}`}>
+          <Box className={withSimulatorStyles(`sim-decision ${isAccepted ? "normal" : "warning"}`)}>
             <Box>
               <small>Dashboard display</small>
 
@@ -361,7 +369,7 @@ export const DrivingScene = ({
             </Typography>
           </Box>
 
-          <Box className="sim-age">
+          <Box className={`sim-age ${simulatorStyles['sim-age']}`}>
             <span>
               Source age{" "}
               <strong>
@@ -431,10 +439,10 @@ export const DrivingScene = ({
         </Box>
       </Box>
 
-      <Box className="sim-flow" aria-label="Current telemetry pipeline">
+      <Box className={`sim-flow ${simulatorStyles['sim-flow']}`} aria-label="Current telemetry pipeline">
         {stages.map(({ id, icon: Icon, title, detail, state }, index) => (
-          <Box className="sim-flow-item" key={id}>
-            <Box className={`sim-flow-node ${state}`}>
+          <Box className={`sim-flow-item ${simulatorStyles['sim-flow-item']}`} key={id}>
+            <Box className={withSimulatorStyles(`sim-flow-node ${state}`)}>
               <Icon size={18} />
 
               <Box>
@@ -444,14 +452,14 @@ export const DrivingScene = ({
             </Box>
 
             {index < stages.length - 1 && (
-              <ArrowRight className="sim-flow-arrow" size={15} />
+              <ArrowRight className={`sim-flow-arrow ${simulatorStyles['sim-flow-arrow']}`} size={15} />
             )}
           </Box>
         ))}
       </Box>
 
-      <Box className="sim-table-wrap">
-        <table className="sim-table">
+      <Box className={`sim-table-wrap ${simulatorStyles['sim-table-wrap']}`}>
+        <table className={`sim-table ${simulatorStyles['sim-table']}`}>
           <thead>
             <tr>
               <th>Signal</th>

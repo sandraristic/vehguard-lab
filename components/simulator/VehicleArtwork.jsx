@@ -1,4 +1,12 @@
+import simulatorStyles from '@/components/simulator/Simulator.module.css';
+
 import { memo, useId } from 'react';
+
+const withSimulatorStyles = (value) =>
+  [value, ...value.split(/\s+/).map((name) => simulatorStyles[name]).filter(Boolean)]
+    .filter(Boolean)
+    .join(' ');
+
 
 const RADAR_RADII = [44, 75, 103];
 const WHEEL_POSITIONS = [-58, 34];
@@ -22,7 +30,7 @@ export const VehicleArtwork = memo(({ connected, steering, speed, powered = true
   return (
     <svg
       viewBox="0 0 280 220"
-      className="sim-car-art"
+      className={`sim-car-art ${simulatorStyles['sim-car-art']}`}
       role="img"
       aria-label="Stylized synthetic vehicle, rotated according to simulated steering"
       focusable="false"
@@ -63,7 +71,7 @@ export const VehicleArtwork = memo(({ connected, steering, speed, powered = true
       />
 
       <g
-        className={isMoving ? 'sim-motion' : ''}
+        className={withSimulatorStyles(isMoving ? 'sim-motion' : '')}
         stroke="currentColor"
         strokeOpacity="0.3"
         strokeWidth="2"

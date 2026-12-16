@@ -7,7 +7,6 @@ import { AppErrorBoundary } from '@/components/common/AppErrorBoundary';
 import { WorkspaceLayout } from '@/components/workspace/WorkspaceLayout';
 import { makeTheme } from '@/config/theme';
 import { useAppearance } from '@/hooks/useAppearance';
-
 const Root = ({ Component, pageProps, page }) => {
   const { appearance, setAppearance } = useAppearance();
   const theme = useMemo(() => makeTheme(appearance), [appearance]);

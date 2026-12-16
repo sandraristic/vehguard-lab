@@ -1,7 +1,13 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
-import { History, Archive, CircleCheck, Clock, Info } from 'lucide-react';
+import {
+  History,
+  Archive,
+  CircleCheck,
+  Clock,
+  Info
+} from 'lucide-react';
 
 const styles = {
   root: {

@@ -125,6 +125,17 @@ const getExportableChart = () => {
   return new XMLSerializer().serializeToString(clone);
 };
 
+const styles = {
+  root: {
+    display: 'grid',
+    gap: '16px',
+    minWidth: 0,
+    '& > .panel': {
+      marginBottom: 0,
+    },
+  },
+};
+
 export const ResearchHistory = () => {
   const [runs, setRuns] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -278,12 +289,9 @@ export const ResearchHistory = () => {
   };
 
   return (
-    <Box className="research-workbench">
-      {/* Experiment archive overview */}
+    <Box sx={styles.root}>
 
       <ExperimentArchiveHero runs={runs} capacity={MAX_SAVED_EXPERIMENTS} loading={loading} />
-
-      {/* Saved experiments */}
 
       <SavedExperiments
         runs={runs}
@@ -297,8 +305,6 @@ export const ResearchHistory = () => {
         onExport={exportExperiment}
         onDelete={handleDelete}
       />
-
-      {/* Research analytics */}
 
       {run && (
         <ResearchAnalytics

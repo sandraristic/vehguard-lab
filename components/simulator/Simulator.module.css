@@ -1,0 +1,1034 @@
+/* Component-local simulator styles. Existing selector specificity is preserved. */
+
+.drive-lab {
+  display: grid;
+}
+
+.inspector-values small {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.scenario-option {
+  border: 1px solid #314558;
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  display: grid;
+  gap: 7px;
+}
+
+.scenario-option strong {
+  font-size: 13px;
+}
+
+.scenario-option span {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.scenario-option:disabled {
+  cursor: default;
+  opacity: .65;
+}
+
+.stack-label {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.inspector-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.inspector-values > div {
+  display: grid;
+  gap: 8px;
+  padding: 15px;
+  border: 1px solid #25394b;
+}
+
+.inspector-values strong {
+  font-family: Rajdhani, sans-serif;
+  font-size: 28px;
+}
+
+.inspector-values > div:nth-child(2) strong {
+  color: #fbbf24;
+}
+
+.signal-chart {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 24px;
+  font-size: 12px;
+}
+
+.chart-legend span + span {
+  color: #fbbf24;
+}
+
+.signal-link {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+@media (max-width: 650px) {
+  .scenario-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inspector-values {
+    grid-template-columns: 1fr;
+  }
+}
+
+.scenario-option {
+  background: linear-gradient(145deg, #132332, #0c1723);
+  border-color: #2a4153;
+  border-radius: 14px;
+}
+
+.inspector-values > div {
+  background: linear-gradient(145deg, #132332, #0c1723);
+  border-color: #2a4153;
+  border-radius: 14px;
+}
+
+.scenario-option {
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.scenario-option:hover:not(:disabled) {
+  border-color: #78dce5;
+  box-shadow: 0 0 22px #43d9eb0d;
+}
+
+.scenario-option:global(.selected) {
+  box-shadow: inset 0 0 20px #43d9eb0a;
+}
+
+.session-tag {
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 11px;
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.impact-card {
+  display: grid;
+  gap: 12px;
+  border: 1px solid var(--edge);
+  padding: 20px;
+}
+
+.impact-card small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.impact-card span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.impact-card strong {
+  font: 600 36px Rajdhani, sans-serif;
+}
+
+.impact-card:global(.accepted) strong {
+  color: var(--green);
+}
+
+.impact-card:global(.rejected) {
+  border-color: #785d32;
+}
+
+.impact-card:global(.rejected) strong {
+  color: var(--amber);
+}
+
+@media (max-width: 750px) {
+  .impact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scenario-option {
+    transition: none;
+  }
+}
+
+.network-stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin: 24px 0;
+}
+
+.network-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px 14px;
+  border: 1px solid #30495c;
+}
+
+.network-stage:not(:last-child)::after {
+  content: '›';
+  position: absolute;
+  right: -16px;
+  top: 42%;
+  font-size: 22px;
+}
+
+.network-stage small {
+  font-size: 11px;
+}
+
+.network-stage b {
+  font-size: 11px;
+}
+
+.network-stage span {
+  font-size: 12px;
+  flex: 1;
+}
+
+.replay-track {
+  display: flex;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin: 24px 0 4px;
+}
+
+.replay-track span {
+  flex: 1;
+  min-width: 0;
+  background: #319a9b;
+}
+
+.replay-track :global(.fault-frame) {
+  background: #fbbf24;
+}
+
+@media (max-width: 1000px) {
+  .network-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .network-stage::after {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .network-stages {
+    grid-template-columns: 1fr;
+  }
+}
+
+.scenario-option {
+  background: linear-gradient(145deg, #506981, #40576f);
+  border-color: #758aa0;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px #0b1e3029,
+          inset 0 1px 0 #ffffff19;
+}
+
+.network-stage {
+  background: linear-gradient(145deg, #506981, #40576f);
+  border-color: #758aa0;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px #0b1e3029,
+          inset 0 1px 0 #ffffff19;
+}
+
+.scenario-option {
+  background: var(--surface-low);
+  color: var(--ink);
+  border-color: var(--edge);
+  border-radius: 15px;
+  box-shadow: none;
+}
+
+.network-stage {
+  background: var(--surface-low);
+  color: var(--ink);
+  border-color: var(--edge);
+  border-radius: 15px;
+  box-shadow: none;
+}
+
+.impact-card {
+  background: var(--surface-low);
+  color: var(--ink);
+  border-color: var(--edge);
+  border-radius: 15px;
+  box-shadow: none;
+}
+
+.inspector-values>div {
+  background: var(--surface-low);
+  color: var(--ink);
+  border-color: var(--edge);
+  border-radius: 15px;
+  box-shadow: none;
+}
+
+.scenario-option:global(.selected) {
+  background: var(--accent-bg);
+  border-color: var(--accent-edge);
+  color: var(--accent);
+}
+
+.selected-row {
+  background: var(--accent-bg);
+  border-color: var(--accent-edge);
+  color: var(--accent);
+}
+
+.scenario-option span {
+  color: var(--muted);
+}
+
+.inspector-values strong {
+  color: var(--accent);
+}
+
+.chart-legend {
+  color: var(--accent);
+}
+
+.signal-link {
+  color: var(--accent);
+}
+
+.inspector-values>div:nth-child(2) strong {
+  color: var(--amber);
+}
+
+.chart-legend span+span {
+  color: var(--amber);
+}
+
+.inspector-values small {
+  color: var(--muted);
+}
+
+.network-stage span {
+  color: var(--muted);
+}
+
+.session-tag {
+  color: var(--muted);
+}
+
+.network-stage small {
+  color: var(--accent);
+}
+
+.network-stage b {
+  color: var(--accent);
+}
+
+.network-fault b {
+  color: var(--amber);
+}
+
+.network-stage:global(.network-fault) {
+  background: var(--amber-bg);
+  border-color: var(--amber);
+}
+
+.network-stage:global(.network-fault) b {
+  color: var(--amber);
+}
+
+.network-stage:not(:last-child)::after {
+  color: var(--accent);
+}
+
+@keyframes sim-lanes {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+
+.simulator-v28 {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.simulator-v28 h2 {
+  color: var(--ink);
+}
+
+.simulator-v28 h3 {
+  color: var(--ink);
+}
+
+.simulator-v28 strong {
+  color: var(--ink);
+}
+
+.simulator-v28 b {
+  color: var(--ink);
+}
+
+.simulator-v28 p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.simulator-v28 small {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.sim-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.simulator-v28 :global(.sim-header) h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+
+.simulator-v28 :global(.sim-header) p {
+  max-width: 460px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.sim-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--surface-low);
+}
+
+.sim-status strong {
+  display: block;
+}
+
+.sim-status small {
+  display: block;
+}
+
+.sim-status small {
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.sim-status:global(.normal) {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.sim-status:global(.warning) {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.sim-status strong {
+  color: inherit;
+}
+
+.sim-policy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sim-policy > span {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sim-policy :global(.MuiToggleButton-root) {
+  padding: 5px 9px;
+  border-color: var(--edge);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+.sim-policy :global(.MuiToggleButton-root):global(.Mui-selected) {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.sim-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 10px;
+}
+
+.sim-vehicle {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+  background: var(--surface-low);
+}
+
+.sim-focus {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+  background: var(--surface-low);
+}
+
+.sim-vehicle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--hero-bg);
+  color: var(--accent);
+}
+
+.sim-vehicle-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.sim-vehicle-label small {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.sim-car-art {
+  display: block;
+  width: 100%;
+  height: clamp(110px, 14vw, 200px);
+}
+
+.sim-speed {
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.sim-vehicle > small {
+  font-size: 10px;
+  text-align: center;
+}
+
+.sim-focus {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.simulator-v28 :global(.sim-focus) h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.sim-value-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sim-value-pair > div {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.sim-value-pair small {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+}
+
+.sim-decision small {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+}
+
+.sim-value-pair strong {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.sim-decision {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5px;
+  padding: 11px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+
+.sim-decision:global(.normal) {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.sim-decision:global(.warning) {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.sim-decision strong {
+  color: inherit;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.sim-decision p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 11px;
+}
+
+.sim-age {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-age b {
+  display: block;
+  margin-top: 3px;
+}
+
+.sim-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.sim-flow-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sim-flow-node {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 6px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--surface-low);
+  color: var(--accent);
+}
+
+.sim-flow-node svg {
+  flex-shrink: 0;
+}
+
+.sim-flow-node strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.sim-flow-node small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.sim-flow-node strong {
+  font-size: 11px;
+}
+
+.sim-flow-node small {
+  margin-top: 3px;
+  font-size: 10px;
+}
+
+.sim-flow-node:global(.warning) {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.sim-flow-arrow {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.sim-table-wrap {
+  overflow: auto;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+
+.sim-table {
+  width: 100%;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sim-table th {
+  padding: 7px 8px;
+  border-color: var(--edge);
+  text-align: left;
+}
+
+.sim-table td {
+  padding: 7px 8px;
+  border-color: var(--edge);
+  text-align: left;
+}
+
+.sim-table th {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.sim-table td {
+  color: var(--ink);
+}
+
+.sim-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.sim-table :global(.sim-target) td {
+  background: var(--accent-bg);
+}
+
+.sim-table td:global(.sim-ok) {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.sim-table td:global(.sim-blocked) {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.simulator-v28 :global(.sim-footnote) {
+  margin: 0;
+  font-size: 11px;
+}
+
+.simulator-v28:fullscreen {
+  align-content: start;
+  max-width: none;
+  padding: clamp(16px, 3vw, 40px);
+  overflow: auto;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.simulator-v28:fullscreen :global(.sim-car-art) {
+  height: min(28vh, 260px);
+}
+
+.sim-motion {
+  animation: sim-lanes 1.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-motion {
+    animation: none;
+  }
+}
+
+@media (max-width: 1250px) {
+  .sim-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sim-flow-item:nth-child(2) :global(.sim-flow-arrow) {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .sim-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sim-policy :global(.MuiToggleButtonGroup-root) {
+    flex-wrap: wrap;
+  }
+
+  .sim-flow-item :global(.sim-flow-arrow) {
+    display: none;
+  }
+
+  .sim-car-art {
+    height: 160px;
+  }
+}
+
+.drive-lab {
+  gap: 14px;
+}
+
+.security-intro p {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.drive-lab :global(.security-primary) {
+  padding: 16px;
+  border: 1px solid var(--accent-edge);
+  box-shadow: var(--vg-shadow), 0 0 0 2px var(--accent-bg);
+}
+
+.security-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(245px, 290px);
+  align-items: start;
+  gap: 16px;
+}
+
+.security-scene {
+  min-width: 0;
+}
+
+.security-controls {
+  min-width: 0;
+}
+
+.security-controls {
+  display: grid;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+  background: var(--surface-low);
+}
+
+.security-controls h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.security-controls p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.security-controls :global(.security-fault-options) {
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin: 0;
+}
+
+.security-controls :global(.security-presets) {
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin: 0;
+}
+
+.security-controls :global(.scenario-option) {
+  gap: 3px;
+  min-height: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  text-align: left;
+}
+
+.security-controls :global(.scenario-option) strong {
+  font-size: 12px;
+}
+
+.security-controls :global(.scenario-option) span {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.security-controls label {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.security-controls :global(.stack-label) {
+  margin: 0;
+}
+
+.security-controls :global(.MuiSlider-root) {
+  margin: 0;
+  padding: 10px 0;
+}
+
+.security-details {
+  padding-top: 9px;
+  border-top: 1px solid var(--edge);
+}
+
+.security-details summary {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.security-advanced summary {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.security-details[open] summary {
+  margin-bottom: 10px;
+}
+
+.security-advanced[open] summary {
+  margin-bottom: 10px;
+}
+
+.security-details :global(.drive-actions) {
+  gap: 5px;
+  margin: 0 0 8px;
+}
+
+.security-details :global(.MuiButton-root) {
+  font-size: 11px;
+}
+
+.security-explanation {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.security-explanation > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px;
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  background: var(--surface);
+}
+
+.security-explanation > div > span {
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.security-explanation strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.security-explanation p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.security-advanced-content {
+  display: grid;
+  gap: 12px;
+}
+
+.security-advanced-content > :global(.panel) {
+  box-shadow: none;
+}
+
+.security-scene :global(.sim-car-art) {
+  height: clamp(150px, 16vw, 230px);
+}
+
+@media (max-width: 1050px) {
+  .security-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .security-controls :global(.security-fault-options) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .security-explanation {
+    grid-template-columns: 1fr;
+  }
+
+  .security-controls :global(.security-fault-options) {
+    grid-template-columns: 1fr;
+  }
+
+  .drive-lab :global(.security-primary) {
+    padding: 10px;
+  }
+}

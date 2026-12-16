@@ -1,3 +1,5 @@
+import researchStyles from '@/components/research/BrowserResearchLab.module.css';
+
 import { useEffect, useId, useRef, useState } from 'react';
 
 import Alert from '@mui/material/Alert';
@@ -15,7 +17,15 @@ import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
-import { CircleCheck, Download, Info, Play, SlidersHorizontal, Square, Timer } from 'lucide-react';
+import {
+  CircleCheck,
+  Download,
+  Info,
+  Play,
+  SlidersHorizontal,
+  Square,
+  Timer
+} from 'lucide-react';
 
 import { ActionButton } from '@/components/common/ActionButton';
 import { scoreSignals } from '@/lib/research/researchMetrics';
@@ -31,6 +41,12 @@ import {
   warmupMs,
 } from '@/lib/research/researchTrace';
 import { saveExperiment } from '@/services/experimentHistory';
+
+const withResearchStyles = (value) =>
+  [value, ...value.split(/\s+/).map((name) => researchStyles[name]).filter(Boolean)]
+    .filter(Boolean)
+    .join(' ');
+
 
 const faultNames = {
   nominal: 'Nominal + jitter',
@@ -65,8 +81,8 @@ const ConfigurationSelect = ({ label, helperText, children, ...props }) => {
   const labelId = `${id}-label`;
 
   return (
-    <Box className="research-config-field">
-      <Box className="research-config-label">
+    <Box className={`research-config-field ${researchStyles['research-config-field']}`}>
+      <Box className={`research-config-label ${researchStyles['research-config-label']}`}>
         <Typography component="span" id={labelId}>{label}</Typography>
         <Tooltip title={helperText} placement="top" enterTouchDelay={0}>
           <IconButton size="small" aria-label={`${label}: ${helperText}`} className="research-config-help">
@@ -482,7 +498,7 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
     );
   };
   return (
-    <div className="research-workbench">
+    <div className={`research-workbench ${researchStyles['research-workbench']}`}>
 
       {confirmStop && running && !saving && (
         <Dialog open onClose={() => setConfirmStop(false)}>
@@ -519,17 +535,17 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
       )}
       {saveNotice && <Alert severity="warning">{saveNotice}</Alert>}
 
-      <section className="panel research-configuration">
+      <section className={`panel research-configuration ${researchStyles['research-configuration']}`}>
         <h2>Experiment configuration</h2>
         <p>
           Start with one paired seed to learn the workflow. For a study, choose and document
           thresholds before collecting results. Each pair uses identical random jitter draws across
           its nominal and fault traces.
         </p>
-        <Alert severity="warning" variant="outlined" className="research-visibility-alert">
+        <Alert severity="warning" variant="outlined" className={`research-visibility-alert ${researchStyles['research-visibility-alert']}`}>
           <AlertTitle>Keep this browser tab visible</AlertTitle>
           Switching tabs, minimizing the browser, or a frame gap above 500 ms stops the run.
-          <details className="research-visibility-details">
+          <details className={`research-visibility-details ${researchStyles['research-visibility-details']}`}>
             <summary>Why is this important?</summary>
             Browser experiments measure actual dashboard DOM updates. Browsers may pause or throttle
             these updates in background tabs. Switching tabs, minimizing the browser, or a frame gap
@@ -538,12 +554,12 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
           </details>
         </Alert>
 
-        <Box className="research-config-group">
-          <Typography component="h3" className="research-config-heading">
+        <Box className={`research-config-group ${researchStyles['research-config-group']}`}>
+          <Typography component="h3" className={`research-config-heading ${researchStyles['research-config-heading']}`}>
             <SlidersHorizontal size={16} />
             Experiment setup
           </Typography>
-          <Box className="research-config-grid">
+          <Box className={`research-config-grid ${researchStyles['research-config-grid']}`}>
             <ConfigurationSelect
               label="Run mode"
               value={mode}
@@ -597,12 +613,12 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
             </ConfigurationSelect>
           </Box>
         </Box>
-        <Box className="research-config-group">
-          <Typography component="h3" className="research-config-heading">
+        <Box className={`research-config-group ${researchStyles['research-config-group']}`}>
+          <Typography component="h3" className={`research-config-heading ${researchStyles['research-config-heading']}`}>
             <Timer size={16} />
             Policy parameters and delay
           </Typography>
-          <Box className="research-config-grid">
+          <Box className={`research-config-grid ${researchStyles['research-config-grid']}`}>
             <ConfigurationSelect
               label="Common limit (ms)"
               helperText="Maximum source age for the common-timeout policy. Each signal is checked independently; a new battery message cannot refresh speed."
@@ -662,7 +678,7 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
             </ConfigurationSelect>
           </Box>
         </Box>
-        <details className="research-details" open={mode !== 'single'}>
+        <details className={`research-details ${researchStyles['research-details']}`} open={mode !== 'single'}>
           <summary>Planned configurations ({plan.length})</summary>
           <div className="scroll">
             <table>
@@ -693,7 +709,7 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
             </table>
           </div>
         </details>
-        <details className="research-details">
+        <details className={`research-details ${researchStyles['research-details']}`}>
           <summary>Inspect reference budgets and thresholds</summary>
           <p>
             Reference budgets are hypothetical application requirements, not policy thresholds or
@@ -729,11 +745,11 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
             sessions.
           </Alert>
         )}
-        <div className="experiment-console" aria-busy={running}>
-          <div className="experiment-console-heading">
-            <div className="experiment-state">
+        <div className={`experiment-console ${researchStyles['experiment-console']}`} aria-busy={running}>
+          <div className={`experiment-console-heading ${researchStyles['experiment-console-heading']}`}>
+            <div className={`experiment-state ${researchStyles['experiment-state']}`}>
               <span
-                className={`experiment-indicator ${running ? 'is-running' : completed ? 'is-complete' : ''}`}
+                className={withResearchStyles(`experiment-indicator ${running ? 'is-running' : completed ? 'is-complete' : ''}`)}
               />
               {running
                 ? stopping
@@ -745,11 +761,11 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
                     ? 'Experiment interrupted'
                     : 'Experiment runner'}
             </div>
-            <span className="experiment-duration">
+            <span className={`experiment-duration ${researchStyles['experiment-duration']}`}>
               {plannedTotal} trials · {plannedTotal * 12} s active time
             </span>
           </div>
-          <div className="experiment-buttons">
+          <div className={`experiment-buttons ${researchStyles['experiment-buttons']}`}>
             <Tooltip title="Starts the paired browser benchmark using the currently selected configuration.">
               <span>
                 <Button
@@ -797,12 +813,12 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
               </span>
             </Tooltip>
           </div>
-          <div className="experiment-progress-heading">
+          <div className={`experiment-progress-heading ${researchStyles['experiment-progress-heading']}`}>
             <span role="status">{status}</span>
             <strong ref={progressLabel}>{Math.round(progress * 100)}%</strong>
           </div>
           <progress ref={progressBar} max={1} aria-label="Experiment completion" />
-          <div className="experiment-progress-footer">
+          <div className={`experiment-progress-footer ${researchStyles['experiment-progress-footer']}`}>
             <span>
               {trials.length} / {displayTotal} completed trials
             </span>
@@ -819,12 +835,12 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
           All three displays receive the same scheduled samples. The interface replaces rejected
           values with “Unavailable”. Keep this tab visible.
         </p>
-        <div className="research-displays" ref={root}>
+        <div className={`research-displays ${researchStyles['research-displays']}`} ref={root}>
           {policies.map((policy) => (
-            <div className="research-display" key={policy}>
+            <div className={`research-display ${researchStyles['research-display']}`} key={policy}>
               <h3>{names[policy]}</h3>
               {keys.map((signal) => (
-                <div className="research-reading" key={signal}>
+                <div className={`research-reading ${researchStyles['research-reading']}`} key={signal}>
                   <span>{signals[signal].label}</span>
                   <strong data-research-cell={cellId(policy, signal)}>Unavailable</strong>
                 </div>
@@ -842,7 +858,7 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
           events are N/A. Do not pool different configurations. Frame-observed DOM states are not
           physical screen-paint measurements.
         </p>
-        <div className="actions evidence-actions">
+        <div className={`actions evidence-actions ${researchStyles['evidence-actions']}`}>
           <ActionButton
             variant="contained"
             successMessage="Summary download requested."

@@ -5,7 +5,11 @@ import Typography from '@mui/material/Typography';
 import ButtonBase from '@mui/material/ButtonBase';
 import Tooltip from '@mui/material/Tooltip';
 
-import { Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import {
+  Menu,
+  PanelLeftClose,
+  PanelLeftOpen
+} from 'lucide-react';
 
 import { ThemeSwitch } from '@/components/common/ThemeSwitch';
 

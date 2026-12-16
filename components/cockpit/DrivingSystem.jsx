@@ -1,7 +1,14 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
-import { CarFront, CircleDot, Activity, ShieldCheck, ShieldOff, ShieldAlert } from 'lucide-react';
+import {
+  CarFront,
+  CircleDot,
+  Activity,
+  ShieldCheck,
+  ShieldOff,
+  ShieldAlert
+} from 'lucide-react';
 
 const styles = {
   root: {
@@ -242,15 +249,10 @@ export const DrivingSystem = ({ assist, steering, acceleration }) => {
             </radialGradient>
           </defs>
 
-          {/* Background glow */}
-
           <ellipse cx="170" cy="130" rx="135" ry="105" fill="url(#drivingGlow)" />
 
-          {/* Road surface */}
 
           <path d="M126 10H214L308 225H32Z" fill="var(--surface-high)" fillOpacity="0.35" />
-
-          {/* Road boundaries */}
 
           <path
             d="M126 10L32 225M214 10L308 225"
@@ -258,8 +260,6 @@ export const DrivingSystem = ({ assist, steering, acceleration }) => {
             strokeWidth="1.8"
             strokeOpacity={isActive ? 0.7 : 0.25}
           />
-
-          {/* Animated road markings */}
 
           <path
             className={isActive ? 'road-markings' : undefined}
@@ -284,8 +284,6 @@ export const DrivingSystem = ({ assist, steering, acceleration }) => {
             />
           ))}
 
-          {/* Assistance indicators */}
-
           {isActive && (
             <>
               <path
@@ -306,8 +304,6 @@ export const DrivingSystem = ({ assist, steering, acceleration }) => {
             </>
           )}
 
-          {/* Vehicle */}
-
           <g transform="translate(170 130)">
             <g
               className="driving-vehicle"
@@ -326,15 +322,9 @@ export const DrivingSystem = ({ assist, steering, acceleration }) => {
                 strokeWidth="1.5"
               />
 
-              {/* Front windshield */}
-
               <path d="M-20 -30Q0 -43 20 -30L17 -8H-17Z" fill="#15283b" />
 
-              {/* Rear windshield */}
-
               <path d="M-17 14H17L20 34Q0 43 -20 34Z" fill="#15283b" />
-
-              {/* Wheels */}
 
               {[
                 [-32, -41],
@@ -345,16 +335,12 @@ export const DrivingSystem = ({ assist, steering, acceleration }) => {
                 <rect key={`${x}-${y}`} x={x} y={y} width="8" height="21" rx="3" fill="#0b1522" />
               ))}
 
-              {/* Headlights */}
-
               <path
                 d="M-18 -51H-8M8 -51H18"
                 stroke="#bcffff"
                 strokeWidth="3"
                 strokeLinecap="round"
               />
-
-              {/* Rear lights */}
 
               <path
                 d="M-19 51H-12M12 51H19"

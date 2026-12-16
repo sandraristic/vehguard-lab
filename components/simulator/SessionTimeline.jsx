@@ -404,9 +404,21 @@ const styles = {
     lineHeight: 1.6,
     overflowWrap: 'anywhere',
 
-    '& .event-dot': {
-      flexShrink: 0,
-    },
+  },
+
+  eventDot: {
+    display: 'inline-block',
+    width: '8px',
+    height: '8px',
+    borderRadius: '50%',
+    flexShrink: 0,
+    marginTop: '5px',
+    backgroundColor: 'var(--green)',
+    boxShadow: '0 0 12px #65e7a266',
+  },
+  faultDot: {
+    backgroundColor: 'var(--amber)',
+    boxShadow: '0 0 12px #fbbf2455',
   },
 
   empty: {
@@ -707,7 +719,14 @@ function SessionEvents({ events, onExport }) {
                     ) : (
                       <TableCell colSpan={policies.length + 1}>
                         <Box sx={styles.generalEvent}>
-                          <span className={`event-dot ${event.kind}`} aria-hidden="true" />
+                          <Box
+                            component="span"
+                            sx={{
+                              ...styles.eventDot,
+                              ...(event.kind === 'fault' ? styles.faultDot : {}),
+                            }}
+                            aria-hidden="true"
+                          />
 
                           {event.message}
                         </Box>

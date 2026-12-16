@@ -232,8 +232,6 @@ export const EnergySystem = ({ battery, range, temperature }) => {
             </linearGradient>
           </defs>
 
-          {/* Battery body */}
-
           <rect
             x="12"
             y="12"
@@ -246,11 +244,7 @@ export const EnergySystem = ({ battery, range, temperature }) => {
             strokeWidth="1.5"
           />
 
-          {/* Battery terminal */}
-
           <rect x="300" y="43" width="8" height="38" rx="3" fill={color} fillOpacity="0.55" />
-
-          {/* Charge segments */}
 
           {SEGMENTS.map((index) => {
             const x = 23 + index * 27;
@@ -278,8 +272,6 @@ export const EnergySystem = ({ battery, range, temperature }) => {
               </g>
             );
           })}
-
-          {/* Unavailable indicator */}
 
           {!available && (
             <>

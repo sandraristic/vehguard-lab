@@ -3,36 +3,12 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 
-import { ArrowRight, CarFront, FlaskConical, Play, Activity, Compass } from 'lucide-react';
+import {
+  ArrowRight,
+  Play
+} from 'lucide-react';
 
 import { TelemetryFlow } from '@/components/guide/TelemetryFlow';
-
-const WORKFLOWS = [
-  {
-    id: 'cockpit',
-    icon: CarFront,
-    title: 'Vehicle cockpit',
-    description:
-      'Best for intuitive explanation. Compare reference values, received messages, and dashboard output in a simpler live setting.',
-    action: 'Open cockpit',
-  },
-  {
-    id: 'drive',
-    icon: Activity,
-    title: 'Security laboratory',
-    description:
-      'Best for demonstrations. Drive the vehicle, trigger scenarios, inspect signal divergence, and present the simulator visually.',
-    action: 'Open security lab',
-  },
-  {
-    id: 'lab',
-    icon: FlaskConical,
-    title: 'Research laboratory',
-    description:
-      'Best for evidence collection. Run paired browser experiments, then export summary CSV and raw JSON observations.',
-    action: 'Open laboratory',
-  },
-];
 
 const styles = {
   hero: {
@@ -220,32 +196,6 @@ const styles = {
     },
   },
 };
-
-const GuideCard = ({ icon: Icon, title, description, action, onAction }) => (
-  <Box component="article" sx={styles.card}>
-    <Box sx={styles.cardHeader}>
-      <Box sx={styles.cardIcon}>
-        <Icon size={19} strokeWidth={1.8} />
-      </Box>
-
-      <Typography component="h3" variant="inherit" sx={styles.cardTitle}>
-        {title}
-      </Typography>
-    </Box>
-
-    <Typography component="p" variant="inherit" sx={styles.cardDescription}>
-      {description}
-    </Typography>
-
-    {action && (
-      <Box sx={styles.cardFooter}>
-        <Button sx={styles.cardAction} endIcon={<ArrowRight size={15} />} onClick={onAction}>
-          {action}
-        </Button>
-      </Box>
-    )}
-  </Box>
-);
 
 export function Guide({ onDemo, onCockpit, onLab, onDrive }) {
   const workflowActions = {

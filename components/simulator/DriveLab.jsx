@@ -1,3 +1,5 @@
+import simulatorStyles from '@/components/simulator/Simulator.module.css';
+
 import { useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 
@@ -10,13 +12,24 @@ import Select from "@mui/material/Select";
 import Slider from "@mui/material/Slider";
 import Tooltip from "@mui/material/Tooltip";
 
-import { Activity, Crosshair, Radio, Zap } from "lucide-react";
+import {
+  Activity,
+  Crosshair,
+  Radio,
+  Zap
+} from "lucide-react";
 
 import { ReplayLab } from "@/components/simulator/ReplayLab";
 import { NetworkExplorer } from "@/components/simulator/NetworkExplorer";
 import { DrivingScene } from "@/components/simulator/DrivingScene";
 import { SessionTimeline } from "@/components/simulator/SessionTimeline";
 import { keys, signals } from "@/lib/telemetry/model";
+
+const withSimulatorStyles = (value) =>
+  [value, ...value.split(/\s+/).map((name) => simulatorStyles[name]).filter(Boolean)]
+    .filter(Boolean)
+    .join(' ');
+
 
 const SCENARIOS = [
   {
@@ -93,7 +106,7 @@ const SignalChart = ({ points, unit }) => {
   };
   return (
     <svg
-      className="signal-chart"
+      className={`signal-chart ${simulatorStyles['signal-chart']}`}
       viewBox="0 0 800 205"
       role="img"
       aria-label="Last 15 seconds of reference and received values"
@@ -201,16 +214,16 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
   };
 
   return (
-    <Box className="drive-lab">
-      <Box className="security-intro">
+    <Box className={`drive-lab ${simulatorStyles['drive-lab']}`}>
+      <Box className={`security-intro ${simulatorStyles['security-intro']}`}>
         <p>
           Observe how communication disturbances affect the values presented by the vehicle
           dashboard.
         </p>
       </Box>
       <Box component="section" className="panel security-primary">
-        <Box className="security-workbench">
-          <Box className="security-scene">
+        <Box className={`security-workbench ${simulatorStyles['security-workbench']}`}>
+          <Box className={`security-scene ${simulatorStyles['security-scene']}`}>
             <DrivingScene
               truth={store.truth}
               vehicle={store.vehicle}
@@ -227,20 +240,20 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
               setPolicy={setPolicy}
             />
           </Box>
-          <Box className="security-controls">
+          <Box className={`security-controls ${simulatorStyles['security-controls']}`}>
             <Box className="eyebrow">
               <Crosshair size={14} /> SCENARIO BUILDER
             </Box>
             <Typography component="h3" variant="inherit">
               Inject a communication fault
             </Typography>
-            <Box className="scenario-grid security-fault-options">
+            <Box className={`scenario-grid security-fault-options ${simulatorStyles['scenario-grid']}`}>
               {SCENARIOS.map((s) => (
                 <ButtonBase
                   disableRipple
                   key={s.fault}
                   aria-pressed={fault === s.fault}
-                  className={`scenario-option ${fault === s.fault ? 'selected' : ''}`}
+                  className={withSimulatorStyles(`scenario-option ${fault === s.fault ? 'selected' : ''}`)}
                   onClick={() => setFault(s.fault)}
                   disabled={isFaultActive || store.pendingFault}
                 >
@@ -251,7 +264,7 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
             </Box>
             {fault !== 'disconnect' && (
               <>
-                <label className="stack-label">
+                <label className={`stack-label ${simulatorStyles['stack-label']}`}>
                   Target signal
                   <Select
                     size="small"
@@ -307,14 +320,14 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
                   ? 'Ready to run a scenario.'
                   : 'Connection closed. Use Reconnect in the sidebar.'}
             </p>
-            <details className="security-details">
+            <details className={`security-details ${simulatorStyles['security-details']}`}>
               <summary>Quick demonstrations</summary>
-              <Box className="scenario-grid security-presets">
+              <Box className={`scenario-grid security-presets ${simulatorStyles['scenario-grid']}`}>
                 {PRESETS.map((preset) => (
                   <ButtonBase
                     disableRipple
                     key={preset.title}
-                    className="scenario-option"
+                    className={`scenario-option ${simulatorStyles['scenario-option']}`}
                     disabled={isFaultActive || store.pendingFault}
                     onClick={() => handleLoadPreset(preset)}
                   >
@@ -324,7 +337,7 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
                 ))}
               </Box>
             </details>
-            <details className="security-details" open>
+            <details className={`security-details ${simulatorStyles['security-details']}`} open>
               <summary>Driving controls</summary>
               <Box className="actions drive-actions">
                 <Button
@@ -357,7 +370,7 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
               />
               <p>Manual controls change the server's synthetic measurements, not a real vehicle.</p>
             </details>
-            <details className="security-details">
+            <details className={`security-details ${simulatorStyles['security-details']}`}>
               <summary>Environmental conditions</summary>
               <label>Ambient temperature · {ambient}°C</label>
               <Slider
@@ -375,7 +388,7 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
                 value={windSpeed}
                 onChange={(_, value) => setWindSpeed(value)}
               />
-              <label className="stack-label">
+              <label className={`stack-label ${simulatorStyles['stack-label']}`}>
                 Wind direction
                 <Select
                   size="small"
@@ -395,7 +408,7 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
           </Box>
         </Box>
       </Box>
-      <Box className="security-explanation" aria-label="How to interpret the simulator">
+      <Box className={`security-explanation ${simulatorStyles['security-explanation']}`} aria-label="How to interpret the simulator">
         <Box>
           <span>01</span>
           <Box>
@@ -425,7 +438,7 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
         <Typography component="h2" variant="inherit">
           {signals[target].label} · last 15 seconds
         </Typography>
-        <Box className="inspector-values">
+        <Box className={`inspector-values ${simulatorStyles['inspector-values']}`}>
           <Box>
             <small>SIMULATED REFERENCE</small>
             <strong>
@@ -449,7 +462,7 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
           </Box>
         </Box>
         <SignalChart points={points} unit={signals[target].unit} />
-        <Box className="chart-legend">
+        <Box className={`chart-legend ${simulatorStyles['chart-legend']}`}>
           <span>━ Simulated reference</span>
           <span>┄ Last received measurement</span>
         </Box>
@@ -476,11 +489,11 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
             </thead>
             <tbody>
               {keys.map((k) => (
-                <tr key={k} className={k === target ? 'selected-row' : ''}>
+                <tr key={k} className={withSimulatorStyles(k === target ? 'selected-row' : '')}>
                   <td>
                     <ButtonBase
                       disableRipple
-                      className="signal-link"
+                      className={`signal-link ${simulatorStyles['signal-link']}`}
                       onClick={() => setTarget(k)}
                       disabled={isFaultActive}
                     >
@@ -510,9 +523,9 @@ export const DriveLab = observer(({ store, policy, globalMs, setPolicy }) => {
         </Box>
       </Box>
       <SessionTimeline store={store} />
-      <details className="panel security-advanced">
+      <details className={`panel security-advanced ${simulatorStyles['security-advanced']}`}>
         <summary>Advanced diagnostics · network and session replay</summary>
-        <Box className="security-advanced-content">
+        <Box className={`security-advanced-content ${simulatorStyles['security-advanced-content']}`}>
           <NetworkExplorer store={store} />
           <ReplayLab store={store} />
         </Box>

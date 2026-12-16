@@ -1,7 +1,11 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
-import { Gauge, ShieldCheck, ShieldAlert } from 'lucide-react';
+import {
+  Gauge,
+  ShieldCheck,
+  ShieldAlert
+} from 'lucide-react';
 
 import { SpeedGauge } from '@/components/cockpit/SpeedGauge';
 

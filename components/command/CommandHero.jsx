@@ -2,7 +2,12 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 
-import { Activity, ArrowRight, ShieldCheck, FlaskConical } from 'lucide-react';
+import {
+  Activity,
+  ArrowRight,
+  ShieldCheck,
+  FlaskConical
+} from 'lucide-react';
 
 import { HeroVehicle } from '@/components/command/HeroVehicle';
 import { keys, policies } from '@/lib/telemetry/model';

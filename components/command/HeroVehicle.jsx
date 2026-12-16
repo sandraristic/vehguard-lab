@@ -88,7 +88,7 @@ const styles = {
   },
 };
 
-export const HeroVehicle = memo(function HeroVehicle() {
+export const HeroVehicle = memo(() => {
   return (
     <Box sx={styles.root} aria-hidden="true">
       <svg viewBox="0 0 360 220" fill="none">
@@ -108,13 +108,9 @@ export const HeroVehicle = memo(function HeroVehicle() {
           </pattern>
         </defs>
 
-        {/* Background */}
-
         <rect width="360" height="220" fill="url(#heroGrid)" />
 
         <circle cx="180" cy="110" r="110" fill="url(#heroGlow)" />
-
-        {/* Static radar rings */}
 
         {[48, 72, 96].map((radius) => (
           <circle
@@ -127,8 +123,6 @@ export const HeroVehicle = memo(function HeroVehicle() {
             strokeDasharray={radius === 96 ? '3 6' : undefined}
           />
         ))}
-
-        {/* Animated radar waves */}
 
         <circle
           className="radar-wave"
@@ -148,16 +142,12 @@ export const HeroVehicle = memo(function HeroVehicle() {
           strokeWidth="1.5"
         />
 
-        {/* Reference lines */}
-
         <path
           d="M24 110H336M180 12V208"
           stroke="var(--accent)"
           strokeOpacity="0.14"
           strokeDasharray="3 5"
         />
-
-        {/* Telemetry waveform */}
 
         <path
           d="M24 110H95L108 86L122 134L136 110H336"
@@ -174,8 +164,6 @@ export const HeroVehicle = memo(function HeroVehicle() {
           strokeWidth="2"
           strokeLinejoin="round"
         />
-
-        {/* Vehicle */}
 
         <g transform="translate(180 110)">
           <rect
@@ -204,8 +192,6 @@ export const HeroVehicle = memo(function HeroVehicle() {
 
           <path d="M-16 -51H-7M7 -51H16" stroke="#b6ffff" strokeWidth="3" strokeLinecap="round" />
         </g>
-
-        {/* Telemetry connections */}
 
         <path
           d="M245 55H313M245 165H313M47 55H115M47 165H115"

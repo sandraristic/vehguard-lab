@@ -1,11 +1,22 @@
+import simulatorStyles from '@/components/simulator/Simulator.module.css';
+
 import { observer } from 'mobx-react-lite';
 
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
-import { Radio, ShieldCheck } from 'lucide-react';
+import {
+  Radio,
+  ShieldCheck
+} from 'lucide-react';
 
 import { signals } from '@/lib/telemetry/model';
+
+const withSimulatorStyles = (value) =>
+  [value, ...value.split(/\s+/).map((name) => simulatorStyles[name]).filter(Boolean)]
+    .filter(Boolean)
+    .join(' ');
+
 
 export const NetworkExplorer = observer(({ store }) => {
   const isFaultActive = store.connected && store.activeFault !== 'nominal';
@@ -57,9 +68,9 @@ export const NetworkExplorer = observer(({ store }) => {
         Follow the telemetry path
       </Typography>
 
-      <Box className="network-stages">
+      <Box className={`network-stages ${simulatorStyles['network-stages']}`}>
         {stages.map((stage, index) => (
-          <Box key={stage.id} className={`network-stage${stage.isWarning ? ' network-fault' : ''}`}>
+          <Box key={stage.id} className={withSimulatorStyles(`network-stage${stage.isWarning ? ' network-fault' : ''}`)}>
             <small>{String(index + 1).padStart(2, '0')}</small>
 
             <strong>{stage.title}</strong>

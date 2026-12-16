@@ -3,12 +3,8 @@ import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import '@fontsource/rajdhani/600.css';
 
-import '@/styles/globals.css';
 import '@/styles/theme.css';
-import '@/styles/workspace-layout.css';
-import '@/styles/archive.css';
-import '@/styles/workspace-components.css';
-import '@/styles/simulator.css';
+import '@/styles/globals.css';
 
 import dynamic from 'next/dynamic';
 import Head from 'next/head';

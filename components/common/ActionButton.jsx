@@ -32,7 +32,6 @@ export function ActionButton({
     setIsLoading(true);
 
     try {
-      // Allow the loading indicator to render before processing the action.
       await new Promise((resolve) => {
         requestAnimationFrame(() => setTimeout(resolve, 0));
       });

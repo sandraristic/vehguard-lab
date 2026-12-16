@@ -588,7 +588,6 @@ function ResearchIllustration() {
   return (
     <Box sx={styles.illustration} aria-hidden="true">
       <svg viewBox="0 0 440 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Background grid */}
 
         {Array.from({ length: 11 }, (_, index) => (
           <path
@@ -609,8 +608,6 @@ function ResearchIllustration() {
             opacity="0.07"
           />
         ))}
-
-        {/* Telemetry source */}
 
         <rect
           x="20"
@@ -634,8 +631,6 @@ function ResearchIllustration() {
           TELEMETRY
         </text>
 
-        {/* Incoming telemetry */}
-
         <path d="M 120 160 H 166" stroke="var(--accent-edge)" strokeWidth="1.5" />
 
         <path
@@ -645,8 +640,6 @@ function ResearchIllustration() {
           strokeWidth="2"
           strokeDasharray="8 8"
         />
-
-        {/* Central monitoring node */}
 
         <circle
           cx="205"
@@ -684,8 +677,6 @@ function ResearchIllustration() {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-
-        {/* Policy branches */}
 
         {[
           {
@@ -740,8 +731,6 @@ function ResearchIllustration() {
             </text>
           </g>
         ))}
-
-        {/* Caption */}
 
         <text
           x="220"

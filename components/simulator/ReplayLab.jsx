@@ -1,3 +1,5 @@
+import simulatorStyles from '@/components/simulator/Simulator.module.css';
+
 import { useState } from 'react';
 import { observer } from 'mobx-react-lite';
 
@@ -8,10 +10,18 @@ import Slider from '@mui/material/Slider';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 
-import { History, Download } from 'lucide-react';
+import {
+  History,
+  Download } from 'lucide-react';
 
 import { ActionButton } from '@/components/common/ActionButton';
 import { keys, names, policies, signals, valid } from '@/lib/telemetry/model';
+
+const withSimulatorStyles = (value) =>
+  [value, ...value.split(/\s+/).map((name) => simulatorStyles[name]).filter(Boolean)]
+    .filter(Boolean)
+    .join(' ');
+
 
 const RECORDING_INTERVAL_MS = 100;
 const GLOBAL_TIMEOUT_MS = 1500;
@@ -89,7 +99,7 @@ export const ReplayLab = observer(({ store }) => {
           </Typography>
         </Box>
 
-        <span className="session-tag">{store.recording ? 'Recording' : 'Paused'}</span>
+        <span className={`session-tag ${simulatorStyles['session-tag']}`}>{store.recording ? 'Recording' : 'Paused'}</span>
       </Box>
 
       <Typography component="p" variant="inherit">
@@ -116,7 +126,7 @@ export const ReplayLab = observer(({ store }) => {
         </ActionButton>
       </Box>
 
-      <Box component="label" className="stack-label">
+      <Box component="label" className={`stack-label ${simulatorStyles['stack-label']}`}>
         Inspect signal
         <Select
           size="small"
@@ -134,7 +144,7 @@ export const ReplayLab = observer(({ store }) => {
 
       {frame ? (
         <>
-          <Box className="inspector-values">
+          <Box className={`inspector-values ${simulatorStyles['inspector-values']}`}>
             <Box>
               <small>REFERENCE</small>
 
@@ -158,7 +168,7 @@ export const ReplayLab = observer(({ store }) => {
             </Box>
           </Box>
 
-          <Box className="replay-track" aria-hidden="true">
+          <Box className={`replay-track ${simulatorStyles['replay-track']}`} aria-hidden="true">
             {frames.map((item, frameIndex) => {
               const isDisturbed = item.fault !== 'nominal' || !item.connected;
 
@@ -186,7 +196,7 @@ export const ReplayLab = observer(({ store }) => {
             <Button onClick={handleLatestFrame}>Latest frame</Button>
           </Box>
 
-          <Box className="impact-grid">
+          <Box className={`impact-grid ${simulatorStyles['impact-grid']}`}>
             {policies.map((policy) => {
               const isAccepted = valid(
                 policy,
@@ -197,7 +207,7 @@ export const ReplayLab = observer(({ store }) => {
               );
 
               return (
-                <Box key={policy} className={`impact-card ${isAccepted ? 'accepted' : 'rejected'}`}>
+                <Box key={policy} className={withSimulatorStyles(`impact-card ${isAccepted ? 'accepted' : 'rejected'}`)}>
                   <small>{names[policy]}</small>
 
                   <strong>{isAccepted && sample ? sample.value.toFixed(1) : 'N/A'}</strong>

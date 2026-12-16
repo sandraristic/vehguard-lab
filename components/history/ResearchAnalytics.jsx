@@ -477,7 +477,6 @@ function ResearchBoxplot({ stats, max, metricLabel }) {
             {metricLabel} · min / quartiles / max
           </text>
 
-          {/* Reference grid */}
 
           {[0, 1, 2, 3, 4].map((i) => (
             <line
@@ -492,8 +491,6 @@ function ResearchBoxplot({ stats, max, metricLabel }) {
             />
           ))}
 
-          {/* Policy distributions */}
-
           {stats.map(({ policy, stats: s }, index) => {
             const y = 65 + index * 48;
 
@@ -507,7 +504,6 @@ function ResearchBoxplot({ stats, max, metricLabel }) {
 
                 {s ? (
                   <>
-                    {/* Minimum to maximum */}
 
                     <line
                       x1={x(s.min)}
@@ -536,8 +532,6 @@ function ResearchBoxplot({ stats, max, metricLabel }) {
                       strokeWidth="1.5"
                     />
 
-                    {/* Interquartile range */}
-
                     <rect
                       x={x(s.q1)}
                       y={y - 10}
@@ -548,8 +542,6 @@ function ResearchBoxplot({ stats, max, metricLabel }) {
                       stroke="var(--accent)"
                       strokeWidth="1.5"
                     />
-
-                    {/* Median */}
 
                     <line
                       x1={x(s.median)}
@@ -568,8 +560,6 @@ function ResearchBoxplot({ stats, max, metricLabel }) {
               </g>
             );
           })}
-
-          {/* Horizontal axis */}
 
           <line x1="180" x2="730" y1="192" y2="192" stroke="var(--edge)" strokeWidth="1" />
 
@@ -615,7 +605,6 @@ export function ResearchAnalytics({
 
   return (
     <Box component="section" sx={styles.root}>
-      {/* Header */}
 
       <Box sx={styles.header}>
         <Box sx={styles.heading}>
@@ -704,8 +693,6 @@ export function ResearchAnalytics({
           </TextField>
         </Box>
 
-        {/* Export actions */}
-
         <Box sx={styles.exportSection}>
           <Box sx={styles.exportLabel}>
             <Download size={16} />
@@ -728,15 +715,9 @@ export function ResearchAnalytics({
         </Box>
       </Box>
 
-      {/* Statistical results */}
-
       <StatisticsTable stats={stats} />
 
-      {/* Distribution chart */}
-
       <ResearchBoxplot stats={stats} max={max} metricLabel={metricLabels[metric]} />
-
-      {/* Scientific interpretation note */}
 
       <Box sx={styles.note}>
         <Info size={16} />
