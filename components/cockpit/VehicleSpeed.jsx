@@ -1,6 +1,8 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
+import { Panel } from '@/components/common/Panel';
+
 import {
   Gauge,
   ShieldCheck,
@@ -11,10 +13,11 @@ import { SpeedGauge } from '@/components/cockpit/SpeedGauge';
 
 const styles = {
   root: {
+    margin: 0,
     display: 'flex',
     flexDirection: 'column',
     minWidth: 0,
-    padding: 'clamp(16px, 2vw, 24px) !important',
+    padding: 'clamp(16px, 2vw, 24px)',
   },
 
   eyebrow: {
@@ -102,10 +105,11 @@ const styles = {
   },
 
   description: {
+    lineHeight: 1.55,
     color: 'var(--muted)',
-    fontSize: '12px !important',
+    fontSize: '12px',
     textAlign: 'center',
-    margin: '7px 0 18px !important',
+    margin: '7px 0 18px',
   },
 
   footer: {
@@ -150,7 +154,7 @@ export const VehicleSpeed = ({ speed, policyName }) => {
   const StatusIcon = available ? ShieldCheck : ShieldAlert;
 
   return (
-    <Box component="section" className="panel" sx={styles.root}>
+    <Panel sx={styles.root}>
       <Box className="eyebrow" sx={styles.eyebrow}>
         <Gauge size={16} />
         VEHICLE SPEED
@@ -199,6 +203,6 @@ export const VehicleSpeed = ({ speed, policyName }) => {
 
         <Box sx={styles.footerValue}>{policyName}</Box>
       </Box>
-    </Box>
+    </Panel>
   );
 };

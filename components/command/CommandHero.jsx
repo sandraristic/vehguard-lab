@@ -2,6 +2,8 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 
+import { Panel } from '@/components/common/Panel';
+
 import {
   Activity,
   ArrowRight,
@@ -33,7 +35,7 @@ const styles = {
     gridTemplateColumns: 'minmax(0, 1.5fr) minmax(0, 1fr)',
     alignItems: 'center',
     gap: '24px',
-    padding: 'clamp(20px, 2.5vw, 34px) !important',
+    padding: 'clamp(20px, 2.5vw, 34px)',
     overflow: 'hidden',
 
     '@media (max-width: 900px)': {
@@ -67,11 +69,12 @@ const styles = {
   },
 
   title: {
-    fontSize: 'clamp(24px, 2.5vw, 36px) !important',
+    color: 'var(--ink)',
+    fontSize: 'clamp(24px, 2.5vw, 36px)',
     fontWeight: 700,
-    lineHeight: '1.22 !important',
-    letterSpacing: '-0.035em',
-    margin: '0 0 14px !important',
+    lineHeight: '1.22',
+    letterSpacing: '-0.025em',
+    margin: '0 0 14px',
   },
 
   highlight: {
@@ -81,9 +84,9 @@ const styles = {
 
   description: {
     maxWidth: '660px',
-    fontSize: '14px !important',
-    lineHeight: '1.75 !important',
-    margin: '0 !important',
+    fontSize: '14px',
+    lineHeight: '1.75',
+    margin: '0',
     color: 'var(--muted)',
   },
 
@@ -146,7 +149,7 @@ const styles = {
 
 export const CommandHero = ({ navigate }) => {
   return (
-    <Box component="section" className="panel cc-hero" sx={styles.root}>
+    <Panel sx={styles.root}>
       <Box sx={styles.copy}>
         <Box className="eyebrow" sx={styles.eyebrow}>
           <Box component="span" sx={styles.dot} />
@@ -194,6 +197,6 @@ export const CommandHero = ({ navigate }) => {
       <Box sx={styles.visual}>
         <HeroVehicle />
       </Box>
-    </Box>
+    </Panel>
   );
 };

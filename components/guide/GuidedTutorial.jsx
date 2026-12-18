@@ -7,6 +7,8 @@ import ButtonBase from '@mui/material/ButtonBase';
 import Button from '@mui/material/Button';
 import LinearProgress from '@mui/material/LinearProgress';
 
+import { Panel } from '@/components/common/Panel';
+
 import {
   ArrowLeft,
   ArrowRight,
@@ -92,7 +94,7 @@ function ActivityIcon(props) {
 const styles = {
   root: {
     minWidth: 0,
-    padding: 'clamp(16px, 2.5vw, 30px) !important',
+    padding: 'clamp(16px, 2.5vw, 30px)',
   },
 
   heading: {
@@ -115,10 +117,12 @@ const styles = {
   },
 
   title: {
-    fontSize: 'clamp(20px, 2vw, 25px) !important',
+    lineHeight: 1.35,
+    color: 'var(--ink)',
+    fontSize: 'clamp(20px, 2vw, 25px)',
     fontWeight: 700,
     letterSpacing: '-0.025em',
-    margin: '0 !important',
+    margin: '0',
   },
 
   counter: {
@@ -297,17 +301,19 @@ const styles = {
   },
 
   contentTitle: {
-    fontSize: 'clamp(17px, 2vw, 23px) !important',
-    fontWeight: 700,
+    lineHeight: 1.4,
+    color: 'var(--ink)',
+    fontSize: 'clamp(17px, 2vw, 23px)',
+    fontWeight: 600,
     letterSpacing: '-0.025em',
-    margin: '0 !important',
+    margin: '0',
   },
 
   description: {
     color: 'var(--muted)',
-    fontSize: '14px !important',
-    lineHeight: '1.8 !important',
-    margin: '0 !important',
+    fontSize: '14px',
+    lineHeight: '1.8',
+    margin: '0',
   },
 
   readings: {
@@ -432,10 +438,10 @@ const styles = {
   },
 
   noteDescription: {
-    color: 'var(--ink)',
-    fontSize: '13px !important',
-    lineHeight: '1.7 !important',
-    margin: '0 !important',
+    color: 'var(--muted)',
+    fontSize: '13px',
+    lineHeight: '1.7',
+    margin: '0',
   },
 
   externalAction: {
@@ -606,12 +612,7 @@ export const GuidedTutorial = observer(function GuidedTutorial({ store, onLab, o
   };
 
   return (
-    <Box
-      component="section"
-      className="panel tutorial-panel"
-      sx={styles.root}
-      aria-label="Guided tutorial"
-    >
+    <Panel sx={styles.root} aria-label="Guided tutorial">
       <Box sx={styles.heading}>
         <Box minWidth={0}>
           <Box className="eyebrow" sx={styles.eyebrow}>
@@ -785,6 +786,6 @@ export const GuidedTutorial = observer(function GuidedTutorial({ store, onLab, o
           </Button>
         )}
       </Box>
-    </Box>
+    </Panel>
   );
 });

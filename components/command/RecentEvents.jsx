@@ -3,6 +3,8 @@ import { observer } from 'mobx-react-lite';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
+import { Panel } from '@/components/common/Panel';
+
 import {
   Activity,
   History,
@@ -19,7 +21,7 @@ const RECENT_EVENTS_LIMIT = 5;
 const styles = {
   root: {
     minWidth: 0,
-    padding: 'clamp(16px, 2vw, 24px) !important',
+    padding: 'clamp(16px, 2vw, 24px)',
   },
 
   heading: {
@@ -42,10 +44,12 @@ const styles = {
   },
 
   title: {
-    fontSize: '20px !important',
+    lineHeight: 1.35,
+    color: 'var(--ink)',
+    fontSize: '20px',
     fontWeight: 700,
     letterSpacing: '-0.025em',
-    margin: '0 !important',
+    margin: '0',
   },
 
   connection: {
@@ -66,9 +70,11 @@ const styles = {
   },
 
   description: {
-    fontSize: '13px !important',
-    lineHeight: '1.65 !important',
-    marginBottom: '20px !important',
+    marginTop: '6px',
+    color: 'var(--muted)',
+    fontSize: '13px',
+    lineHeight: '1.65',
+    marginBottom: '20px',
   },
 
   timeline: {
@@ -358,7 +364,7 @@ export const RecentEvents = observer(({ store }) => {
   const connectionColor = store.connected ? 'var(--green)' : 'var(--muted)';
 
   return (
-    <Box component="section" className="panel" sx={styles.root}>
+    <Panel sx={styles.root}>
       <Box sx={styles.heading}>
         <Box>
           <Box className="eyebrow" sx={styles.eyebrow}>
@@ -405,7 +411,7 @@ export const RecentEvents = observer(({ store }) => {
           ))}
         </Box>
       )}
-    </Box>
+    </Panel>
   );
 });
 

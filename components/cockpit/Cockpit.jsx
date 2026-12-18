@@ -20,11 +20,6 @@ const styles = {
     gap: '16px',
     minWidth: 0,
 
-    '& > .panel': {
-      margin: 0,
-      minWidth: 0,
-    },
-
     '@media (max-width: 600px)': {
       gap: '12px',
     },
@@ -36,11 +31,6 @@ const styles = {
     alignItems: 'stretch',
     gap: '16px',
     minWidth: 0,
-
-    '& > .panel': {
-      margin: 0,
-      minWidth: 0,
-    },
 
     '@media (max-width: 1100px)': {
       gridTemplateColumns: 'minmax(0, 1fr)',

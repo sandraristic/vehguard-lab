@@ -3,23 +3,19 @@ import { useId } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
+import { Panel } from '@/components/common/Panel';
+
 import { BatteryCharging, Route, Thermometer } from 'lucide-react';
 
 const SEGMENTS = Array.from({ length: 10 }, (_, index) => index);
 
 const styles = {
   root: {
+    margin: 0,
     display: 'flex',
     flexDirection: 'column',
     minWidth: 0,
-    padding: 'clamp(16px, 2vw, 24px) !important',
-
-    '@media (prefers-reduced-motion: reduce)': {
-      '& *, & *::before, & *::after': {
-        animation: 'none !important',
-        transition: 'none !important',
-      },
-    },
+    padding: 'clamp(16px, 2vw, 24px)',
   },
 
   eyebrow: {
@@ -53,6 +49,10 @@ const styles = {
       transformBox: 'fill-box',
       transformOrigin: 'left center',
       transition: 'transform 400ms ease, fill 300ms ease',
+
+      '@media (prefers-reduced-motion: reduce)': {
+        transition: 'none',
+      },
     },
 
     '@media (max-width: 600px)': {
@@ -79,6 +79,10 @@ const styles = {
     lineHeight: 1.1,
     letterSpacing: '-0.05em',
     transition: 'color 250ms ease',
+
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
   },
 
   batteryUnit: {
@@ -106,10 +110,11 @@ const styles = {
   },
 
   description: {
+    lineHeight: 1.55,
     color: 'var(--muted)',
-    fontSize: '12px !important',
+    fontSize: '12px',
     textAlign: 'center',
-    margin: '8px 0 18px !important',
+    margin: '8px 0 18px',
   },
 
   readings: {
@@ -216,7 +221,7 @@ export const EnergySystem = ({ battery, range, temperature }) => {
   const color = !available || percentage <= 20 ? 'var(--amber)' : 'var(--green)';
 
   return (
-    <Box component="section" className="panel" sx={styles.root}>
+    <Panel sx={styles.root}>
       <Box className="eyebrow" sx={styles.eyebrow}>
         <BatteryCharging size={16} />
         ENERGY SYSTEM
@@ -345,6 +350,6 @@ export const EnergySystem = ({ battery, range, temperature }) => {
           digits={1}
         />
       </Box>
-    </Box>
+    </Panel>
   );
 };

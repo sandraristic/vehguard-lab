@@ -1,6 +1,8 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
+import { Panel } from '@/components/common/Panel';
+
 import {
   BookOpen,
   Hourglass,
@@ -79,7 +81,7 @@ const METRICS = [
 const styles = {
   root: {
     minWidth: 0,
-    padding: 'clamp(16px, 2vw, 26px) !important',
+    padding: 'clamp(16px, 2vw, 26px)',
   },
 
   eyebrow: {
@@ -95,16 +97,21 @@ const styles = {
   },
 
   title: {
-    fontSize: 'clamp(19px, 2vw, 24px) !important',
+    marginTop: 0,
+    lineHeight: 1.35,
+    color: 'var(--ink)',
+    fontSize: 'clamp(19px, 2vw, 24px)',
     fontWeight: 700,
     letterSpacing: '-0.025em',
-    marginBottom: '8px !important',
+    marginBottom: '8px',
   },
 
   description: {
-    fontSize: '13px !important',
-    lineHeight: '1.7 !important',
-    marginBottom: '20px !important',
+    marginTop: '6px',
+    color: 'var(--muted)',
+    fontSize: '13px',
+    lineHeight: '1.7',
+    marginBottom: '20px',
   },
 
   grid: {
@@ -174,17 +181,17 @@ const styles = {
 
   cardTitle: {
     color: 'var(--ink)',
-    fontSize: '14px !important',
-    fontWeight: 700,
-    lineHeight: '1.4 !important',
-    margin: '0 !important',
+    fontSize: '14px',
+    fontWeight: 600,
+    lineHeight: '1.4',
+    margin: '0',
   },
 
   cardDescription: {
     color: 'var(--muted)',
-    fontSize: '13px !important',
-    lineHeight: '1.7 !important',
-    margin: '0 !important',
+    fontSize: '13px',
+    lineHeight: '1.7',
+    margin: '0',
     overflowWrap: 'anywhere',
   },
 
@@ -280,7 +287,7 @@ const MetricCard = ({ metric }) => {
 
 export const MetricGuide = () => {
   return (
-    <Box component="section" className="panel" sx={styles.root}>
+    <Panel sx={styles.root}>
       <Box className="eyebrow" sx={styles.eyebrow}>
         <BookOpen size={15} />
         UNDERSTANDING THE RESULTS
@@ -300,6 +307,6 @@ export const MetricGuide = () => {
           <MetricCard key={metric.id} metric={metric} />
         ))}
       </Box>
-    </Box>
+    </Panel>
   );
 };

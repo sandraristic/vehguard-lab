@@ -8,6 +8,8 @@ import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import LinearProgress from '@mui/material/LinearProgress';
 
+import { Panel } from '@/components/common/Panel';
+
 import {
   CarFront,
   Radio,
@@ -53,13 +55,14 @@ const FAULT_EXPLANATIONS = {
 
 const styles = {
   root: {
+    margin: 0,
     minWidth: 0,
-    padding: 'clamp(16px, 2.5vw, 28px) !important',
+    padding: 'clamp(16px, 2.5vw, 28px)',
 
     '@media (prefers-reduced-motion: reduce)': {
-      '& *, & *::before, & *::after': {
-        animation: 'none !important',
-        transition: 'none !important',
+      '& .MuiButtonBase-root, & .MuiOutlinedInput-root, & .MuiOutlinedInput-notchedOutline, & .MuiInputLabel-root, & .MuiSelect-icon, & .MuiCircularProgress-root, & .MuiCircularProgress-circle': {
+        animation: 'none',
+        transition: 'none',
       },
     },
   },
@@ -90,16 +93,19 @@ const styles = {
   },
 
   title: {
-    fontSize: 'clamp(20px, 2vw, 25px) !important',
+    color: 'var(--ink)',
+    lineHeight: 1.35,
+    fontSize: 'clamp(20px, 2vw, 25px)',
     fontWeight: 700,
     letterSpacing: '-0.025em',
-    margin: '0 !important',
+    margin: '0',
   },
 
   description: {
-    fontSize: '13px !important',
-    lineHeight: '1.7 !important',
-    margin: '12px 0 20px !important',
+    color: 'var(--muted)',
+    fontSize: '13px',
+    lineHeight: '1.7',
+    margin: '12px 0 20px',
   },
 
   demoButton: {
@@ -152,6 +158,10 @@ const styles = {
       backgroundColor: 'var(--accent)',
       borderRadius: '6px',
       transition: 'transform 150ms linear',
+
+      '@media (prefers-reduced-motion: reduce)': {
+        transition: 'none',
+      },
     },
   },
 
@@ -239,6 +249,10 @@ const styles = {
     backgroundColor: 'var(--surface-low)',
     transition: 'border-color 200ms ease',
 
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
+
     '@media (max-width: 1000px)': {
       flex: '0 0 auto',
       width: '100%',
@@ -257,6 +271,10 @@ const styles = {
     right: 0,
     height: '2px',
     transition: 'background-color 200ms ease',
+
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
   },
 
   instrumentHeader: {
@@ -397,6 +415,10 @@ const styles = {
       strokeDashoffset: 60,
       filter: 'drop-shadow(0 0 4px currentColor)',
       animation: 'cockpitFlowPulse 2s linear infinite',
+
+      '@media (prefers-reduced-motion: reduce)': {
+        animation: 'none',
+      },
     },
 
     '@keyframes cockpitFlowPulse': {
@@ -466,15 +488,19 @@ const styles = {
   },
 
   comparisonTitle: {
-    fontSize: '18px !important',
+    color: 'var(--ink)',
+    lineHeight: 1.4,
+    fontSize: '18px',
     fontWeight: 700,
-    margin: '0 !important',
+    margin: '0',
   },
 
   comparisonDescription: {
-    fontSize: '13px !important',
-    lineHeight: '1.7 !important',
-    marginBottom: '16px !important',
+    color: 'var(--muted)',
+    marginTop: '6px',
+    fontSize: '13px',
+    lineHeight: '1.7',
+    marginBottom: '16px',
   },
 
   policies: {
@@ -505,6 +531,10 @@ const styles = {
     textAlign: 'left',
     fontFamily: 'inherit',
     transition: 'background-color 200ms ease, border-color 200ms ease',
+
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
 
     '@media (hover: hover)': {
       '&:hover': {
@@ -556,6 +586,10 @@ const styles = {
     fontVariantNumeric: 'tabular-nums',
     overflowWrap: 'anywhere',
     transition: 'color 200ms ease',
+
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
   },
 
   policyFooter: {
@@ -590,12 +624,14 @@ const styles = {
   },
 
   note: {
+    color: 'var(--muted)',
+    lineHeight: 1.55,
     display: 'flex',
     alignItems: 'center',
     gap: '7px',
-    fontSize: '11px !important',
-    marginTop: '16px !important',
-    marginBottom: '0 !important',
+    fontSize: '11px',
+    marginTop: '16px',
+    marginBottom: '0',
 
     '& svg': {
       color: 'var(--muted)',
@@ -817,7 +853,7 @@ export const LiveComparison = observer(function LiveComparison({
   };
 
   return (
-    <Box component="section" className="panel" sx={styles.root}>
+    <Panel sx={styles.root}>
       <Box sx={styles.heading}>
         <Box minWidth={0}>
           <Box className="eyebrow" sx={styles.eyebrow}>
@@ -1078,6 +1114,6 @@ export const LiveComparison = observer(function LiveComparison({
         <Info size={13} />
         The thresholds are simulation parameters.
       </Typography>
-    </Box>
+    </Panel>
   );
 });

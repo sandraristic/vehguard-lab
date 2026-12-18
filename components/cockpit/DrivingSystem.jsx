@@ -1,6 +1,8 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
+import { Panel } from '@/components/common/Panel';
+
 import {
   CarFront,
   CircleDot,
@@ -12,17 +14,11 @@ import {
 
 const styles = {
   root: {
+    margin: 0,
     display: 'flex',
     flexDirection: 'column',
     minWidth: 0,
-    padding: 'clamp(16px, 2vw, 24px) !important',
-
-    '@media (prefers-reduced-motion: reduce)': {
-      '& *, & *::before, & *::after': {
-        animation: 'none !important',
-        transition: 'none !important',
-      },
-    },
+    padding: 'clamp(16px, 2vw, 24px)',
   },
 
   eyebrow: {
@@ -54,14 +50,26 @@ const styles = {
 
     '& .driving-vehicle': {
       transition: 'transform 220ms ease-out',
+
+      '@media (prefers-reduced-motion: reduce)': {
+        transition: 'none',
+      },
     },
 
     '& .road-markings': {
       animation: 'roadMovement 1.2s linear infinite',
+
+      '@media (prefers-reduced-motion: reduce)': {
+        animation: 'none',
+      },
     },
 
     '& .assistance-wave': {
       animation: 'assistancePulse 2s ease-in-out infinite',
+
+      '@media (prefers-reduced-motion: reduce)': {
+        animation: 'none',
+      },
     },
 
     '& .assistance-wave-delayed': {
@@ -110,10 +118,11 @@ const styles = {
   },
 
   description: {
+    lineHeight: 1.55,
     color: 'var(--muted)',
-    fontSize: '12px !important',
+    fontSize: '12px',
     textAlign: 'center',
-    margin: '7px 0 18px !important',
+    margin: '7px 0 18px',
   },
 
   readings: {
@@ -228,7 +237,7 @@ export const DrivingSystem = ({ assist, steering, acceleration }) => {
   const roadColor = isActive ? 'var(--accent)' : 'var(--muted)';
 
   return (
-    <Box component="section" className="panel" sx={styles.root}>
+    <Panel sx={styles.root}>
       <Box className="eyebrow" sx={styles.eyebrow}>
         <CarFront size={16} />
         DRIVING SYSTEM
@@ -373,6 +382,6 @@ export const DrivingSystem = ({ assist, steering, acceleration }) => {
 
         <DrivingReading icon={Activity} label="ACCELERATION" value={acceleration} unit="m/s²" />
       </Box>
-    </Box>
+    </Panel>
   );
 };

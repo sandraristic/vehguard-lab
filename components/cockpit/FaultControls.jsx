@@ -8,6 +8,8 @@ import MenuItem from '@mui/material/MenuItem';
 import LinearProgress from '@mui/material/LinearProgress';
 import Tooltip from '@mui/material/Tooltip';
 
+import { Panel } from '@/components/common/Panel';
+
 import {
   SlidersHorizontal,
   Activity,
@@ -61,13 +63,14 @@ const FAULT_OBSERVATIONS = {
 
 const styles = {
   root: {
+    margin: 0,
     minWidth: 0,
-    padding: 'clamp(16px, 2.5vw, 26px) !important',
+    padding: 'clamp(16px, 2.5vw, 26px)',
 
     '@media (prefers-reduced-motion: reduce)': {
-      '& *, & *::before, & *::after': {
-        animation: 'none !important',
-        transition: 'none !important',
+      '& .MuiButtonBase-root, & .MuiOutlinedInput-root, & .MuiOutlinedInput-notchedOutline, & .MuiInputLabel-root, & .MuiSelect-icon, & .MuiCircularProgress-root, & .MuiCircularProgress-circle': {
+        animation: 'none',
+        transition: 'none',
       },
     },
   },
@@ -93,16 +96,19 @@ const styles = {
   },
 
   title: {
-    fontSize: 'clamp(20px, 2vw, 24px) !important',
+    color: 'var(--ink)',
+    lineHeight: 1.35,
+    fontSize: 'clamp(20px, 2vw, 24px)',
     fontWeight: 700,
     letterSpacing: '-0.025em',
-    margin: '0 !important',
+    margin: '0',
   },
 
   description: {
-    fontSize: '13px !important',
-    lineHeight: '1.7 !important',
-    margin: '12px 0 22px !important',
+    color: 'var(--muted)',
+    fontSize: '13px',
+    lineHeight: '1.7',
+    margin: '12px 0 22px',
   },
 
   status: {
@@ -123,6 +129,10 @@ const styles = {
 
   pulse: {
     animation: 'faultStatusPulse 2s ease-in-out infinite',
+
+    '@media (prefers-reduced-motion: reduce)': {
+      animation: 'none',
+    },
 
     '@keyframes faultStatusPulse': {
       '0%, 100%': {
@@ -223,6 +233,10 @@ const styles = {
       backgroundColor: 'var(--accent)',
       borderRadius: '6px',
       transition: 'transform 150ms linear',
+
+      '@media (prefers-reduced-motion: reduce)': {
+        transition: 'none',
+      },
     },
   },
 
@@ -352,7 +366,7 @@ export const FaultControls = observer(function FaultControls({
   };
 
   return (
-    <Box component="section" className="panel" sx={styles.root}>
+    <Panel sx={styles.root}>
       <Box sx={styles.heading}>
         <Box minWidth={0}>
           <Box className="eyebrow" sx={styles.eyebrow}>
@@ -508,6 +522,6 @@ export const FaultControls = observer(function FaultControls({
           description={FAULT_OBSERVATIONS[fault]}
         />
       </Box>
-    </Box>
+    </Panel>
   );
 });

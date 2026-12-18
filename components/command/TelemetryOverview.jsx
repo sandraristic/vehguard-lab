@@ -6,6 +6,8 @@ import Typography from '@mui/material/Typography';
 import Tooltip from '@mui/material/Tooltip';
 import LinearProgress from '@mui/material/LinearProgress';
 
+import { Panel } from '@/components/common/Panel';
+
 import {
   Activity,
   Gauge,
@@ -43,7 +45,7 @@ const readSignalAges = (store) =>
 const styles = {
   root: {
     minWidth: 0,
-    padding: 'clamp(16px, 2vw, 24px) !important',
+    padding: 'clamp(16px, 2vw, 24px)',
   },
 
   heading: {
@@ -70,10 +72,12 @@ const styles = {
   },
 
   title: {
-    fontSize: '20px !important',
+    lineHeight: 1.35,
+    color: 'var(--ink)',
+    fontSize: '20px',
     fontWeight: 700,
     letterSpacing: '-0.025em',
-    margin: '0 !important',
+    margin: '0',
   },
 
   summary: {
@@ -103,9 +107,11 @@ const styles = {
   },
 
   description: {
-    fontSize: '13px !important',
-    lineHeight: '1.65 !important',
-    marginBottom: '14px !important',
+    marginTop: '6px',
+    color: 'var(--muted)',
+    fontSize: '13px',
+    lineHeight: '1.65',
+    marginBottom: '14px',
   },
 
   header: {
@@ -261,7 +267,7 @@ export const TelemetryOverview = observer(({ store }) => {
   const summaryColor = acceptedCount === keys.length ? 'var(--green)' : 'var(--amber)';
 
   return (
-    <Box component="section" className="panel" sx={styles.root}>
+    <Panel sx={styles.root}>
       <Box sx={styles.heading}>
         <Box sx={styles.headingCopy}>
           <Box className="eyebrow" sx={styles.eyebrow}>
@@ -375,7 +381,7 @@ export const TelemetryOverview = observer(({ store }) => {
           </Box>
         );
       })}
-    </Box>
+    </Panel>
   );
 });
 

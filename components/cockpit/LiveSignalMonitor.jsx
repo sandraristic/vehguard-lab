@@ -10,6 +10,8 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import LinearProgress from '@mui/material/LinearProgress';
 
+import { Panel } from '@/components/common/Panel';
+
 import {
   Activity,
   Gauge,
@@ -35,8 +37,9 @@ const SIGNAL_ICONS = {
 
 const styles = {
   root: {
+    margin: 0,
     minWidth: 0,
-    padding: 'clamp(16px, 2.5vw, 26px) !important',
+    padding: 'clamp(16px, 2.5vw, 26px)',
   },
 
   heading: {
@@ -60,10 +63,12 @@ const styles = {
   },
 
   title: {
-    fontSize: 'clamp(20px, 2vw, 24px) !important',
+    color: 'var(--ink)',
+    lineHeight: 1.35,
+    fontSize: 'clamp(20px, 2vw, 24px)',
     fontWeight: 700,
     letterSpacing: '-0.025em',
-    margin: '0 !important',
+    margin: '0',
   },
 
   summary: {
@@ -108,9 +113,10 @@ const styles = {
   },
 
   description: {
-    fontSize: '13px !important',
-    lineHeight: '1.7 !important',
-    marginBottom: '22px !important',
+    color: 'var(--muted)',
+    fontSize: '13px',
+    lineHeight: '1.7',
+    margin: '6px 0 22px',
   },
 
   tableContainer: {
@@ -412,12 +418,7 @@ export const LiveSignalMonitor = observer(function LiveSignalMonitor({
   const summaryColor = allAccepted ? 'var(--green)' : 'var(--amber)';
 
   return (
-    <Box
-      component="section"
-      className="panel"
-      sx={styles.root}
-      aria-labelledby="live-signal-monitor-title"
-    >
+    <Panel sx={styles.root} aria-labelledby="live-signal-monitor-title">
       <Box sx={styles.heading}>
         <Box minWidth={0}>
           <Box className="eyebrow" sx={styles.eyebrow}>
@@ -560,6 +561,6 @@ export const LiveSignalMonitor = observer(function LiveSignalMonitor({
           </Box>
         ))}
       </Box>
-    </Box>
+    </Panel>
   );
 });

@@ -6,6 +6,8 @@ import Button from '@mui/material/Button';
 import Alert from '@mui/material/Alert';
 import LinearProgress from '@mui/material/LinearProgress';
 
+import { Panel } from '@/components/common/Panel';
+
 import {
   Activity,
   ArrowRight,
@@ -52,12 +54,12 @@ const POLICY_CONFIG = {
 const styles = {
   root: {
     minWidth: 0,
-    padding: 'clamp(16px, 2vw, 26px) !important',
+    padding: 'clamp(16px, 2vw, 26px)',
 
     '@media (prefers-reduced-motion: reduce)': {
-      '& *, & *::before, & *::after': {
-        animation: 'none !important',
-        transition: 'none !important',
+      '& .MuiButtonBase-root, & .MuiCircularProgress-root, & .MuiCircularProgress-circle': {
+        animation: 'none',
+        transition: 'none',
       },
     },
   },
@@ -74,14 +76,20 @@ const styles = {
   },
 
   title: {
-    fontSize: 'clamp(19px, 2vw, 24px) !important',
+    margin: '0 0 8px',
+    lineHeight: 1.35,
+    color: 'var(--ink)',
+    fontSize: 'clamp(19px, 2vw, 24px)',
     fontWeight: 700,
     letterSpacing: '-0.025em',
   },
 
   description: {
+    margin: '6px 0 10px',
+    color: 'var(--muted)',
+    fontSize: '14px',
     maxWidth: '1000px',
-    lineHeight: '1.7 !important',
+    lineHeight: '1.7',
   },
 
   actions: {
@@ -120,6 +128,10 @@ const styles = {
 
   pulse: {
     animation: 'freshnessPulse 2s ease-in-out infinite',
+
+    '@media (prefers-reduced-motion: reduce)': {
+      animation: 'none',
+    },
 
     '@keyframes freshnessPulse': {
       '0%, 100%': {
@@ -185,6 +197,10 @@ const styles = {
       borderRadius: '6px',
       backgroundColor: 'var(--accent)',
       transition: 'transform 150ms linear',
+
+      '@media (prefers-reduced-motion: reduce)': {
+        transition: 'none',
+      },
     },
   },
 
@@ -213,6 +229,10 @@ const styles = {
     borderRadius: '14px',
     backgroundColor: 'var(--surface-low)',
     transition: 'border-color 200ms ease',
+
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
 
     '@media (max-width: 600px)': {
       padding: '12px',
@@ -333,6 +353,10 @@ const styles = {
     backgroundColor: 'var(--surface-low)',
     transition: 'border-color 200ms ease',
 
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
+
     '@media (max-width: 600px)': {
       padding: '14px',
       gap: '12px',
@@ -346,6 +370,10 @@ const styles = {
     right: 0,
     height: '2px',
     transition: 'background-color 200ms ease',
+
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
   },
 
   policyHeader: {
@@ -355,9 +383,11 @@ const styles = {
   },
 
   policyTitle: {
-    margin: '0 !important',
-    fontSize: '14px !important',
-    fontWeight: 700,
+    lineHeight: 1.4,
+    color: 'var(--ink)',
+    margin: '0',
+    fontSize: '14px',
+    fontWeight: 600,
   },
 
   policyDescription: {
@@ -374,6 +404,10 @@ const styles = {
     fontVariantNumeric: 'tabular-nums',
     overflowWrap: 'anywhere',
     transition: 'color 200ms ease',
+
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
 
     '@media (max-width: 600px)': {
       fontSize: '25px',
@@ -414,9 +448,9 @@ const styles = {
 
   policyDetail: {
     color: 'var(--muted)',
-    fontSize: '12px',
-    lineHeight: 1.5,
-    margin: '0 !important',
+    fontSize: '14px',
+    lineHeight: 1.55,
+    margin: '0',
   },
 
   note: {
@@ -459,10 +493,14 @@ const styles = {
   },
 
   nextTitle: {
+    margin: '4px 0 7px',
+    lineHeight: 1.4,
+    fontSize: '14px',
+    color: 'var(--ink)',
     display: 'flex',
     alignItems: 'center',
     gap: '8px',
-    fontWeight: 700,
+    fontWeight: 600,
 
     '& svg': {
       color: 'var(--accent)',
@@ -470,15 +508,18 @@ const styles = {
   },
 
   nextDescription: {
-    fontSize: '12px !important',
-    lineHeight: '1.7 !important',
+    margin: '6px 0 10px',
+    color: 'var(--muted)',
+    fontSize: '12px',
+    lineHeight: '1.7',
   },
 
   scope: {
+    lineHeight: 1.55,
     color: 'var(--muted)',
-    fontSize: '11px !important',
-    marginBottom: '0 !important',
-    marginTop: '14px !important',
+    fontSize: '11px',
+    marginBottom: '0',
+    marginTop: '14px',
   },
 };
 
@@ -657,12 +698,7 @@ export const FreshnessDemo = observer(({ store, navigate }) => {
   };
 
   return (
-    <Box
-      component="section"
-      className="panel"
-      sx={styles.root}
-      aria-labelledby="freshness-demo-title"
-    >
+    <Panel sx={styles.root} aria-labelledby="freshness-demo-title">
       <Box className="eyebrow" sx={styles.eyebrow}>
         <Activity size={15} />
         TRY IT YOURSELF · LIVE SIMULATOR
@@ -840,7 +876,7 @@ export const FreshnessDemo = observer(({ store, navigate }) => {
       <Typography component="p" variant="inherit" sx={styles.scope}>
         Synthetic telemetry only. This platform does not validate the safety of a real vehicle.
       </Typography>
-    </Box>
+    </Panel>
   );
 });
 

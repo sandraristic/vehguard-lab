@@ -3,6 +3,8 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 
+import { Panel } from '@/components/common/Panel';
+
 import {
   ArrowRight,
   Play
@@ -12,7 +14,7 @@ import { TelemetryFlow } from '@/components/guide/TelemetryFlow';
 
 const styles = {
   hero: {
-    padding: 'clamp(20px, 2.5vw, 34px) !important',
+    padding: 'clamp(20px, 2.5vw, 34px)',
     overflow: 'hidden',
   },
 
@@ -38,11 +40,11 @@ const styles = {
   },
 
   title: {
-    fontSize: 'clamp(24px, 2.5vw, 36px) !important',
-    fontWeight: '700 !important',
-    lineHeight: '1.22 !important',
+    fontSize: 'clamp(24px, 2.5vw, 36px)',
+    fontWeight: 700,
+    lineHeight: '1.22',
     letterSpacing: '-0.035em',
-    margin: '0 0 14px !important',
+    margin: '0 0 14px',
   },
 
   highlight: {
@@ -51,9 +53,9 @@ const styles = {
 
   description: {
     maxWidth: '780px',
-    fontSize: '14px !important',
-    lineHeight: '1.75 !important',
-    margin: '0 !important',
+    fontSize: '14px',
+    lineHeight: '1.75',
+    margin: '0',
     color: 'var(--muted)',
   },
 
@@ -73,140 +75,12 @@ const styles = {
       },
     },
   },
-
-  section: {
-    minWidth: 0,
-    padding: 'clamp(16px, 2vw, 26px) !important',
-  },
-
-  sectionTitle: {
-    fontSize: 'clamp(19px, 2vw, 24px) !important',
-    fontWeight: 700,
-    letterSpacing: '-0.025em',
-    marginBottom: '16px !important',
-  },
-
-  workflows: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-    gap: '14px',
-
-    '@media (max-width: 900px)': {
-      gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-    },
-
-    '@media (max-width: 600px)': {
-      gridTemplateColumns: 'minmax(0, 1fr)',
-      gap: '10px',
-    },
-  },
-
-  card: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '14px',
-    minWidth: 0,
-    padding: '18px',
-    border: '1px solid var(--edge)',
-    borderRadius: '14px',
-    backgroundColor: 'var(--surface-low)',
-    transition: 'border-color 200ms ease',
-
-    '@media (hover: hover)': {
-      '&:hover': {
-        borderColor: 'var(--accent-edge)',
-      },
-    },
-
-    '@media (max-width: 600px)': {
-      padding: '14px',
-      gap: '10px',
-    },
-
-    '@media (prefers-reduced-motion: reduce)': {
-      transition: 'none',
-    },
-  },
-
-  cardHeader: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '12px',
-  },
-
-  cardIcon: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '38px',
-    height: '38px',
-    borderRadius: '11px',
-    backgroundColor: 'var(--accent-bg)',
-    color: 'var(--accent)',
-    flexShrink: 0,
-  },
-
-  cardTitle: {
-    fontSize: '14px !important',
-    fontWeight: 700,
-    lineHeight: '1.4 !important',
-    margin: '0 !important',
-  },
-
-  cardDescription: {
-    color: 'var(--muted)',
-    fontSize: '13px !important',
-    lineHeight: '1.7 !important',
-    margin: '0 !important',
-    flex: 1,
-  },
-
-  cardFooter: {
-    display: 'flex',
-    alignItems: 'center',
-    marginTop: 'auto',
-    paddingTop: '12px',
-    borderTop: '1px solid var(--edge)',
-  },
-
-  cardAction: {
-    paddingLeft: '0 !important',
-    color: 'var(--accent)',
-    fontWeight: 600,
-    gap: '4px',
-
-    '& .MuiButton-endIcon': {
-      transition: 'transform 180ms ease',
-    },
-
-    '@media (hover: hover)': {
-      '&:hover .MuiButton-endIcon': {
-        transform: 'translateX(3px)',
-      },
-    },
-
-    '@media (prefers-reduced-motion: reduce)': {
-      '& .MuiButton-endIcon': {
-        transition: 'none',
-      },
-
-      '&:hover .MuiButton-endIcon': {
-        transform: 'none',
-      },
-    },
-  },
 };
 
-export function Guide({ onDemo, onCockpit, onLab, onDrive }) {
-  const workflowActions = {
-    cockpit: onCockpit,
-    drive: onDrive,
-    lab: onLab,
-  };
-
+export function Guide({ onDemo, onCockpit, onDrive }) {
   return (
     <>
-      <Box component="section" className="panel hero command-hero" sx={styles.hero}>
+      <Panel sx={styles.hero}>
         <Box className="eyebrow" sx={styles.eyebrow}>
           <Box component="span" sx={styles.dot} />
           INTERACTIVE RESEARCH SIMULATOR · LOCAL SYNTHETIC TELEMETRY
@@ -241,7 +115,7 @@ export function Guide({ onDemo, onCockpit, onLab, onDrive }) {
         </Box>
 
         <TelemetryFlow />
-      </Box>
+      </Panel>
     </>
   );
 }

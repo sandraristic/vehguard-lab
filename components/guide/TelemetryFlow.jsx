@@ -65,9 +65,11 @@ const styles = {
   },
 
   title: {
-    fontSize: '20px !important',
-    fontWeight: '700 !important',
-    margin: '0 0 20px !important',
+    lineHeight: 1.35,
+    color: 'var(--ink)',
+    fontSize: '20px',
+    fontWeight: 700,
+    margin: '0 0 20px',
     letterSpacing: '-0.025em',
   },
 
@@ -81,13 +83,6 @@ const styles = {
     '@media (max-width: 1000px)': {
       flexDirection: 'column',
       alignItems: 'stretch',
-    },
-
-    '@media (prefers-reduced-motion: reduce)': {
-      '& *, & *::before, & *::after': {
-        animation: 'none !important',
-        transition: 'none !important',
-      },
     },
   },
 
@@ -105,6 +100,10 @@ const styles = {
     backgroundColor: 'var(--surface-low)',
     textAlign: 'center',
     transition: 'border-color 200ms ease',
+
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
 
     '@media (hover: hover)': {
       '&:hover': {
@@ -158,6 +157,10 @@ const styles = {
     pointerEvents: 'none',
     animation: 'telemetryRing 20s linear infinite',
 
+    '@media (prefers-reduced-motion: reduce)': {
+      animation: 'none',
+    },
+
     '@keyframes telemetryRing': {
       from: {
         transform: 'rotate(0deg)',
@@ -195,10 +198,10 @@ const styles = {
 
   cardTitle: {
     color: 'var(--ink)',
-    fontSize: '14px !important',
-    fontWeight: '700 !important',
-    margin: '0 0 5px !important',
-    lineHeight: '1.4 !important',
+    fontSize: '14px',
+    fontWeight: 700,
+    margin: '0 0 5px',
+    lineHeight: '1.4',
     overflowWrap: 'anywhere',
   },
 
@@ -212,9 +215,9 @@ const styles = {
 
   description: {
     color: 'var(--muted)',
-    fontSize: '12px !important',
-    lineHeight: '1.7 !important',
-    margin: '0 !important',
+    fontSize: '12px',
+    lineHeight: '1.7',
+    margin: '0',
     overflowWrap: 'anywhere',
 
     '@media (max-width: 1000px)': {
@@ -256,6 +259,10 @@ const styles = {
       strokeDashoffset: 60,
       filter: 'drop-shadow(0 0 4px var(--accent))',
       animation: 'flowPulse 2s linear infinite',
+
+      '@media (prefers-reduced-motion: reduce)': {
+        animation: 'none',
+      },
     },
 
     '@keyframes flowPulse': {

@@ -22,7 +22,6 @@ body {
   min-width: 0;
 }
 
-/* Fallback page layout (also used by the error boundary). */
 main {
   flex: 1;
   min-width: 0;
@@ -54,8 +53,6 @@ p {
   line-height: 1.7;
   color: var(--muted);
 }
-
-/* Shared page surfaces and headings. Retained until all consumers use local sx. */
 
 .panel {
   min-width: 0;
@@ -125,8 +122,6 @@ p {
   flex-wrap: wrap;
   margin-bottom: 20px;
 }
-
-/* Shared tables and overflow wrappers. */
 
 table {
   width: 100%;
