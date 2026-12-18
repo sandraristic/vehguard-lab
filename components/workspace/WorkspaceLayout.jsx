@@ -18,6 +18,51 @@ const DEMO_DURATION_MS = 12000;
 const DEFAULT_GLOBAL_TIMEOUT_MS = 1500;
 const PAGES_WITHOUT_INTRO = ['guide', 'command', 'about'];
 
+const styles = {
+  main: {
+    flex: 1,
+    minWidth: 0,
+    maxWidth: '1800px',
+    padding: 'clamp(20px, 2.6vw, 42px)',
+
+    '@media (max-width: 520px)': {
+      padding: '16px',
+    },
+
+    '@media (min-width: 901px)': {
+      '--workspace-gutter': 'clamp(16px, 2vw, 30px)',
+      maxWidth: 'none',
+      padding: '0 var(--workspace-gutter) var(--workspace-gutter)',
+    },
+  },
+
+  skipLink: {
+    position: 'fixed',
+    top: '12px',
+    left: '12px',
+    zIndex: 10000,
+    padding: '12px 18px',
+    color: 'var(--primary-ink)',
+    backgroundColor: 'var(--primary)',
+    borderRadius: '8px',
+    transform: 'translateY(-180%)',
+
+    '&:focus': {
+      transform: 'translateY(0)',
+      outline: '2px solid var(--accent)',
+      outlineOffset: '3px',
+    },
+  },
+
+  drawer: {
+    width: 'min(340px, calc(100% - 32px))',
+    maxWidth: '100%',
+    background: 'var(--surface)',
+    color: 'var(--ink)',
+    borderRight: '1px solid var(--edge)',
+  },
+};
+
 export const WorkspaceLayout = ({ appearance, onAppearance, Component, pageProps, page }) => {
   const { researchBusy, onBusyChange, navigate } = useNavigationGuard();
   const { sidebarCollapsed, toggleSidebar } = useSidebar();
@@ -76,7 +121,9 @@ export const WorkspaceLayout = ({ appearance, onAppearance, Component, pageProps
         <title>{meta.title} | VehGuard Lab</title>
       </Head>
 
-      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <Box component="a" href="#main-content" sx={styles.skipLink}>
+        Skip to main content
+      </Box>
 
       {isMobile ? (
         <Drawer
@@ -87,7 +134,7 @@ export const WorkspaceLayout = ({ appearance, onAppearance, Component, pageProps
           transitionDuration={reduceMotion ? 0 : undefined}
           slotProps={{
             paper: {
-              className: 'mobile-workspace-drawer',
+              sx: styles.drawer,
               id: 'mobile-workspace-menu',
               role: 'dialog',
               'aria-modal': true,
@@ -110,7 +157,7 @@ export const WorkspaceLayout = ({ appearance, onAppearance, Component, pageProps
         />
       )}
 
-      <Box component="main" id="main-content" tabIndex={-1}>
+      <Box component="main" id="main-content" tabIndex={-1} sx={styles.main}>
         <WorkspaceHeader
           title={meta.title}
           appearance={appearance}

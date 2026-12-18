@@ -84,7 +84,7 @@ export const ThemeSwitch = ({ appearance, onChange, disabled = false }) => {
     <Box sx={styles.root} role="group" aria-label="Appearance">
       {THEME_OPTIONS.map(({ value, icon: Icon, label }) => (
         <Tooltip key={value} title={label}>
-          <span>
+          <Box component="span">
             <ButtonBase
               sx={styles.button}
               disableRipple
@@ -96,9 +96,9 @@ export const ThemeSwitch = ({ appearance, onChange, disabled = false }) => {
             >
               <Icon size={17} aria-hidden="true" />
 
-              <span>{label}</span>
+              <Box component="span">{label}</Box>
             </ButtonBase>
-          </span>
+          </Box>
         </Tooltip>
       ))}
     </Box>

@@ -13,6 +13,92 @@ import {
 
 import { ThemeSwitch } from '@/components/common/ThemeSwitch';
 
+const styles = {
+  root: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'nowrap',
+    gap: '10px',
+    position: 'sticky',
+    top: 0,
+    zIndex: 20,
+    backgroundColor: 'var(--canvas)',
+    borderBottom: '1px solid var(--edge)',
+    padding: '12px 0',
+    marginBottom: '24px',
+
+    '@media (min-width: 901px)': {
+      margin: '0 calc(-1 * var(--workspace-gutter)) 16px',
+      padding: '12px var(--workspace-gutter)',
+      boxShadow: '0 5px 16px #00000008',
+    },
+  },
+
+  heading: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '16px',
+    minWidth: 0,
+    flex: 1,
+
+    '@media (max-width: 900px)': {
+      gap: '10px',
+    },
+  },
+
+  toggleWrap: {
+    display: 'inline-flex',
+    flexShrink: 0,
+  },
+
+  toggle: {
+    display: 'grid',
+    placeItems: 'center',
+    width: '42px',
+    height: '42px',
+    flexShrink: 0,
+    padding: 0,
+    border: '1px solid var(--edge)',
+    borderRadius: '12px',
+    backgroundColor: 'var(--surface-low)',
+    color: 'var(--muted)',
+    transition: 'background 160ms, color 160ms, border-color 160ms',
+
+    '&:hover:not(.Mui-disabled)': {
+      borderColor: 'var(--accent-edge)',
+      backgroundColor: 'var(--accent-bg)',
+      color: 'var(--accent)',
+    },
+
+    '&.Mui-disabled': {
+      opacity: 0.45,
+    },
+
+    '&.Mui-focusVisible': {
+      outline: '2px solid var(--accent)',
+      outlineOffset: '3px',
+    },
+
+    '@media (max-width: 900px)': {
+      width: '38px',
+      height: '38px',
+    },
+
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
+  },
+
+  title: {
+    fontSize: 'clamp(20px, 1.8vw, 26px)',
+    lineHeight: 1.2,
+    letterSpacing: '-0.04em',
+    fontWeight: 700,
+    margin: '5px 0 0',
+  },
+};
+
 export const WorkspaceHeader = ({
   title,
   appearance,
@@ -33,20 +119,14 @@ export const WorkspaceHeader = ({
   const sidebarTooltip = researchBusy ? 'Layout locked during experiment' : sidebarToggleLabel;
 
   return (
-    <Box component="header" className="workspace-topbar">
-      <Box
-        className="workspace-heading"
-        sx={{
-          minWidth: 0,
-          flex: 1,
-        }}
-      >
+    <Box component="header" sx={styles.root}>
+      <Box sx={styles.heading}>
         <Tooltip title={sidebarTooltip}>
-          <span className={`sidebar-toggle-wrap${isMobile ? ' mobile-menu-toggle-wrap' : ''}`}>
+          <Box component="span" sx={styles.toggleWrap}>
             <ButtonBase
               disableRipple
               type="button"
-              className="sidebar-toggle"
+              sx={styles.toggle}
               aria-label={sidebarToggleLabel}
               aria-expanded={isMobile ? mobileMenuOpen : !sidebarCollapsed}
               aria-controls={
@@ -68,7 +148,7 @@ export const WorkspaceHeader = ({
                 <PanelLeftClose size={21} aria-hidden="true" />
               )}
             </ButtonBase>
-          </span>
+          </Box>
         </Tooltip>
 
         {isMobile ? (
@@ -129,7 +209,7 @@ export const WorkspaceHeader = ({
                 variant="inherit"
                 noWrap
                 sx={{
-                  fontSize: '11px !important',
+                  fontSize: '11px',
                   fontWeight: 400,
                   lineHeight: 1.3,
                   color: 'text.secondary',
@@ -141,10 +221,17 @@ export const WorkspaceHeader = ({
             </Box>
           </Box>
         ) : (
-          <Box className="workspace-heading-copy">
+          <Box minWidth={0}>
             <Box className="eyebrow">AUTOMOTIVE TELEMETRY / RESEARCH</Box>
 
-            <Typography component="h1" variant="inherit" className="title">
+            <Typography
+              component="h1"
+              variant="inherit"
+              sx={{
+                ...styles.title,
+                color: appearance === 'dark' ? 'var(--accent)' : 'var(--ink)',
+              }}
+            >
               {title}
             </Typography>
           </Box>

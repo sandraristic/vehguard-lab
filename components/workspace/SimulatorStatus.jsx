@@ -8,6 +8,28 @@ import { RefreshCw } from 'lucide-react';
 import { store } from '@/stores/telemetryStore';
 
 const styles = {
+  root: {
+    mt: 'auto',
+    minWidth: 0,
+    p: '12px',
+    borderRadius: '12px',
+    border: '1px solid var(--edge)',
+    backgroundColor: 'var(--surface-low)',
+    color: 'var(--ink)',
+  },
+
+  collapsed: {
+    padding: '12px 0',
+  },
+
+  heading: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    fontSize: '12px',
+    whiteSpace: 'nowrap',
+  },
+
   dot: {
     display: 'inline-block',
     width: '8px',
@@ -22,26 +44,54 @@ const styles = {
     backgroundColor: 'var(--amber)',
     boxShadow: '0 0 12px #fbbf2455',
   },
+
+  hiddenText: {
+    position: 'absolute',
+    width: 0,
+    overflow: 'hidden',
+    opacity: 0,
+    pointerEvents: 'none',
+  },
+
+  reconnect: {
+    mt: '12px',
+    width: '100%',
+    gap: '6px',
+  },
+
+  collapsedReconnect: {
+    minWidth: 0,
+    padding: '8px 0',
+    '& .MuiButton-startIcon': {
+      margin: 0,
+    },
+  },
 };
 
-export const SimulatorStatus = observer(({ researchBusy }) => {
+export const SimulatorStatus = observer(({ researchBusy, collapsed = false }) => {
   const { connected, connecting } = store;
 
   const status = connected ? 'Simulator online' : 'Simulator offline';
 
   return (
-    <Box className="sidebar-status-card">
-      <Box className="sidebar-status-head" title={status} role="status">
+    <Box sx={[styles.root, collapsed && styles.collapsed]}>
+      <Box
+        sx={[
+          styles.heading,
+          collapsed && { justifyContent: 'center' },
+        ]}
+        title={status}
+        role="status"
+      >
         <Box
           component="span"
-          sx={{
-            ...styles.dot,
-            ...(!connected ? styles.offline : {}),
-          }}
+          sx={[styles.dot, !connected && styles.offline]}
           aria-hidden="true"
         />
 
-        <strong className="status-copy">{status}</strong>
+        <Box component="strong" sx={collapsed ? styles.hiddenText : undefined}>
+          {status}
+        </Box>
       </Box>
 
       {!connected && (
@@ -53,8 +103,11 @@ export const SimulatorStatus = observer(({ researchBusy }) => {
           onClick={() => store.connect()}
           startIcon={<RefreshCw size={16} />}
           aria-label="Reconnect simulator"
+          sx={[styles.reconnect, collapsed && styles.collapsedReconnect]}
         >
-          <span className="reconnect-copy">Reconnect</span>
+          <Box component="span" sx={collapsed ? styles.hiddenText : undefined}>
+            Reconnect
+          </Box>
         </Button>
       )}
     </Box>
