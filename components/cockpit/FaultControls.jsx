@@ -481,9 +481,13 @@ export const FaultControls = observer(function FaultControls({
           />
 
           <Box sx={styles.scenarioFooter}>
-            <span>Target: {activeTargetLabel}</span>
+            <Typography component="span" variant="inherit">
+              Target: {activeTargetLabel}
+            </Typography>
 
-            <span>Scenario in progress</span>
+            <Typography component="span" variant="inherit">
+              Scenario in progress
+            </Typography>
           </Box>
         </Box>
       )}

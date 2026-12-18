@@ -463,8 +463,6 @@ export const LiveSignalMonitor = observer(function LiveSignalMonitor({
         checks.
       </Typography>
 
-      {/* Desktop table */}
-
       <Box sx={styles.desktop}>
         <TableContainer sx={styles.tableContainer}>
           <Table size="small" sx={styles.table} aria-label="Live telemetry measurements">
@@ -523,8 +521,6 @@ export const LiveSignalMonitor = observer(function LiveSignalMonitor({
           </Table>
         </TableContainer>
       </Box>
-
-      {/* Mobile layout */}
 
       <Box sx={styles.mobile}>
         {rows.map((row) => (

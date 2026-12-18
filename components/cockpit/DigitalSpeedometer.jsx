@@ -160,7 +160,7 @@ export const DigitalSpeedometer = memo(function DigitalSpeedometer({
                 dominantBaseline="central"
                 fill="var(--muted)"
                 fontSize="9"
-                fontFamily="Inter, sans-serif"
+                fontFamily="inherit"
               >
                 {tick.value}
               </text>

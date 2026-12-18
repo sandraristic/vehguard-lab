@@ -69,7 +69,7 @@ const styles = {
   },
 
   value: {
-    fontFamily: 'Rajdhani, Inter, sans-serif',
+    fontFamily: 'Rajdhani, "Open Sans", sans-serif',
     fontSize: 'clamp(48px, 5vw, 76px)',
     fontWeight: 600,
     lineHeight: 1,

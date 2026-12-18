@@ -58,8 +58,6 @@ export const downloadFile = (filename, body, type) => {
   }, DOWNLOAD_CLEANUP_DELAY_MS);
 };
 
-// The count and write share one transaction: concurrent tabs
-// cannot exceed the cap. Existing records are never automatically deleted.
 export const saveExperiment = async (experiment) => {
   const db = await openDatabase();
 
@@ -101,9 +99,6 @@ export const saveExperiment = async (experiment) => {
   }
 };
 
-// Read one record at a time, retaining only small summaries
-// and aggregate rows. Legacy records still require an
-// individual structured clone.
 export const listExperiments = async () => {
   const db = await openDatabase();
 

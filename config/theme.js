@@ -24,8 +24,11 @@ export const makeTheme = (mode) =>
       },
     },
     typography: {
-      fontFamily: 'Inter, sans-serif',
-      button: { textTransform: 'none', fontWeight: 600 },
+      fontFamily: '"Open Sans", sans-serif',
+      button: {
+        textTransform: 'none',
+        fontWeight: 600,
+      },
     },
     shape: { borderRadius: 12 },
     components: {

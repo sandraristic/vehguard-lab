@@ -1,5 +1,3 @@
-import researchStyles from '@/components/research/BrowserResearchLab.module.css';
-
 import { useEffect, useId, useRef, useState } from 'react';
 
 import Alert from '@mui/material/Alert';
@@ -17,20 +15,15 @@ import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
-import {
-  CircleCheck,
-  Download,
-  Info,
-  Play,
-  SlidersHorizontal,
-  Square,
-  Timer
-} from 'lucide-react';
+import { CircleCheck, Info, Play, SlidersHorizontal, Square, Timer } from 'lucide-react';
 
-import { ActionButton } from '@/components/common/ActionButton';
+import { LivePairedDisplays } from '@/components/research/LivePairedDisplays';
+import { ExperimentEvidence } from '@/components/research/ExperimentEvidence';
+import { ExperimentDetails } from '@/components/research/ExperimentDetails';
+
 import { scoreSignals } from '@/lib/research/researchMetrics';
 import { buildPlan } from '@/lib/research/researchPlan';
-import { keys, names, policies, signals } from '@/lib/telemetry/model';
+import { keys, policies, signals } from '@/lib/telemetry/model';
 import {
   connectedAt,
   createTrace,
@@ -42,11 +35,337 @@ import {
 } from '@/lib/research/researchTrace';
 import { saveExperiment } from '@/services/experimentHistory';
 
-const withResearchStyles = (value) =>
-  [value, ...value.split(/\s+/).map((name) => researchStyles[name]).filter(Boolean)]
-    .filter(Boolean)
-    .join(' ');
+const styles = {
+  workbench: {
+    display: 'grid',
+    gap: '16px',
+    minWidth: 0,
+    '& > .panel': {
+      marginBottom: 0,
+    },
+    '#main-content & .MuiButton-root': {
+      minHeight: '32px',
+      padding: '5px 10px',
+      fontSize: '12px',
+    },
+  },
 
+  configuration: {
+    containerType: 'inline-size',
+    minWidth: 0,
+  },
+
+  heading: {
+    mb: '16px',
+    '& h2': {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '10px',
+      fontSize: '20px',
+      fontWeight: 700,
+      letterSpacing: '-0.025em',
+      margin: '0 0 8px',
+      '& svg': {
+        color: 'var(--accent)',
+        flexShrink: 0,
+      },
+    },
+    '& p': {
+      maxWidth: '850px',
+      color: 'var(--muted)',
+      fontSize: '13px',
+      lineHeight: 1.7,
+      margin: 0,
+    },
+  },
+
+  visibilityAlert: {
+    '&.MuiAlert-root': {
+      margin: '12px 0 16px',
+      padding: '6px 12px',
+      alignItems: 'flex-start',
+      fontSize: '12px',
+      border: '1px solid var(--amber)',
+      backgroundColor: 'var(--amber-bg)',
+      color: 'var(--amber)',
+      borderRadius: '14px',
+    },
+    '& .MuiAlert-message': {
+      padding: '4px 0',
+      width: '100%',
+      lineHeight: 1.55,
+    },
+    '& .MuiAlertTitle-root': {
+      margin: '0 0 3px',
+      fontSize: '13px',
+      fontWeight: 700,
+    },
+    '& .MuiAlert-icon': {
+      color: 'var(--amber)',
+    },
+  },
+
+  visibilityDetails: {
+    mt: '5px',
+    lineHeight: 1.5,
+    '& summary': {
+      width: 'fit-content',
+      cursor: 'pointer',
+      fontWeight: 600,
+      textDecoration: 'underline',
+      textUnderlineOffset: '3px',
+    },
+    '&[open] summary': {
+      mb: '5px',
+    },
+  },
+
+  configGroup: {
+    mt: '14px',
+  },
+
+  dividedGroup: {
+    pt: '12px',
+    borderTop: '1px solid var(--edge)',
+  },
+
+  configHeading: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '7px',
+    margin: '0 0 9px',
+    fontSize: '13px',
+    fontWeight: 700,
+    '& svg': {
+      color: 'var(--accent)',
+      flexShrink: 0,
+    },
+  },
+
+  configGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+    gap: '12px',
+    '@container (max-width: 860px)': {
+      gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+    },
+    '@container (max-width: 420px)': {
+      gridTemplateColumns: 'minmax(0, 1fr)',
+    },
+  },
+
+  configField: {
+    minWidth: 0,
+    '& .MuiOutlinedInput-root': {
+      minHeight: '36px',
+      fontSize: '12px',
+      borderRadius: '9px !important',
+    },
+    '& .MuiSelect-select.MuiSelect-outlined': {
+      minHeight: '18px',
+      padding: '8px 30px 8px 10px',
+      lineHeight: '18px',
+    },
+    '& .MuiSelect-icon': {
+      fontSize: '18px',
+    },
+  },
+
+  configLabel: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '4px',
+    minHeight: '26px',
+    mb: '4px',
+    color: 'var(--muted)',
+    '& .MuiTypography-root': {
+      fontSize: '11px',
+      fontWeight: 600,
+      lineHeight: 1.3,
+    },
+  },
+
+  configHelp: {
+    flexShrink: 0,
+    padding: '5px',
+    color: 'var(--muted)',
+    '&:hover': {
+      color: 'var(--accent)',
+    },
+  },
+
+  console: {
+    mt: '24px',
+    p: '12px',
+    minWidth: 0,
+    border: '1px solid var(--edge)',
+    borderRadius: '18px',
+    backgroundColor: 'var(--surface-low)',
+    color: 'var(--ink)',
+    boxShadow: 'none',
+    '& progress': {
+      display: 'block',
+      appearance: 'none',
+      width: '100%',
+      height: '9px',
+      overflow: 'hidden',
+      border: 0,
+      borderRadius: '999px',
+      margin: '12px 0 10px',
+      backgroundColor: 'var(--surface-high)',
+      accentColor: 'var(--accent)',
+      '&::-webkit-progress-bar': {
+        borderRadius: '999px',
+        backgroundColor: 'var(--surface-high)',
+      },
+      '&::-webkit-progress-value': {
+        borderRadius: '999px',
+        backgroundColor: 'var(--accent)',
+        transition: 'width 220ms linear',
+      },
+      '&::-moz-progress-bar': {
+        borderRadius: '999px',
+        backgroundColor: 'var(--accent)',
+      },
+      '@media (prefers-reduced-motion: reduce)': {
+        '&::-webkit-progress-value': {
+          transition: 'none',
+        },
+      },
+    },
+  },
+
+  consoleHeading: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '10px',
+  },
+
+  state: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    fontSize: '14px',
+    fontWeight: 600,
+    color: 'var(--ink)',
+  },
+
+  indicator: {
+    width: '8px',
+    height: '8px',
+    borderRadius: '50%',
+    flexShrink: 0,
+    backgroundColor: '#7894aa',
+  },
+
+  runningIndicator: {
+    backgroundColor: '#67e5ee',
+    boxShadow: '0 0 0 5px #43d9eb20, 0 0 14px #43d9eb70',
+    animation: 'vehguard-experiment-pulse 1.6s ease-in-out infinite',
+    '@keyframes vehguard-experiment-pulse': {
+      '50%': { opacity: 0.48 },
+    },
+    '@media (prefers-reduced-motion: reduce)': {
+      animation: 'none',
+    },
+  },
+
+  completedIndicator: {
+    backgroundColor: '#69e5aa',
+    boxShadow: '0 0 0 5px #69e5aa15',
+  },
+
+  duration: {
+    fontSize: '12px',
+    fontVariantNumeric: 'tabular-nums',
+    color: 'var(--muted)',
+  },
+
+  buttons: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '12px',
+    margin: '22px 0 26px',
+    '@media (max-width: 560px)': {
+      '& > span': { width: '100%' },
+      '& .MuiButton-root': { width: '100%' },
+    },
+  },
+
+  button: {
+    minWidth: 0,
+    minHeight: '38px',
+    padding: '12px 20px',
+    fontSize: '13px',
+    fontWeight: 650,
+    textTransform: 'none',
+    borderRadius: '20px',
+    boxShadow: 'none',
+    transition: 'background 180ms ease, box-shadow 180ms ease, transform 180ms ease',
+    '&.Mui-disabled': {
+      backgroundColor: 'var(--surface-high)',
+      color: 'var(--muted)',
+      borderColor: 'var(--edge)',
+      boxShadow: 'none',
+    },
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
+  },
+
+  runButton: {
+    '&:not(.Mui-disabled)': {
+      backgroundColor: 'var(--primary)',
+      color: 'var(--primary-ink)',
+    },
+    '&:not(.Mui-disabled):hover': {
+      backgroundColor: 'var(--primary)',
+      color: 'var(--primary-ink)',
+      boxShadow: '0 6px 24px #43d9eb40',
+      transform: 'translateY(-1px)',
+    },
+    '&.Mui-disabled': {
+      border: '1px solid var(--edge)',
+    },
+  },
+
+  stopButton: {
+    '&:not(.Mui-disabled), &:not(.Mui-disabled):hover': {
+      backgroundColor: 'var(--danger-bg)',
+      color: 'var(--danger)',
+      borderColor: 'var(--danger)',
+    },
+  },
+
+  progressHeading: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '10px',
+    fontSize: '13px',
+    color: 'var(--ink)',
+    '& strong': {
+      fontSize: '20px',
+      fontVariantNumeric: 'tabular-nums',
+      color: 'var(--accent)',
+    },
+  },
+
+  progressFooter: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '10px',
+    fontSize: '12px',
+    fontVariantNumeric: 'tabular-nums',
+    color: 'var(--muted)',
+  },
+};
 
 const faultNames = {
   nominal: 'Nominal + jitter',
@@ -81,11 +400,13 @@ const ConfigurationSelect = ({ label, helperText, children, ...props }) => {
   const labelId = `${id}-label`;
 
   return (
-    <Box className={`research-config-field ${researchStyles['research-config-field']}`}>
-      <Box className={`research-config-label ${researchStyles['research-config-label']}`}>
-        <Typography component="span" id={labelId}>{label}</Typography>
+    <Box sx={styles.configField}>
+      <Box sx={styles.configLabel}>
+        <Typography component="span" id={labelId}>
+          {label}
+        </Typography>
         <Tooltip title={helperText} placement="top" enterTouchDelay={0}>
-          <IconButton size="small" aria-label={`${label}: ${helperText}`} className="research-config-help">
+          <IconButton size="small" aria-label={`${label}: ${helperText}`} sx={styles.configHelp}>
             <Info size={14} />
           </IconButton>
         </Tooltip>
@@ -498,8 +819,7 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
     );
   };
   return (
-    <div className={`research-workbench ${researchStyles['research-workbench']}`}>
-
+    <Box sx={styles.workbench}>
       {confirmStop && running && !saving && (
         <Dialog open onClose={() => setConfirmStop(false)}>
           <DialogTitle>Stop the experiment?</DialogTitle>
@@ -535,31 +855,38 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
       )}
       {saveNotice && <Alert severity="warning">{saveNotice}</Alert>}
 
-      <section className={`panel research-configuration ${researchStyles['research-configuration']}`}>
-        <h2>Experiment configuration</h2>
-        <p>
-          Start with one paired seed to learn the workflow. For a study, choose and document
-          thresholds before collecting results. Each pair uses identical random jitter draws across
-          its nominal and fault traces.
-        </p>
-        <Alert severity="warning" variant="outlined" className={`research-visibility-alert ${researchStyles['research-visibility-alert']}`}>
+      <Box component="section" className="panel" sx={styles.configuration}>
+        <Box sx={styles.heading}>
+          <Typography component="h2" variant="inherit">
+            <SlidersHorizontal size={21} aria-hidden="true" />
+            Experiment configuration
+          </Typography>
+
+          <Typography component="p" variant="inherit">
+            Start with one paired seed to learn the workflow. For a study, choose and document
+            thresholds before collecting results. Each pair uses identical random jitter draws
+            across its nominal and fault traces.
+          </Typography>
+        </Box>
+        <Alert severity="warning" variant="outlined" sx={styles.visibilityAlert}>
           <AlertTitle>Keep this browser tab visible</AlertTitle>
           Switching tabs, minimizing the browser, or a frame gap above 500 ms stops the run.
-          <details className={`research-visibility-details ${researchStyles['research-visibility-details']}`}>
-            <summary>Why is this important?</summary>
+          <Box component="details" sx={styles.visibilityDetails}>
+            <Box component="summary">Why is this important?</Box>
             Browser experiments measure actual dashboard DOM updates. Browsers may pause or throttle
             these updates in background tabs. Switching tabs, minimizing the browser, or a frame gap
-            above 500 ms stops the run to protect measurement validity. Completed trials are retained;
-            the unfinished trial is discarded. Closing or reloading the page may lose unsaved data.
-          </details>
+            above 500 ms stops the run to protect measurement validity. Completed trials are
+            retained; the unfinished trial is discarded. Closing or reloading the page may lose
+            unsaved data.
+          </Box>
         </Alert>
 
-        <Box className={`research-config-group ${researchStyles['research-config-group']}`}>
-          <Typography component="h3" className={`research-config-heading ${researchStyles['research-config-heading']}`}>
+        <Box sx={styles.configGroup}>
+          <Typography component="h3" sx={styles.configHeading}>
             <SlidersHorizontal size={16} />
             Experiment setup
           </Typography>
-          <Box className={`research-config-grid ${researchStyles['research-config-grid']}`}>
+          <Box sx={styles.configGrid}>
             <ConfigurationSelect
               label="Run mode"
               value={mode}
@@ -613,12 +940,12 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
             </ConfigurationSelect>
           </Box>
         </Box>
-        <Box className={`research-config-group ${researchStyles['research-config-group']}`}>
-          <Typography component="h3" className={`research-config-heading ${researchStyles['research-config-heading']}`}>
+        <Box sx={[styles.configGroup, styles.dividedGroup]}>
+          <Typography component="h3" sx={styles.configHeading}>
             <Timer size={16} />
             Policy parameters and delay
           </Typography>
-          <Box className={`research-config-grid ${researchStyles['research-config-grid']}`}>
+          <Box sx={styles.configGrid}>
             <ConfigurationSelect
               label="Common limit (ms)"
               helperText="Maximum source age for the common-timeout policy. Each signal is checked independently; a new battery message cannot refresh speed."
@@ -678,66 +1005,7 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
             </ConfigurationSelect>
           </Box>
         </Box>
-        <details className={`research-details ${researchStyles['research-details']}`} open={mode !== 'single'}>
-          <summary>Planned configurations ({plan.length})</summary>
-          <div className="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Configuration</th>
-                  <th>Fault</th>
-                  <th>Target</th>
-                  <th>Common (ms)</th>
-                  <th>Individual factor</th>
-                  <th>Delay factor</th>
-                  <th>Seeds</th>
-                </tr>
-              </thead>
-              <tbody>
-                {plan.map((c) => (
-                  <tr key={c.configurationId}>
-                    <td>{c.configurationId}</td>
-                    <td>{faultNames[c.fault]}</td>
-                    <td>{c.fault === 'disconnect' ? 'All signals' : signals[c.target].label}</td>
-                    <td>{c.globalMs}</td>
-                    <td>{c.multiplier}×</td>
-                    <td>{c.fault === 'jitter' ? c.delayFactor : 'N/A'}</td>
-                    <td>{c.repeats}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
-        <details className={`research-details ${researchStyles['research-details']}`}>
-          <summary>Inspect reference budgets and thresholds</summary>
-          <p>
-            Reference budgets are hypothetical application requirements, not policy thresholds or
-            vehicle standards. Nominal delivery jitter is 0-20% of each period.
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>Signal</th>
-                <th>Period</th>
-                <th>Reference age</th>
-                <th>Common limit</th>
-                <th>Individual limit</th>
-              </tr>
-            </thead>
-            <tbody>
-              {keys.map((k) => (
-                <tr key={k}>
-                  <td>{signals[k].label}</td>
-                  <td>{signals[k].period} ms</td>
-                  <td>{referenceBudgets[k] * config.referenceScale} ms</td>
-                  <td>{config.globalMs} ms</td>
-                  <td>{signals[k].period * config.multiplier} ms</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </details>
+        <ExperimentDetails plan={plan} config={config} mode={mode} faultNames={faultNames} />
         {overLimit && (
           <Alert severity="warning">
             For memory and browser stability, use at most 10 paired seeds for the full suite and 3
@@ -745,11 +1013,15 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
             sessions.
           </Alert>
         )}
-        <div className={`experiment-console ${researchStyles['experiment-console']}`} aria-busy={running}>
-          <div className={`experiment-console-heading ${researchStyles['experiment-console-heading']}`}>
-            <div className={`experiment-state ${researchStyles['experiment-state']}`}>
-              <span
-                className={withResearchStyles(`experiment-indicator ${running ? 'is-running' : completed ? 'is-complete' : ''}`)}
+        <Box sx={styles.console} aria-busy={running}>
+          <Box sx={styles.consoleHeading}>
+            <Box sx={styles.state}>
+              <Box
+                component="span"
+                sx={[
+                  styles.indicator,
+                  running ? styles.runningIndicator : completed ? styles.completedIndicator : {},
+                ]}
               />
               {running
                 ? stopping
@@ -760,16 +1032,16 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
                   : interruptionNotice
                     ? 'Experiment interrupted'
                     : 'Experiment runner'}
-            </div>
-            <span className={`experiment-duration ${researchStyles['experiment-duration']}`}>
+            </Box>
+            <Box component="span" sx={styles.duration}>
               {plannedTotal} trials · {plannedTotal * 12} s active time
-            </span>
-          </div>
-          <div className={`experiment-buttons ${researchStyles['experiment-buttons']}`}>
+            </Box>
+          </Box>
+          <Box sx={styles.buttons}>
             <Tooltip title="Starts the paired browser benchmark using the currently selected configuration.">
-              <span>
+              <Box component="span">
                 <Button
-                  className="experiment-run-button"
+                  sx={[styles.button, styles.runButton]}
                   variant="contained"
                   startIcon={
                     running ? (
@@ -791,12 +1063,12 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
                         ? 'Run again'
                         : 'Run experiment'}
                 </Button>
-              </span>
+              </Box>
             </Tooltip>
             <Tooltip title="Gracefully stops the current run and retains only completed trials.">
-              <span>
+              <Box component="span">
                 <Button
-                  className="experiment-stop-button"
+                  sx={[styles.button, styles.stopButton]}
                   variant="outlined"
                   startIcon={
                     stopping ? (
@@ -810,120 +1082,41 @@ export const BrowserResearchLab = ({ onBusyChange }) => {
                 >
                   {stopping ? 'Stopping…' : 'Stop experiment'}
                 </Button>
-              </span>
+              </Box>
             </Tooltip>
-          </div>
-          <div className={`experiment-progress-heading ${researchStyles['experiment-progress-heading']}`}>
-            <span role="status">{status}</span>
-            <strong ref={progressLabel}>{Math.round(progress * 100)}%</strong>
-          </div>
-          <progress ref={progressBar} max={1} aria-label="Experiment completion" />
-          <div className={`experiment-progress-footer ${researchStyles['experiment-progress-footer']}`}>
-            <span>
+          </Box>
+          <Box sx={styles.progressHeading}>
+            <Box component="span" role="status">
+              {status}
+            </Box>
+            <Box component="strong" ref={progressLabel}>
+              {Math.round(progress * 100)}%
+            </Box>
+          </Box>
+          <Box component="progress" ref={progressBar} max={1} aria-label="Experiment completion" />
+          <Box sx={styles.progressFooter}>
+            <Box component="span">
               {trials.length} / {displayTotal} completed trials
-            </span>
-            <span ref={elapsedLabel}>
+            </Box>
+            <Box component="span" ref={elapsedLabel}>
               0:00 / {Math.floor((displayTotal * durationMs) / 60000)}:
               {String(((displayTotal * durationMs) / 1000) % 60).padStart(2, '0')}
-            </span>
-          </div>
-        </div>
-      </section>
-      <section className="panel">
-        <h2>Live paired displays</h2>
-        <p>
-          All three displays receive the same scheduled samples. The interface replaces rejected
-          values with “Unavailable”. Keep this tab visible.
-        </p>
-        <div className={`research-displays ${researchStyles['research-displays']}`} ref={root}>
-          {policies.map((policy) => (
-            <div className={`research-display ${researchStyles['research-display']}`} key={policy}>
-              <h3>{names[policy]}</h3>
-              {keys.map((signal) => (
-                <div className={`research-reading ${researchStyles['research-reading']}`} key={signal}>
-                  <span>{signals[signal].label}</span>
-                  <strong data-research-cell={cellId(policy, signal)}>Unavailable</strong>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="panel">
-        <h2>Experiment evidence</h2>
-        <p>
-          Summary CSV retains legacy pilot metrics for comparison. The corrected per-signal export
-          clips intervals at warm-up and scores all observed states. Signal results CSV provides
-          per-signal exposure, reference sensitivity, warning onset, detection and recovery. Missing
-          events are N/A. Do not pool different configurations. Frame-observed DOM states are not
-          physical screen-paint measurements.
-        </p>
-        <div className={`actions evidence-actions ${researchStyles['evidence-actions']}`}>
-          <ActionButton
-            variant="contained"
-            successMessage="Summary download requested."
-            startIcon={<Download />}
-            disabled={!rows.length || running}
-            action={exportCsv}
-          >
-            Summary CSV
-          </ActionButton>
-          <ActionButton
-            variant="outlined"
-            successMessage="Evidence download requested."
-            startIcon={<Download />}
-            disabled={(!rows.length && !interruptionNotice) || running}
-            action={exportEvidence}
-          >
-            Raw evidence JSON
-          </ActionButton>
-          <ActionButton
-            variant="outlined"
-            successMessage="Per-signal download requested."
-            startIcon={<Download />}
-            disabled={!rows.length || running}
-            action={exportSignalCsv}
-          >
-            Signal results CSV
-          </ActionButton>
-        </div>
-        <p>
-          Showing the latest {Math.min(rows.length, 60)} of {rows.length} policy rows. Exports
-          include every completed trial.
-        </p>
-        <div className="scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Configuration</th>
-                <th>Seed</th>
-                <th>Scenario</th>
-                <th>Policy</th>
-                <th>Exposure (signal-ms)</th>
-                <th>False warning (%)</th>
-                <th>Detection (ms)</th>
-                <th>Recovery (ms)</th>
-                <th>Max frame gap (ms)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.slice(-60).map((row) => (
-                <tr key={`${row.configurationId}-${row.seed}-${row.scenario}-${row.policy}`}>
-                  <td>{row.configurationId}</td>
-                  <td>{row.seed}</td>
-                  <td>{faultNames[row.scenario]}</td>
-                  <td>{names[row.policy]}</td>
-                  <td>{row.exposure.toFixed(1)}</td>
-                  <td>{row.falseWarningPct?.toFixed(2) ?? 'N/A'}</td>
-                  <td>{row.detectionMs?.toFixed(1) ?? 'N/A'}</td>
-                  <td>{row.recoveryMs?.toFixed(1) ?? 'N/A'}</td>
-                  <td>{row.maxFrameGapMs.toFixed(1)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </div>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+
+      <LivePairedDisplays displayRef={root} cellId={cellId} />
+
+      <ExperimentEvidence
+        rows={rows}
+        running={running}
+        interruptionNotice={interruptionNotice}
+        faultNames={faultNames}
+        exportCsv={exportCsv}
+        exportEvidence={exportEvidence}
+        exportSignalCsv={exportSignalCsv}
+      />
+    </Box>
   );
 };
